@@ -44,7 +44,7 @@ flowchart TB
         PBI["Power BI"]
     end
 
-    MR -- "<b>Carga incremental</b><br/>(só registos novos<br/>ou alterados desde<br/>a última execução)" --> E
+    MR -- "<b>Carregamento incremental</b><br/>(só registos novos<br/>ou alterados desde<br/>a última execução)" --> E
     ECB -- "<b>Ficheiro completo</b><br/>(dias sem taxa usam o último<br/>dia útil anterior)" --> E
 
     CTRL -- "lê a data da<br/>última extração" --> E
@@ -54,8 +54,8 @@ flowchart TB
     E -- "limpeza e<br/>transformação" --> T
     MAP <-- "duplicados e<br/>moedas" --> T
 
-    T -- "<b>1. Carga das dimensões</b><br/>(SCD, criação das SKs)" --> DIM
-    T -- "2. Carga dos<br/>factos" --> FACT
+    T -- "<b>1. Carregamento das dimensões</b><br/>(SCD, criação das SKs)" --> DIM
+    T -- "2. Carregamento dos<br/>factos" --> FACT
     SCR -- "gerada uma vez" --> DIM
     DIM -- "lookup<br/>das SKs" --> FACT
 

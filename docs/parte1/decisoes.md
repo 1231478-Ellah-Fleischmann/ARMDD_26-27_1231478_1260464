@@ -98,6 +98,7 @@ A DimProduto ganha as colunas `NomeFornecedor` e `ZonaFornecedor`.
 **Recomendação:** Opção A, pelo histórico e pela dimensão conformada. A Opção B é defensável se se assumir no relatório que as mudanças no fornecedor são tratadas como SCD tipo 1 (ou que são raras).
 **Raphael:** Aqui eu escolheria o opção B. Seria uma tabela a menos para se trabalhar com e o unico problema acontece caso um fornecedor mude de localidade, por exemplo, o que acaba por ser raro, como a propria recomendação diz acima.
 **Ellah:** Iria pela A. Testei quantos produtos tem cada fornecedor: o fornecedor 8 tem 20 produtos e o 9 e o 12 têm 10 cada. Com a B, se o fornecedor 8 mudar de zona e quisermos manter o histórico, são criadas 20 novas versões de produto sem que nada no produto tenha mudado. Além disso, a A permite reaproveitar a DimFornecedor num futuro data mart de compras (dimensão conformada) e deixa a hierarquia da análise 10 numa dimensão própria. Se ficarmos com a B, a justificação no relatório tem de ser que assumimos as mudanças de fornecedor como raras e as tratamos como SCD tipo 1.
+
 ---
 
 ## DD2 - Zona: dentro de cliente/fornecedor ou dimensão própria?
@@ -203,6 +204,7 @@ HAVING COUNT(DISTINCT category) > 1;
 **Recomendação:** Opção A.
 **Raphael:** Seguiria pelo recomendado a A(dim degenerada, que é propria do conceito do Kimball)
 **Ellah:** Opção A. Os restantes dados do cabeçalho já estão nas outras dimensões ou viram medidas, uma DimFatura ficaria praticamente vazia.
+
 ---
 
 ## DD5 - Que datas entram no modelo?
@@ -360,6 +362,7 @@ SELECT COUNT(*) FROM invoices WHERE invoice_date = '2025-03-20';
 **Recomendação:** Opção A, com as datas exatas de cada ano no script que gera a DimData. A escolha tem de ficar explícita no relatório (é o tipo de detalhe que o docente pode perguntar na discussão).
 **Raphael:** Eu iria pela opção B. Fica mais facil de definir e aqui não vejo pq ter muito trabalho.
 **Ellah:** Concordo com a B. Verifiquei que não há faturas entre 01/03 e 20/03/2025, que é o único período onde as duas regras diferem na amostra, por isso a escolha não altera o resultado da análise 8. Fica a meteorológica por ser a mais simples de gerar, mas temos de referir no relatório que com outros dados o resultado poderia mudar.
+
 ---
 
 ## DD8 - Hierarquia de chefia dos empregados
