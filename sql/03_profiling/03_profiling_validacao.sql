@@ -90,3 +90,16 @@ LEFT JOIN products p ON p.supplyer = s.number
 LEFT JOIN invoices_lines il ON il.product = p.reference
 WHERE s.name IN ('Compras a Dinheiro', 'MaisRitmo (interno)')
 GROUP BY s.number, s.name;
+
+/* V13 (5.2) - unicidade da chave primária da FactVendas (NumeroFatura + ProdutoKey).
+   combos_A = todas as colunas do grão; combos_B = chave escolhida.
+   Esperado: linhas = combos_A = combos_B. Resultado: 93 | 93 | 93.
+   Complementa a V9 (mesma hipótese, contada em vez de listada). */
+SELECT COUNT(*) linhas,
+       COUNT(DISTINCT CONCAT(i.invoice_stamp_id,'|',il.product,'|',i.customer,'|',i.employee,'|',
+                             i.invoice_date,'|',i.payment_date,'|',p.supplyer,'|',i.currency)) combos_A,
+       COUNT(DISTINCT CONCAT(i.invoice_stamp_id,'|',il.product)) combos_B
+FROM invoices i
+JOIN invoices_lines il ON il.invoice_stamp_id = i.invoice_stamp_id
+JOIN products p ON p.reference = il.product;
+

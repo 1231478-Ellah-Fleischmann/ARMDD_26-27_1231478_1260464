@@ -58,7 +58,7 @@ Resumo das decisões em aberto:
 | DD5 | Que datas entram no modelo (fatura, pagamento, hora) | Só data da fatura |
 | DD6 | Semana do ano: ISO ou padrão do SQL Server | ISO |
 | DD7 | Estação do ano: astronómica ou meteorológica | Astronómica |
-| DD8 | Hierarquia de chefia dos empregados | Achatada em colunas |
+| DD8 | Hierarquia de chefia dos empregados | Achatada em colunas → **alterada para auto-referência (feedback do professor)** |
 | DD9 | Moeda: dimensão própria ou atributo | Dimensão própria |
 | DD10 | Registos incompletos nas dimensões | Membro "Desconhecido" |
 
@@ -393,6 +393,12 @@ Cada empregado guarda o nome do seu chefe. Os empregados sem chefe ficam com o p
 **Raphael:** Menos trabalho, iria pela A mesmo.
 **Ellah:** Opção A. A hierarquia tem só 2 níveis fixos. Os 2 empregados sem chefe ficam com "Sem chefe".
 
+**Decisão final (após o feedback do professor à parte 1): Opção B.**
+O professor pediu que o chefe fosse uma chave a apontar para a própria DimEmpregado, em vez do nome. A coluna `Chefe` passa a `ChefeKey` (FK para a DimEmpregado), com NULL nos 2 empregados sem chefe.
+
+Os dois contras da Opção B ficam resolvidos assim:
+- **SCD:** a `ChefeKey` aponta para a versão do chefe que é a atual no momento do carregamento. Se o chefe tiver uma versão nova, os subordinados continuam a apontar para a versão antiga, que é uma linha válida. Não é preciso atualizar os subordinados.
+- **Power BI:** como a hierarquia tem só 2 níveis, não é preciso `PATH`. O nome do chefe obtém-se juntando a DimEmpregado com ela própria (no Power Query ou com `LOOKUPVALUE`).
 ---
 
 ## DD9 - Moeda: dimensão própria ou atributo?
