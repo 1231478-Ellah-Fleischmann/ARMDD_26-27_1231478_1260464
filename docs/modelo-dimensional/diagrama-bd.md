@@ -22,7 +22,7 @@ config:
 flowchart TB
     subgraph FONTE["1 - Fontes de dados"]
         MR[("BD operacional<br/>MoreRhythm<br/>SQL Server 2025")]
-        ECB["Taxas de câmbio do BCE<br/>ficheiro CSV"]
+        Fonte_Externa["Fonte externa"]
     end
 
     subgraph STG["2 - Staging Area: MoreRhythm_SA"]
@@ -44,22 +44,22 @@ flowchart TB
         PBI["Power BI"]
     end
 
-    MR -- "<b>Carregamento incremental</b><br/>(só registos novos<br/>ou alterados desde<br/>a última execução)" --> E
-    ECB -- "<b>Ficheiro completo</b><br/>(dias sem taxa usam o último<br/>dia útil anterior)" --> E
+    MR --> E
+    Fonte_Externa --> E
 
-    CTRL -- "lê a data da<br/>última extração" --> E
-    E -- "atualiza a data da<br/>última extração" --> CTRL
-    E -- "correções<br/>P1, P2 e P3" --> LOG
-    E -- "Não corrigíveis" --> ERR
-    E -- "limpeza e<br/>transformação" --> T
-    MAP <-- "duplicados e<br/>moedas" --> T
+    CTRL --> E
+    E --> CTRL
+    E --> LOG
+    E --> ERR
+    E --> T
+    MAP <----> T
 
-    T -- "<b>1. Carregamento das dimensões</b><br/>(SCD, criação das SKs)" --> DIM
-    T -- "2. Carregamento dos<br/>factos" --> FACT
-    SCR -- "gerada uma vez" --> DIM
-    DIM -- "lookup<br/>das SKs" --> FACT
+    T --> DIM
+    T --> FACT
+    SCR --> DIM
+    DIM --> FACT
 
-    FACT -- "só leitura" --> PBI
+    FACT --> PBI
 ```
 
 ## 2. Fonte: MoreRhythm
