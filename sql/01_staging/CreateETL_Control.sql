@@ -1,9 +1,9 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateETL_Control.sql - Marca d'água de cada tabela da fonte (carga incremental)
-   Base de dados: MoreRhythm_StagingArea
+   CreateETL_Control.sql - Data de corte de cada tabela da fonte (Tabela 1)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
 IF OBJECT_ID('ETL_Control') IS NOT NULL
@@ -13,8 +13,8 @@ GO
 CREATE TABLE ETL_Control (
     TableName        varchar(50)   PRIMARY KEY,
     LastExtractedAt  datetime2(7)  NOT NULL DEFAULT '0001-01-01',
-    LastRunAt        datetime2(0)  NULL,
-    RowsExtracted    int           NULL
+    LastRunAt        datetime2(0),
+    RowsExtracted    int
 );
 
 -- Começa em 0001-01-01, por isso a primeira execução extrai tudo

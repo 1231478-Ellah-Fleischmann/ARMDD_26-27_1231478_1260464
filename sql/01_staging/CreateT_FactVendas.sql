@@ -1,22 +1,22 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateTR_FactSales.sql - Transformação: linhas de fatura limpas (destino FactVendas)
-   Base de dados: MoreRhythm_StagingArea
+   CreateT_FactVendas.sql - Transformação: linhas de fatura (destino FactVendas)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('TR_FactSales') IS NOT NULL
-    DROP TABLE TR_FactSales;
+IF OBJECT_ID('T_FactVendas') IS NOT NULL
+    DROP TABLE T_FactVendas;
 GO
 
 -- Guarda as chaves naturais; as chaves substitutas só são procuradas na carga do DM
-CREATE TABLE TR_FactSales (
-    LinhaID           varchar(25)   PRIMARY KEY,
+CREATE TABLE T_FactVendas (
+    LinhaID           varchar(25)   PRIMARY KEY,   -- invoice_line_stamp_id
     NumeroFatura      varchar(25),
     DataFatura        date,
     DataPagamento     date,
-    ClienteID         bigint,
+    ClienteID         bigint,                      -- já convertido pela MAP_Cliente
     ProdutoID         varchar(18),
     FornecedorID      bigint,
     EmpregadoID       int,

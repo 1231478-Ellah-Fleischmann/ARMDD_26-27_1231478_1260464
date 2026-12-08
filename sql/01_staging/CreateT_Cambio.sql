@@ -1,20 +1,21 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateAUX_ExchangeRate.sql - Taxa de câmbio de cada moeda para cada dia
-   Base de dados: MoreRhythm_StagingArea
+   CreateT_Cambio.sql - Transformação: taxa de câmbio de cada moeda para cada dia
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('AUX_ExchangeRate') IS NOT NULL
-    DROP TABLE AUX_ExchangeRate;
+IF OBJECT_ID('T_Cambio') IS NOT NULL
+    DROP TABLE T_Cambio;
 GO
 
--- Unidades da moeda por 1 euro, para todos os dias do calendário
-CREATE TABLE AUX_ExchangeRate (
-    ISOCode  char(3)        NOT NULL,
-    [Date]   date           NOT NULL,
-    Rate     numeric(12,6)  NOT NULL,
-    PRIMARY KEY (ISOCode, [Date])
+-- Reconstruída em cada execução a partir da E_ECB: euro a 1 e, nos fins de
+-- semana e feriados, a taxa do último dia útil anterior (secção 6.4)
+CREATE TABLE T_Cambio (
+    Data       date           NOT NULL,
+    CodigoISO  char(3)        NOT NULL,
+    Taxa       numeric(12,6)  NOT NULL,   -- unidades da moeda por 1 euro
+    PRIMARY KEY (Data, CodigoISO)
 );
 GO

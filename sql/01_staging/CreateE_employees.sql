@@ -1,22 +1,24 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateRAW_employees.sql - Extração: empregados
-   Base de dados: MoreRhythm_StagingArea
+   CreateE_employees.sql - Extração: empregados (Tabela 13)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('RAW_employees') IS NOT NULL
-    DROP TABLE RAW_employees;
+IF OBJECT_ID('E_employees') IS NOT NULL
+    DROP TABLE E_employees;
 GO
 
-CREATE TABLE RAW_employees (
-    number       numeric(6,0),
-    name         varchar(30),
-    [group]      varchar(20),
-    departament  varchar(20),
-    chief        numeric(6,0),
-    chief_name   varchar(30),   -- nome do chefe (employees juntada consigo própria)
-    changed_at   datetime2(7)
+CREATE TABLE E_employees (
+    number            numeric(6,0),
+    name              varchar(30),
+    [group]           varchar(20),
+    departament       varchar(20),
+    chief             numeric(6,0),
+    create_date       date,
+    create_time       time(7),
+    last_update_date  date,
+    last_update_time  time(7)
 );
 GO

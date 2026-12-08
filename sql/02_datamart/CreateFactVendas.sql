@@ -1,9 +1,9 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateFactVendas.sql - Tabela de factos das vendas (grão: linha de fatura)
-   Base de dados: MoreRhythm_DataMart
+   CreateFactVendas.sql - Tabela de factos das vendas, uma linha por linha de fatura (Tabela 4)
+   Base de dados: MoreRhythm_DM
    ===================================================================== */
-USE MoreRhythm_DataMart;
+USE MoreRhythm_DM;
 GO
 
 IF OBJECT_ID('FactVendas') IS NOT NULL
@@ -11,7 +11,6 @@ IF OBJECT_ID('FactVendas') IS NOT NULL
 GO
 
 CREATE TABLE FactVendas (
-    VendaKey          bigint IDENTITY PRIMARY KEY,
     DataFaturaKey     int  NOT NULL REFERENCES DimData (DataKey),
     DataPagamentoKey  int  NOT NULL REFERENCES DimData (DataKey),
     ClienteKey        int  NOT NULL REFERENCES DimCliente (ClienteKey),
@@ -33,9 +32,14 @@ CREATE TABLE FactVendas (
     ValorFreteEUR     numeric(19,6)  NOT NULL,
     ValorSemIVAEUR    numeric(19,6)  NOT NULL,
     ValorComIVAEUR    numeric(19,6)  NOT NULL,
-    TaxaCambio        numeric(12,6)  NOT NULL    -- não aditivo
+    TaxaCambio        numeric(12,6)  NOT NULL,   -- não aditivo
+
+    -- Chave primária = grão (linha de fatura). Como começa pelo NumeroFatura,
+    -- também serve para apagar e reinserir as linhas das faturas alteradas
+    PRIMARY KEY (NumeroFatura, ProdutoKey)
 );
 
--- Apagar e reinserir as linhas das faturas alteradas (secção 5.2)
-CREATE INDEX IX_FactVendas_NumeroFatura ON FactVendas (NumeroFatura);
+-- Índices nas chaves estrangeiras mais usadas nas consultas
+CREATE INDEX IX_FactVendas_DataFaturaKey ON FactVendas (DataFaturaKey);
+CREATE INDEX IX_FactVendas_ClienteKey    ON FactVendas (ClienteKey);
 GO

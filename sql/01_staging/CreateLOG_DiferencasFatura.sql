@@ -1,24 +1,24 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateLOG_InvoiceCorrection.sql - Registo das correções aos valores das faturas (P1, P2, P3)
-   Base de dados: MoreRhythm_StagingArea
+   CreateLOG_DiferencasFatura.sql - Correções feitas aos valores das faturas (Tabela 12)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('LOG_InvoiceCorrection') IS NOT NULL
-    DROP TABLE LOG_InvoiceCorrection;
+IF OBJECT_ID('LOG_DiferencasFatura') IS NOT NULL
+    DROP TABLE LOG_DiferencasFatura;
 GO
 
--- CorrectionType: P1 sinal trocado, P2 total dos produtos, P3 frete
-CREATE TABLE LOG_InvoiceCorrection (
-    LogID               int IDENTITY PRIMARY KEY,
-    CorrectionType      char(2)        NOT NULL,
-    InvoiceStampID      varchar(25)    NOT NULL,
-    InvoiceLineStampID  varchar(25),               -- só no P1
-    FieldName           varchar(30)    NOT NULL,
-    OriginalValue       numeric(19,6),
-    UsedValue           numeric(19,6),
-    LoadDate            datetime2(0)   NOT NULL DEFAULT SYSDATETIME()
+-- TipoCorrecao: P1 sinal trocado, P2 total dos produtos, P3 frete (secção 3.3)
+CREATE TABLE LOG_DiferencasFatura (
+    LogID             int IDENTITY   PRIMARY KEY,
+    TipoCorrecao      char(2)        NOT NULL,
+    NumeroFatura      varchar(25)    NOT NULL,
+    LinhaID           varchar(25),               -- só no P1
+    Campo             varchar(30)    NOT NULL,
+    ValorOriginal     numeric(19,6),
+    ValorUsado        numeric(19,6),
+    DataCarregamento  datetime2(0)   NOT NULL DEFAULT SYSDATETIME()
 );
 GO

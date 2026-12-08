@@ -1,16 +1,16 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateTR_Products.sql - Transformação: produtos limpos (destino DimProduto)
-   Base de dados: MoreRhythm_StagingArea
+   CreateT_Produto.sql - Transformação: produtos (destino DimProduto)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('TR_Products') IS NOT NULL
-    DROP TABLE TR_Products;
+IF OBJECT_ID('T_Produto') IS NOT NULL
+    DROP TABLE T_Produto;
 GO
 
-CREATE TABLE TR_Products (
+CREATE TABLE T_Produto (
     ProdutoID             varchar(18)   PRIMARY KEY,
     Designacao            varchar(60),
     Familia               varchar(60),

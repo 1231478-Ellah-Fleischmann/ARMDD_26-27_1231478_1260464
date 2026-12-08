@@ -1,16 +1,16 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateRAW_invoices_lines.sql - Extração: linhas das faturas
-   Base de dados: MoreRhythm_StagingArea
+   CreateE_invoices_lines.sql - Extração: linhas das faturas (Tabela 13)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('RAW_invoices_lines') IS NOT NULL
-    DROP TABLE RAW_invoices_lines;
+IF OBJECT_ID('E_invoices_lines') IS NOT NULL
+    DROP TABLE E_invoices_lines;
 GO
 
-CREATE TABLE RAW_invoices_lines (
+CREATE TABLE E_invoices_lines (
     invoice_line_stamp_id  char(25),
     invoice_stamp_id       char(25),
     product                char(18),
@@ -19,6 +19,9 @@ CREATE TABLE RAW_invoices_lines (
     unit_price             numeric(19,6),
     line_total             numeric(19,6),
     line_vat               numeric(19,6),
-    changed_at             datetime2(7)
+    create_date       date,
+    create_time       time(7),
+    last_update_date  date,
+    last_update_time  time(7)
 );
 GO

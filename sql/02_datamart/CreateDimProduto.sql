@@ -1,9 +1,9 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateDimProduto.sql - Dimensão produto (SCD 2)
-   Base de dados: MoreRhythm_DataMart
+   CreateDimProduto.sql - Dimensão produto, SCD 2 (Tabela 7)
+   Base de dados: MoreRhythm_DM
    ===================================================================== */
-USE MoreRhythm_DataMart;
+USE MoreRhythm_DM;
 GO
 
 IF OBJECT_ID('DimProduto') IS NOT NULL
@@ -21,9 +21,9 @@ CREATE TABLE DimProduto (
     TaxaIVA               numeric(2,0),
     PrecoVendaTabela      numeric(19,6),
     CustoTabela           numeric(19,6),
-    DataInicio            date           NOT NULL,
-    DataFim               date           NOT NULL DEFAULT '9999-12-31',
-    Atual                 bit            NOT NULL DEFAULT 1
+    DataInicio    date         NOT NULL,          -- 1900-01-01 na primeira versão
+    DataFim       date,                           -- NULL na versão atual
+    Atual         bit          NOT NULL DEFAULT 1
 );
 
 -- Procurar as versões de cada produto pela chave natural (usado na carga dos factos)

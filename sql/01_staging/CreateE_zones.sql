@@ -1,16 +1,16 @@
 /* =====================================================================
    ARMDD 2026/2027 - More Rhythm, SA
-   CreateRAW_zones.sql - Extração: zonas
-   Base de dados: MoreRhythm_StagingArea
+   CreateE_zones.sql - Extração: zonas (Tabela 13, sem colunas de auditoria na fonte)
+   Base de dados: MoreRhythm_SA
    ===================================================================== */
-USE MoreRhythm_StagingArea;
+USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('RAW_zones') IS NOT NULL
-    DROP TABLE RAW_zones;
+IF OBJECT_ID('E_zones') IS NOT NULL
+    DROP TABLE E_zones;
 GO
 
-CREATE TABLE RAW_zones (
+CREATE TABLE E_zones (
     code  numeric(5,0),
     zone  varchar(50)
 );
