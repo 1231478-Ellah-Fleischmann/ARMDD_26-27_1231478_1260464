@@ -1,0 +1,49 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CSV_BCE"
+  DTS:DTSID="{362330F9-B6BF-4F25-9E09-14DE6FF112FE}"
+  DTS:CreationName="FLATFILE">
+  <DTS:PropertyExpression
+    DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\BD\\ECB Data EUR GBP.csv"</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:Format="Delimited"
+      DTS:LocaleID="2070"
+      DTS:HeaderRowDelimiter="_x000A_"
+      DTS:ColumnNamesInFirstDataRow="True"
+      DTS:RowDelimiter=""
+      DTS:TextQualifier="_x0022_"
+      DTS:CodePage="1252"
+      DTS:ConnectionString="C:\Users\Raphael\Desktop\Armazém de Dados\ARMDD_26-27_1231478_1260464\BD\ECB Data EUR GBP.csv">
+      <DTS:FlatFileColumns>
+      <DTS:FlatFileColumn
+        DTS:ColumnType="Delimited"
+        DTS:ColumnDelimiter="_x002C_"
+        DTS:MaximumWidth="10"
+        DTS:DataType="129"
+        DTS:TextQualified="True"
+        DTS:ObjectName="DATE"
+        DTS:DTSID="{1CFD587F-1EB0-4D16-9BDF-CCE1A127FDD7}"
+        DTS:CreationName="" />
+      <DTS:FlatFileColumn
+        DTS:ColumnType="Delimited"
+        DTS:ColumnDelimiter="_x002C_"
+        DTS:MaximumWidth="20"
+        DTS:DataType="129"
+        DTS:TextQualified="True"
+        DTS:ObjectName="TIME_PERIOD"
+        DTS:DTSID="{F2625136-648A-4EF0-B8D2-323186B31688}"
+        DTS:CreationName="" />
+      <DTS:FlatFileColumn
+        DTS:ColumnType="Delimited"
+        DTS:ColumnDelimiter="_x000A_"
+        DTS:MaximumWidth="20"
+        DTS:DataType="129"
+        DTS:TextQualified="True"
+        DTS:ObjectName="Value"
+        DTS:DTSID="{5CD548E5-236E-423C-BE40-86397D327E86}"
+        DTS:CreationName="" />
+      </DTS:FlatFileColumns>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
