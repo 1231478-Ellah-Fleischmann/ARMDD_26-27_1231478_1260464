@@ -22,7 +22,7 @@ config:
 flowchart TB
     subgraph FONTE["1 - Fontes de dados"]
         MR[("BD operacional<br/>MoreRhythm<br/>SQL Server 2025")]
-        Fonte_Externa["Fonte externa"]
+        Fonte_Externa["Fontes de dados externas"]
     end
 
     subgraph STG["2 - Staging Area: MoreRhythm_SA"]
@@ -35,7 +35,7 @@ flowchart TB
     end
 
     subgraph DM["3 - Data Mart: MoreRhythm_DM"]
-        SCR["SQL Script<br/>DimData"]
+        SCR["Ficheiro<br/>DimData.csv"]
         DIM["Tabelas de Dimensões<br/>(Ex: DimCliente,<br/>DimFornecedor,<br/>DimProduto, etc.)"]
         FACT["Tabelas de Factos<br/>(FactVendas, grão: linha<br/>de fatura)"]
     end
