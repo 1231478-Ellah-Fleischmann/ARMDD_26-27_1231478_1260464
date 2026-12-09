@@ -15,7 +15,6 @@ CREATE TABLE T_Empregado (
     Nome             varchar(30),
     Grupo            varchar(20),
     Departamento     varchar(20),
-    ChefeID          int,           -- employees.chief; a ChefeKey é procurada na carga da DimEmpregado
-    UltimaAlteracao  datetime2(7)
+    ChefeID          int            -- employees.chief; a ChefeKey é procurada na carga da DimEmpregado
 );
 GO

@@ -19,7 +19,6 @@ CREATE TABLE T_Fornecedor (
     Localidade       varchar(43),
     Zona             varchar(50),
     Pais             nvarchar(50),
-    TipoFornecedor   varchar(20),
-    UltimaAlteracao  datetime2(7)
+    TipoFornecedor   varchar(20)
 );
 GO

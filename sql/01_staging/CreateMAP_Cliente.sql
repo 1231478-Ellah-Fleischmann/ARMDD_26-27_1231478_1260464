@@ -6,17 +6,17 @@
 USE MoreRhythm_SA;
 GO
 
-IF OBJECT_ID('MAP_Cliente') IS NOT NULL
-    DROP TABLE MAP_Cliente;
-GO
-
--- Todos os clientes já vistos. O Nome, o NIF e o CodigoPostal servem para
--- comparar um cliente novo com os já carregados (deteção de duplicados)
-CREATE TABLE MAP_Cliente (
-    NumeroOrigem  numeric(10,0)  PRIMARY KEY,   -- customers.number
-    ClienteID     bigint         NOT NULL,      -- menor número do grupo (= ClienteID no DM)
-    Nome          varchar(55),
-    NIF           varchar(20),
-    CodigoPostal  varchar(12)
-);
+-- Tabela persistente: só é criada se ainda não existir, para não perder os dados entre execuções
+IF OBJECT_ID('dbo.MAP_Cliente', 'U') IS NULL
+BEGIN
+    -- Todos os clientes já vistos. O Nome, o NIF e o CodigoPostal servem para
+    -- comparar um cliente novo com os já carregados (deteção de duplicados)
+    CREATE TABLE MAP_Cliente (
+        NumeroOrigem  numeric(10,0)  PRIMARY KEY,   -- customers.number
+        ClienteID     bigint         NOT NULL,      -- menor número do grupo (= ClienteID no DM)
+        Nome          varchar(55),
+        NIF           varchar(20),
+        CodigoPostal  varchar(12)
+    );
+END
 GO
