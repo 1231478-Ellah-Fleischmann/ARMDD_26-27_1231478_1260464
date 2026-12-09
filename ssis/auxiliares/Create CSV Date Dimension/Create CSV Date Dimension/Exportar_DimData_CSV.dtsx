@@ -1,0 +1,2564 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/8/2026 5:03:02 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELLAH"
+  DTS:CreatorName="ELLAH\ellah"
+  DTS:Description="DTS Wizard-generated package"
+  DTS:DTSID="{5F7550DD-042B-437D-8186-D8FC8276C3BA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2070"
+  DTS:MaxErrorCount="0"
+  DTS:ObjectName="Exportar_DimData_CSV"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{3D18BB70-9F3B-48F8-A981-B72207DAC923}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DestinationConnectionFlatFile]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{21583E10-DF32-43BF-8C89-C80F3A877E12}"
+      DTS:ObjectName="DestinationConnectionFlatFile">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="2070"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="1252"
+          DTS:ConnectionString="C:\Users\ellah\Desktop\DimData_gerada.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PK_Date"
+              DTS:DTSID="{6DDCC3C2-F824-41BA-94DE-A6B5CF3B949B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Date_Name"
+              DTS:DTSID="{66078B97-8B32-4A7F-B0CF-CB7A66CFD2CD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year"
+              DTS:DTSID="{B57C73E1-7B50-4A11-8189-F7BAC6C52AE9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year_Name"
+              DTS:DTSID="{ED785104-1275-4923-BAB2-9D74E57E64A8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year"
+              DTS:DTSID="{1AA19393-F87A-4315-96B2-6A73CA5E437D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year_Name"
+              DTS:DTSID="{3B24E6D0-41BA-43EB-A18A-09A45652723C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter"
+              DTS:DTSID="{0AC78408-3750-4B6E-91C9-340177BDB5F3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Name"
+              DTS:DTSID="{8F0797C8-4F3F-4321-B868-EFC0780621C3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester"
+              DTS:DTSID="{27B20F6E-FF7D-4CA6-B054-F84BBF469CE2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester_Name"
+              DTS:DTSID="{1951F0C9-AAD4-41CF-92FB-660C2F8B8B7A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month"
+              DTS:DTSID="{0D67D07D-2025-4D5E-9BD5-9A306B7D6FD0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Name"
+              DTS:DTSID="{419F6CE8-BD67-4185-BF77-65D20BCBE9E7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days"
+              DTS:DTSID="{786E0A4C-3537-4C9E-AA14-BE2D492C2D03}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Name"
+              DTS:DTSID="{BE7A5B48-8465-45FE-8B76-97A54DC5EF81}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="30"
+              DTS:DataType="135"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week"
+              DTS:DTSID="{8B02F90C-1794-4C61-8388-0187DF17A1A5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week_Name"
+              DTS:DTSID="{8C4D6C38-6D1A-4659-8971-0C1A9B157283}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Year"
+              DTS:DTSID="{C107A807-BFF8-4BD5-99BB-2FEA12C0E6F4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Year_Name"
+              DTS:DTSID="{E10F4E36-F3E5-444C-A0B4-CFD59AE9D564}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Half_Year"
+              DTS:DTSID="{2531DFD7-96D4-4F8C-824A-0B1632A9BD59}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Half_Year_Name"
+              DTS:DTSID="{B1FCD6E1-8548-4925-9C32-98E5EDE9C219}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Trimester"
+              DTS:DTSID="{FBC16638-488F-4829-BB10-036ED7F41239}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Trimester_Name"
+              DTS:DTSID="{32DE2D5C-2A00-4C56-8C1E-032BB5E9B400}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Quarter"
+              DTS:DTSID="{F0D27674-F458-4EBD-B98C-0124E1973F61}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Quarter_Name"
+              DTS:DTSID="{74AC2A1F-E2BF-47E0-8625-1EB4810F687C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Month"
+              DTS:DTSID="{401260BB-F572-405B-BDF4-AFF35797AA53}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Month_Name"
+              DTS:DTSID="{106174FF-048A-4A0A-A2F0-AC0D4030206D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Ten_Days"
+              DTS:DTSID="{471D69FD-3295-41F2-9E6E-D8EBC1F54435}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Ten_Days_Name"
+              DTS:DTSID="{7F853BF4-AA0C-4828-A559-97E45844C03E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Week"
+              DTS:DTSID="{4D7ECDD7-17C2-4335-9F85-C8EB12511163}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Day_Of_Week_Name"
+              DTS:DTSID="{A89F4C87-F724-4D5A-820C-D8080E50B3C3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week_Of_Year"
+              DTS:DTSID="{EB755B8E-09EE-45F5-8256-81B83065C5C1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Week_Of_Year_Name"
+              DTS:DTSID="{36E773DF-3CAC-4D26-B94A-08AEE7584789}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Year"
+              DTS:DTSID="{046ABFF9-7E81-4621-AC8D-3F93DB7367B3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Year_Name"
+              DTS:DTSID="{FB09275A-2C20-40BD-8395-6D132AFA6F6F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Half_Year"
+              DTS:DTSID="{69758FCF-C832-41AD-BB0B-C34255F5A9D4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Half_Year_Name"
+              DTS:DTSID="{5469DEFF-41B5-4DA6-8B22-F5FAE1EC65C3}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Trimester"
+              DTS:DTSID="{399FEA5B-F140-45BB-8DB3-BCA115EAFA94}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Trimester_Name"
+              DTS:DTSID="{8E44C182-9FC3-434B-9374-5542A4F59101}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Quarter"
+              DTS:DTSID="{3D1D083B-6274-4AA2-8C4C-7BD0E81DE5DB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Quarter_Name"
+              DTS:DTSID="{9A0808DC-6359-402A-9E14-F3A0A2D43AED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Month"
+              DTS:DTSID="{135EA38B-125D-423E-8934-37A2A2EC5AF2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Ten_Days_Of_Month_Name"
+              DTS:DTSID="{7F362415-8C43-4A43-8270-C7706B2639DF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Year"
+              DTS:DTSID="{F6B7CEDE-3F3F-4D70-8D7B-59287F243CE7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Year_Name"
+              DTS:DTSID="{73AD4238-9929-4B6E-A7E7-5CC30ABEFE6C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Half_Year"
+              DTS:DTSID="{E4CBE4AD-98B9-48EC-974B-3A448BAF5E4C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Half_Year_Name"
+              DTS:DTSID="{15530B14-8B32-4E81-8856-9D11F021FAC8}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Trimester"
+              DTS:DTSID="{9F7353CE-52BA-44A1-9CFB-96031ED5B74D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Trimester_Name"
+              DTS:DTSID="{D5D0BC6F-C5FD-4CD5-9B27-D46D1120018B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Quarter"
+              DTS:DTSID="{84C25FB1-A3AC-45D8-BA87-A2DA4312F526}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Month_Of_Quarter_Name"
+              DTS:DTSID="{98482A00-D62A-40D6-B2C0-99A3005D934E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Year"
+              DTS:DTSID="{232B74D2-4B83-49B9-B291-CE91D1F581F7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Year_Name"
+              DTS:DTSID="{2EDB186F-BC3C-4DEE-A165-886F8A4366E7}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Half_Year"
+              DTS:DTSID="{7432F9F8-2B50-4FED-9A44-1553BEBDBB64}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Quarter_Of_Half_Year_Name"
+              DTS:DTSID="{4912F3C5-D8B0-4AEF-8CD4-9EF5871B7887}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester_Of_Year"
+              DTS:DTSID="{0704D861-5D49-48A1-BD6C-BCAFB20E5822}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Trimester_Of_Year_Name"
+              DTS:DTSID="{61A21BC0-9FB4-4064-ABF0-D472911FE39A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="11"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year_Of_Year"
+              DTS:DTSID="{9D99E0F0-0246-466C-A80B-C8AF31EB385A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Half_Year_Of_Year_Name"
+              DTS:DTSID="{DCC5E26F-8D2A-4696-A713-78FA769ACC94}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[SourceConnectionOLEDB]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7DF603E8-F759-4810-B7F2-C2F3C26FB087}"
+      DTS:ObjectName="SourceConnectionOLEDB">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;User ID=&quot;&quot;;Initial Catalog=MoreRhythm_SA;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Persist Security Info=False;Initial File Name=&quot;&quot;;Trust Server Certificate=True;Server SPN=&quot;&quot;;Authentication=&quot;&quot;;Access Token=&quot;&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Exportar Dim Data"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{B5254A20-8C5F-48A1-A2C2-AFEC321FDCE3}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:FailPackageOnFailure="True"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Exportar Dim Data"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          defaultBufferSize="3145728"
+          version="1">
+          <components>
+            <component
+              refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv"
+              componentClassID="Microsoft.FlatFileDestination"
+              contactInfo="Flat File Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Destination"
+              localeId="2070"
+              name="Destination - DimData_gerada_csv"
+              validateExternalMetadata="False"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether the data will overwrite or append to the destination file."
+                  name="Overwrite">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the text to write to the destination file before any data is written."
+                  expressionType="Notify"
+                  name="Header"></property>
+                <property
+                  dataType="System.Boolean"
+                  description="When text qualifier is enabled, specifies whether the text qualifier in the data written to the destination file will be escaped or not."
+                  name="EscapeQualifier">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DestinationConnectionFlatFile]"
+                  connectionManagerRefId="Package.ConnectionManagers[DestinationConnectionFlatFile]"
+                  name="FlatFileConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input]"
+                  hasSideEffects="true"
+                  name="Flat File Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[PK_Date]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="PK_Date"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[PK_Date]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[PK_Date]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Date_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Date_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Date_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Date_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Year]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Half_Year]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Half_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Half_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Half_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Quarter]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Quarter"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Quarter_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Quarter_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Trimester]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Trimester"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Trimester_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Trimester_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Month"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Month_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Ten_Days"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ten_Days_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Week]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Week"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Week_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Week_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Half_Year]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Half_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Half_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Half_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Half_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Half_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Half_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Trimester]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Trimester"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Trimester]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Trimester_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Trimester_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Trimester_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Trimester_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Quarter]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Quarter"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Quarter]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Quarter_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Quarter_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Quarter_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Quarter_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Month]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Month"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Month]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Month]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Month_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Month_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Month_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Month_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Ten_Days]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Ten_Days"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Ten_Days]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Ten_Days]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Ten_Days_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Ten_Days_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Ten_Days_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Ten_Days_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Week]"
+                      cachedDataType="i4"
+                      cachedName="Day_Of_Week"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Week]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Week]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Day_Of_Week_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Day_Of_Week_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Week_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Week_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Week_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Week_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Week_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Week_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Of_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Ten_Days_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ten_Days_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Half_Year]"
+                      cachedDataType="i4"
+                      cachedName="Ten_Days_Of_Half_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Half_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Half_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ten_Days_Of_Half_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Half_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Trimester]"
+                      cachedDataType="i4"
+                      cachedName="Ten_Days_Of_Trimester"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Trimester]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Trimester_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ten_Days_Of_Trimester_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Trimester_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Trimester_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Quarter]"
+                      cachedDataType="i4"
+                      cachedName="Ten_Days_Of_Quarter"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Quarter]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Quarter_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ten_Days_Of_Quarter_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Quarter_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Quarter_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Month]"
+                      cachedDataType="i4"
+                      cachedName="Ten_Days_Of_Month"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Month]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Month]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Ten_Days_Of_Month_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Ten_Days_Of_Month_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Month_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Month_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Month_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Month_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Half_Year]"
+                      cachedDataType="i4"
+                      cachedName="Month_Of_Half_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Half_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Half_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Month_Of_Half_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Half_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Half_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Trimester]"
+                      cachedDataType="i4"
+                      cachedName="Month_Of_Trimester"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Trimester]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Trimester_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Month_Of_Trimester_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Trimester_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Trimester_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Quarter]"
+                      cachedDataType="i4"
+                      cachedName="Month_Of_Quarter"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Quarter]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Month_Of_Quarter_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Month_Of_Quarter_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Quarter_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Quarter_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Quarter_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Quarter_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Quarter_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Quarter_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Quarter_Of_Half_Year]"
+                      cachedDataType="i4"
+                      cachedName="Quarter_Of_Half_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Half_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Quarter_Of_Half_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Quarter_Of_Half_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Half_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Half_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Trimester_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Trimester_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Trimester_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Trimester_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Of_Year_Name]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Half_Year_Of_Year]"
+                      cachedDataType="i4"
+                      cachedName="Half_Year_Of_Year"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Of_Year]" />
+                    <inputColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].Columns[Half_Year_Of_Year_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Half_Year_Of_Year_Name"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year_Of_Year_Name]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Of_Year_Name]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[PK_Date]"
+                      dataType="dbTimeStamp"
+                      name="PK_Date" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Date_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Year]"
+                      dataType="dbTimeStamp"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year]"
+                      dataType="dbTimeStamp"
+                      name="Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter]"
+                      dataType="dbTimeStamp"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester]"
+                      dataType="dbTimeStamp"
+                      name="Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month]"
+                      dataType="dbTimeStamp"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days]"
+                      dataType="dbTimeStamp"
+                      name="Ten_Days" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week]"
+                      dataType="dbTimeStamp"
+                      name="Week" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Year]"
+                      dataType="i4"
+                      name="Day_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Half_Year]"
+                      dataType="i4"
+                      name="Day_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Trimester]"
+                      dataType="i4"
+                      name="Day_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Quarter]"
+                      dataType="i4"
+                      name="Day_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Month]"
+                      dataType="i4"
+                      name="Day_Of_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Ten_Days]"
+                      dataType="i4"
+                      name="Day_Of_Ten_Days" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Ten_Days_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Ten_Days_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Week]"
+                      dataType="i4"
+                      name="Day_Of_Week" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Day_Of_Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week_Of_Year]"
+                      dataType="i4"
+                      name="Week_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Week_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Week_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Year]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Half_Year]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Trimester]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Quarter]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Month]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Ten_Days_Of_Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Year]"
+                      dataType="i4"
+                      name="Month_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Half_Year]"
+                      dataType="i4"
+                      name="Month_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Trimester]"
+                      dataType="i4"
+                      name="Month_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Quarter]"
+                      dataType="i4"
+                      name="Month_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Month_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Year]"
+                      dataType="i4"
+                      name="Quarter_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Quarter_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Half_Year]"
+                      dataType="i4"
+                      name="Quarter_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Quarter_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Quarter_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester_Of_Year]"
+                      dataType="i4"
+                      name="Trimester_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Trimester_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Trimester_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year_Of_Year]"
+                      dataType="i4"
+                      name="Half_Year_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input].ExternalColumns[Half_Year_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Half_Year_Of_Year_Name" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+            </component>
+            <component
+              refId="Package\Exportar Dim Data\Source - DimData"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Source - DimData"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[DimData]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Exportar Dim Data\Source - DimData.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[SourceConnectionOLEDB]"
+                  connectionManagerRefId="Package.ConnectionManagers[SourceConnectionOLEDB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[PK_Date]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[PK_Date]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[PK_Date]"
+                      name="PK_Date"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Date_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Date_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Date_Name]"
+                      name="Date_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Year]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Year_Name]"
+                      name="Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year]"
+                      name="Half_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Name]"
+                      name="Half_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter]"
+                      name="Quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Name]"
+                      name="Quarter_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester]"
+                      name="Trimester"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Name]"
+                      name="Trimester_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month]"
+                      name="Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Name]"
+                      name="Month_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days]"
+                      name="Ten_Days"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Name]"
+                      name="Ten_Days_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week]"
+                      name="Week"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Name]"
+                      name="Week_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Year]"
+                      name="Day_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Year_Name]"
+                      name="Day_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Half_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Half_Year]"
+                      name="Day_Of_Half_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Half_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Half_Year_Name]"
+                      name="Day_Of_Half_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Trimester]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Trimester]"
+                      name="Day_Of_Trimester"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Trimester_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Trimester_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Trimester_Name]"
+                      name="Day_Of_Trimester_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Quarter]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Quarter]"
+                      name="Day_Of_Quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Quarter_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Quarter_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Quarter_Name]"
+                      name="Day_Of_Quarter_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Month]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Month]"
+                      name="Day_Of_Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Month_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Month_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Month_Name]"
+                      name="Day_Of_Month_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Ten_Days]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Ten_Days]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Ten_Days]"
+                      name="Day_Of_Ten_Days"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Ten_Days_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Ten_Days_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Ten_Days_Name]"
+                      name="Day_Of_Ten_Days_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Week]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Week]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Week]"
+                      name="Day_Of_Week"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Week_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Week_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Day_Of_Week_Name]"
+                      name="Day_Of_Week_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Of_Year]"
+                      name="Week_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Week_Of_Year_Name]"
+                      name="Week_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Year]"
+                      name="Ten_Days_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Year_Name]"
+                      name="Ten_Days_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Half_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Half_Year]"
+                      name="Ten_Days_Of_Half_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Half_Year_Name]"
+                      name="Ten_Days_Of_Half_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Trimester]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Trimester]"
+                      name="Ten_Days_Of_Trimester"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Trimester_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Trimester_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Trimester_Name]"
+                      name="Ten_Days_Of_Trimester_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Quarter]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Quarter]"
+                      name="Ten_Days_Of_Quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Quarter_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Quarter_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Quarter_Name]"
+                      name="Ten_Days_Of_Quarter_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Month]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Month]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Month]"
+                      name="Ten_Days_Of_Month"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Month_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Month_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Ten_Days_Of_Month_Name]"
+                      name="Ten_Days_Of_Month_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Year]"
+                      name="Month_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Year_Name]"
+                      name="Month_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Half_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Half_Year]"
+                      name="Month_Of_Half_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Half_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Half_Year_Name]"
+                      name="Month_Of_Half_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Trimester]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Trimester]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Trimester]"
+                      name="Month_Of_Trimester"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Trimester_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Trimester_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Trimester_Name]"
+                      name="Month_Of_Trimester_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Quarter]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Quarter]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Quarter]"
+                      name="Month_Of_Quarter"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Quarter_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Quarter_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Month_Of_Quarter_Name]"
+                      name="Month_Of_Quarter_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Year]"
+                      name="Quarter_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Year_Name]"
+                      name="Quarter_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Half_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Half_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Half_Year]"
+                      name="Quarter_Of_Half_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Half_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Quarter_Of_Half_Year_Name]"
+                      name="Quarter_Of_Half_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Of_Year]"
+                      name="Trimester_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Trimester_Of_Year_Name]"
+                      name="Trimester_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Of_Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year_Of_Year]"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Of_Year]"
+                      name="Half_Year_Of_Year"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Of_Year_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year_Of_Year_Name]"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].Columns[Half_Year_Of_Year_Name]"
+                      name="Half_Year_Of_Year_Name"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[PK_Date]"
+                      dataType="dbTimeStamp"
+                      name="PK_Date" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Date_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Date_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Year]"
+                      dataType="dbTimeStamp"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year]"
+                      dataType="dbTimeStamp"
+                      name="Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter]"
+                      dataType="dbTimeStamp"
+                      name="Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester]"
+                      dataType="dbTimeStamp"
+                      name="Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month]"
+                      dataType="dbTimeStamp"
+                      name="Month" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days]"
+                      dataType="dbTimeStamp"
+                      name="Ten_Days" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week]"
+                      dataType="dbTimeStamp"
+                      name="Week" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Year]"
+                      dataType="i4"
+                      name="Day_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Half_Year]"
+                      dataType="i4"
+                      name="Day_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Trimester]"
+                      dataType="i4"
+                      name="Day_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Quarter]"
+                      dataType="i4"
+                      name="Day_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Month]"
+                      dataType="i4"
+                      name="Day_Of_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Ten_Days]"
+                      dataType="i4"
+                      name="Day_Of_Ten_Days" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Ten_Days_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Ten_Days_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Week]"
+                      dataType="i4"
+                      name="Day_Of_Week" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Day_Of_Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Day_Of_Week_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week_Of_Year]"
+                      dataType="i4"
+                      name="Week_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Week_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Week_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Year]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Half_Year]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Trimester]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Quarter]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Month]"
+                      dataType="i4"
+                      name="Ten_Days_Of_Month" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Ten_Days_Of_Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Ten_Days_Of_Month_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Year]"
+                      dataType="i4"
+                      name="Month_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Half_Year]"
+                      dataType="i4"
+                      name="Month_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Trimester]"
+                      dataType="i4"
+                      name="Month_Of_Trimester" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Trimester_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Quarter]"
+                      dataType="i4"
+                      name="Month_Of_Quarter" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Month_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Month_Of_Quarter_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Year]"
+                      dataType="i4"
+                      name="Quarter_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Quarter_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Half_Year]"
+                      dataType="i4"
+                      name="Quarter_Of_Half_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Quarter_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Quarter_Of_Half_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester_Of_Year]"
+                      dataType="i4"
+                      name="Trimester_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Trimester_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Trimester_Of_Year_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year_Of_Year]"
+                      dataType="i4"
+                      name="Half_Year_Of_Year" />
+                    <externalMetadataColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output].ExternalColumns[Half_Year_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Half_Year_Of_Year_Name" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[PK_Date]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[PK_Date]"
+                      name="PK_Date" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Date_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Date_Name]"
+                      name="Date_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Year]"
+                      name="Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Year_Name]"
+                      name="Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year]"
+                      name="Half_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year_Name]"
+                      name="Half_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter]"
+                      name="Quarter" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Name]"
+                      name="Quarter_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester]"
+                      name="Trimester" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester_Name]"
+                      name="Trimester_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month]"
+                      name="Month" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Name]"
+                      name="Month_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days]"
+                      name="Ten_Days" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Name]"
+                      name="Ten_Days_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week]"
+                      name="Week" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week_Name]"
+                      name="Week_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Year]"
+                      name="Day_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Year_Name]"
+                      name="Day_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Half_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Half_Year]"
+                      name="Day_Of_Half_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Half_Year_Name]"
+                      name="Day_Of_Half_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Trimester]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Trimester]"
+                      name="Day_Of_Trimester" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Trimester_Name]"
+                      name="Day_Of_Trimester_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Quarter]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Quarter]"
+                      name="Day_Of_Quarter" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Quarter_Name]"
+                      name="Day_Of_Quarter_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Month]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Month]"
+                      name="Day_Of_Month" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Month_Name]"
+                      name="Day_Of_Month_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Ten_Days]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Ten_Days]"
+                      name="Day_Of_Ten_Days" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Ten_Days_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Ten_Days_Name]"
+                      name="Day_Of_Ten_Days_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Week]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Week]"
+                      name="Day_Of_Week" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Week_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Day_Of_Week_Name]"
+                      name="Day_Of_Week_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week_Of_Year]"
+                      name="Week_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Week_Of_Year_Name]"
+                      name="Week_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Year]"
+                      name="Ten_Days_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Year_Name]"
+                      name="Ten_Days_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Half_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Half_Year]"
+                      name="Ten_Days_Of_Half_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Half_Year_Name]"
+                      name="Ten_Days_Of_Half_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Trimester]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Trimester]"
+                      name="Ten_Days_Of_Trimester" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Trimester_Name]"
+                      name="Ten_Days_Of_Trimester_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Quarter]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Quarter]"
+                      name="Ten_Days_Of_Quarter" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Quarter_Name]"
+                      name="Ten_Days_Of_Quarter_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Month]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Month]"
+                      name="Ten_Days_Of_Month" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Month_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Ten_Days_Of_Month_Name]"
+                      name="Ten_Days_Of_Month_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Year]"
+                      name="Month_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Year_Name]"
+                      name="Month_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Half_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Half_Year]"
+                      name="Month_Of_Half_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Half_Year_Name]"
+                      name="Month_Of_Half_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Trimester]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Trimester]"
+                      name="Month_Of_Trimester" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Trimester_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Trimester_Name]"
+                      name="Month_Of_Trimester_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Quarter]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Quarter]"
+                      name="Month_Of_Quarter" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Quarter_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Month_Of_Quarter_Name]"
+                      name="Month_Of_Quarter_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Year]"
+                      name="Quarter_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Year_Name]"
+                      name="Quarter_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Half_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Half_Year]"
+                      name="Quarter_Of_Half_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Half_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Quarter_Of_Half_Year_Name]"
+                      name="Quarter_Of_Half_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester_Of_Year]"
+                      name="Trimester_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Trimester_Of_Year_Name]"
+                      name="Trimester_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year_Of_Year]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year_Of_Year]"
+                      name="Half_Year_Of_Year" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year_Of_Year_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[Half_Year_Of_Year_Name]"
+                      name="Half_Year_Of_Year_Name" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Exportar Dim Data.Paths[OLE DB Source Output]"
+              endId="Package\Exportar Dim Data\Destination - DimData_gerada_csv.Inputs[Flat File Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Exportar Dim Data\Source - DimData.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Exportar Dim Data"
+          TopLeft="5.5,5.50000000000004" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Exportar Dim Data">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\Exportar Dim Data\Source - DimData"
+          TopLeft="45.5,5.50000000000004" />
+        <NodeLayout
+          Size="242.666666666667,42.6666666666667"
+          Id="Package\Exportar Dim Data\Destination - DimData_gerada_csv"
+          TopLeft="5.50000000000001,108.166666666667" />
+        <EdgeLayout
+          Id="Package\Exportar Dim Data.Paths[OLE DB Source Output]"
+          TopLeft="126.833333333333,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
