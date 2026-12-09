@@ -50,3 +50,42 @@ ORDER BY name;
 SELECT c.[type], COUNT(DISTINCT i.invoice_stamp_id) n_faturas, SUM(i.products_total) total
 FROM invoices i JOIN customers c ON c.number = i.customer
 GROUP BY c.[type];
+
+/* F7 - Afirmações do relatório (secção 3.1) que ainda não tinham query */
+
+-- Datas distintas das faturas e dia da semana
+SELECT invoice_date, DATENAME(weekday, invoice_date) dia_semana, COUNT(*) n_faturas
+FROM invoices GROUP BY invoice_date ORDER BY invoice_date;
+
+-- Taxa de IVA dos produtos vendidos, por zona do cliente (Espanha incluída)
+SELECT z.zone, p.vat_rate, COUNT(*) n_linhas
+FROM invoices_lines il
+JOIN products p  ON p.reference = il.product
+JOIN invoices i  ON i.invoice_stamp_id = il.invoice_stamp_id
+JOIN customers c ON c.number = i.customer
+LEFT JOIN zones z ON z.code = c.zone
+GROUP BY z.zone, p.vat_rate;
+
+-- Tipo e tamanho das colunas char
+SELECT TABLE_NAME, COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH
+FROM INFORMATION_SCHEMA.COLUMNS WHERE DATA_TYPE = 'char' ORDER BY TABLE_NAME, COLUMN_NAME;
+
+-- Espaços à direita no invoice_stamp_id
+SELECT TOP 5 '[' + invoice_stamp_id + ']' valor, DATALENGTH(invoice_stamp_id) bytes, LEN(invoice_stamp_id) sem_espacos
+FROM invoices;
+
+-- Prefixo antes da vírgula: quantos distintos para quantas faturas
+SELECT COUNT(DISTINCT LEFT(invoice_stamp_id, CHARINDEX(',', invoice_stamp_id + ',') - 1)) prefixos,
+       COUNT(*) faturas
+FROM invoices;
+
+-- Produto repetido na mesma fatura
+SELECT invoice_stamp_id, product, COUNT(*) n
+FROM invoices_lines GROUP BY invoice_stamp_id, product HAVING COUNT(*) > 1;
+
+-- Tabelas sem colunas de auditoria
+SELECT t.TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES t
+WHERE t.TABLE_TYPE = 'BASE TABLE'
+  AND NOT EXISTS (SELECT 1 FROM INFORMATION_SCHEMA.COLUMNS c
+                  WHERE c.TABLE_NAME = t.TABLE_NAME AND c.COLUMN_NAME = 'last_update_date');

@@ -2,7 +2,7 @@
 
 **Data da análise:** 01/11/2026
 **Fonte:** BD `MoreRhythm` (amostra fornecida)
-**Scripts:** `sql/03_profiling/03_profiling_hipoteses.sql` (H0–H11) e `sql/03_profiling/03_profiling_followup.sql` (F1–F6)
+**Scripts:** `SQL Scripts/Profiling/03_profiling_hipoteses.sql` (H0–H11) e `SQL Scripts/Profiling/03_profiling_followup.sql` (F1–F6)
 
 ## 1. Abordagem
 

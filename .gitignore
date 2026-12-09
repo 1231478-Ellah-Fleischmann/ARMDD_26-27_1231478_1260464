@@ -22,10 +22,9 @@ Thumbs.db
 .DS_Store
 ~$*
 
-# Visual Studio / SSIS
-.vs/
-bin/
-obj/
-*.user
-*.suo
-*.dtproj.user
+# Ficheiros locais (não vão para o repositório)
+RELATÓRIO_TÉCNICO_ARMDD.docx
+docs/modelo-dimensional/diagramas-bd.md
+929689d0-4973-471b-9ffd-e2cc355e07ba.jpg
+Assessment Criteria for ARMDD Practical Work (2nd Part).pdf
+docs/parte2/imagens_implementação.md
