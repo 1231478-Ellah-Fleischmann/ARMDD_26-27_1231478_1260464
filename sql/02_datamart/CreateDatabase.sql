@@ -13,9 +13,3 @@ IF DB_ID('MoreRhythm_DM') IS NULL
 GO
 USE MoreRhythm_DM;
 GO
-
--- A FactVendas tem chaves estrangeiras para as dimensões: enquanto existir,
--- as dimensões não podem ser apagadas e recriadas. É recriada no fim por CreateFactVendas.sql
-IF OBJECT_ID('FactVendas') IS NOT NULL
-    DROP TABLE FactVendas;
-GO

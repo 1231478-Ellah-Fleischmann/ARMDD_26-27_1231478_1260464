@@ -19,7 +19,6 @@ CREATE TABLE T_Produto (
     Categoria             varchar(35),
     TaxaIVA               numeric(2,0),
     PrecoVendaTabela      numeric(19,6),
-    CustoTabela           numeric(19,6),
-    UltimaAlteracao       datetime2(7)
+    CustoTabela           numeric(19,6)
 );
 GO
