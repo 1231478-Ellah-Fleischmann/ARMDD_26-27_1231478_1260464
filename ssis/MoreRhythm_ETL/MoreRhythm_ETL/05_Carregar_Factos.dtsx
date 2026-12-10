@@ -1,0 +1,693 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/9/2026 07:28:32 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-D2FKS02"
+  DTS:CreatorName="DESKTOP-D2FKS02\Raphael"
+  DTS:DTSID="{047EB05A-48FF-4DCC-8330-608706F3F432}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2070"
+  DTS:ObjectName="05_Carregar_Factos"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{B841D77D-0A04-480F-83A6-F84E1D6BE023}">
+<DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+<DTS:Variables>
+
+</DTS:Variables>
+<DTS:Executables>
+<DTS:Executable DTS:refId="Package\Remover FKs" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{80332F8C-A7B7-4D86-858C-A0695B0D6EED}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Remover FKs" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Variables />
+<DTS:ObjectData>
+<SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Remover as FKs da FactVendas para o carregamento ser mais rápido (secção 5.2)&#xA;IF OBJECT_ID('FK_FactVendas_DataFatura')    IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_DataFatura;&#xA;IF OBJECT_ID('FK_FactVendas_DataPagamento') IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_DataPagamento;&#xA;IF OBJECT_ID('FK_FactVendas_Cliente')       IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Cliente;&#xA;IF OBJECT_ID('FK_FactVendas_Produto')       IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Produto;&#xA;IF OBJECT_ID('FK_FactVendas_Fornecedor')    IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Fornecedor;&#xA;IF OBJECT_ID('FK_FactVendas_Empregado')     IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Empregado;&#xA;IF OBJECT_ID('FK_FactVendas_Moeda')         IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Moeda;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Apagar faturas reprocessadas" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{2C0EDA6C-A496-49FA-9D77-26E487489E42}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Apagar faturas reprocessadas" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Variables />
+<DTS:PropertyExpression DTS:Name="SqlStatementSource">"-- Apagar as linhas das faturas que vão ser carregadas de novo (secção 2.5).\n-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)\nDELETE FROM FactVendas\nWHERE NumeroFatura IN (SELECT NumeroFatura FROM [" + @[$Project::StagingAreaDBName] + "].dbo.T_FactVendas);"</DTS:PropertyExpression>
+<DTS:ObjectData>
+<SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Apagar as linhas das faturas que vão ser carregadas de novo (secção 2.5).&#xA;-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)&#xA;DELETE FROM FactVendas&#xA;WHERE NumeroFatura IN (SELECT NumeroFatura FROM [MoreRhythm_SA].dbo.T_FactVendas);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Carregar FactVendas" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Data Flow Task" DTS:DTSID="{B3587B55-142D-4DEF-9DD0-C9E0D1890DBC}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Carregar FactVendas" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Variables />
+<DTS:ObjectData>
+<pipeline version="1">
+<components>
+<component refId="Package\Carregar FactVendas\T_FactVendas" componentClassID="Microsoft.OLEDBSource" contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7" description="OLE DB Source" name="T_FactVendas" usesDispositions="true" version="7">
+<properties>
+<property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+<property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset"></property>
+<property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+<property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Linhas de fatura já transformadas (chaves naturais e medidas)&#xA;SELECT NumeroFatura, DataFatura, DataPagamento, ClienteID, ProdutoID, FornecedorID, EmpregadoID, CodigoMoeda,&#xA;       Quantidade, PrecoUnitario, ValorProdutos, ValorIVA, ValorFrete, ValorSemIVA, ValorComIVA,&#xA;       PrecoUnitarioEUR, ValorProdutosEUR, ValorIVAEUR, ValorFreteEUR, ValorSemIVAEUR, ValorComIVAEUR, TaxaCambio&#xA;FROM T_FactVendas;</property>
+<property dataType="System.String" description="The variable that contains the SQL command to be executed." name="SqlCommandVariable"></property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+<property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">2</property>
+<property dataType="System.String" description="The mappings between the parameters in the SQL command and variables." name="ParameterMapping"></property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\T_FactVendas.Connections[OleDbConnection]" connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external" connectionManagerRefId="Project.ConnectionManagers[StagingArea]" name="OleDbConnection" />
+</connections>
+<outputs>
+<output refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output]" name="OLE DB Source Output">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[NumeroFatura]" dataType="str" codePage="1252" length="25" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[NumeroFatura]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[NumeroFatura]" name="NumeroFatura" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]" dataType="dbDate" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[DataFatura]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]" name="DataFatura" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]" dataType="dbDate" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[DataPagamento]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]" name="DataPagamento" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ClienteID]" dataType="i8" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ClienteID]" name="ClienteID" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ProdutoID]" dataType="str" codePage="1252" length="18" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ProdutoID]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ProdutoID]" name="ProdutoID" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[FornecedorID]" dataType="i8" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[FornecedorID]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[FornecedorID]" name="FornecedorID" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[EmpregadoID]" dataType="i4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[EmpregadoID]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[EmpregadoID]" name="EmpregadoID" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[CodigoMoeda]" dataType="str" codePage="1252" length="3" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[CodigoMoeda]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[CodigoMoeda]" name="CodigoMoeda" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[Quantidade]" dataType="numeric" precision="14" scale="4" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[Quantidade]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[Quantidade]" name="Quantidade" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[PrecoUnitario]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[PrecoUnitario]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[PrecoUnitario]" name="PrecoUnitario" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorProdutos]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorProdutos]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorProdutos]" name="ValorProdutos" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorIVA]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorIVA]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorIVA]" name="ValorIVA" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorFrete]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorFrete]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorFrete]" name="ValorFrete" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorSemIVA]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorSemIVA]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorSemIVA]" name="ValorSemIVA" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorComIVA]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorComIVA]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorComIVA]" name="ValorComIVA" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[PrecoUnitarioEUR]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[PrecoUnitarioEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[PrecoUnitarioEUR]" name="PrecoUnitarioEUR" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorProdutosEUR]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorProdutosEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorProdutosEUR]" name="ValorProdutosEUR" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorIVAEUR]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorIVAEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorIVAEUR]" name="ValorIVAEUR" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorFreteEUR]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorFreteEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorFreteEUR]" name="ValorFreteEUR" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorSemIVAEUR]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorSemIVAEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorSemIVAEUR]" name="ValorSemIVAEUR" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorComIVAEUR]" dataType="numeric" precision="19" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorComIVAEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorComIVAEUR]" name="ValorComIVAEUR" truncationRowDisposition="FailComponent" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[TaxaCambio]" dataType="numeric" precision="12" scale="6" errorOrTruncationOperation="Conversion" errorRowDisposition="FailComponent" externalMetadataColumnId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[TaxaCambio]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[TaxaCambio]" name="TaxaCambio" truncationRowDisposition="FailComponent" />
+</outputColumns>
+<externalMetadataColumns isUsed="True">
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[NumeroFatura]" dataType="str" codePage="1252" length="25" name="NumeroFatura" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[DataFatura]" dataType="dbDate" name="DataFatura" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[DataPagamento]" dataType="dbDate" name="DataPagamento" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]" dataType="i8" name="ClienteID" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ProdutoID]" dataType="str" codePage="1252" length="18" name="ProdutoID" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[FornecedorID]" dataType="i8" name="FornecedorID" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[EmpregadoID]" dataType="i4" name="EmpregadoID" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[CodigoMoeda]" dataType="str" codePage="1252" length="3" name="CodigoMoeda" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[Quantidade]" dataType="numeric" precision="14" scale="4" name="Quantidade" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[PrecoUnitario]" dataType="numeric" precision="19" scale="6" name="PrecoUnitario" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorProdutos]" dataType="numeric" precision="19" scale="6" name="ValorProdutos" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorIVA]" dataType="numeric" precision="19" scale="6" name="ValorIVA" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorFrete]" dataType="numeric" precision="19" scale="6" name="ValorFrete" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorSemIVA]" dataType="numeric" precision="19" scale="6" name="ValorSemIVA" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorComIVA]" dataType="numeric" precision="19" scale="6" name="ValorComIVA" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[PrecoUnitarioEUR]" dataType="numeric" precision="19" scale="6" name="PrecoUnitarioEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorProdutosEUR]" dataType="numeric" precision="19" scale="6" name="ValorProdutosEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorIVAEUR]" dataType="numeric" precision="19" scale="6" name="ValorIVAEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorFreteEUR]" dataType="numeric" precision="19" scale="6" name="ValorFreteEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorSemIVAEUR]" dataType="numeric" precision="19" scale="6" name="ValorSemIVAEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[ValorComIVAEUR]" dataType="numeric" precision="19" scale="6" name="ValorComIVAEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].ExternalColumns[TaxaCambio]" dataType="numeric" precision="12" scale="6" name="TaxaCambio" />
+</externalMetadataColumns>
+</output>
+<output refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output]" isErrorOut="true" name="OLE DB Source Error Output">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[NumeroFatura]" dataType="str" codePage="1252" length="25" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[NumeroFatura]" name="NumeroFatura" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[DataFatura]" dataType="dbDate" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[DataFatura]" name="DataFatura" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[DataPagamento]" dataType="dbDate" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[DataPagamento]" name="DataPagamento" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ClienteID]" dataType="i8" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ClienteID]" name="ClienteID" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ProdutoID]" dataType="str" codePage="1252" length="18" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ProdutoID]" name="ProdutoID" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[FornecedorID]" dataType="i8" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[FornecedorID]" name="FornecedorID" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[EmpregadoID]" dataType="i4" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[EmpregadoID]" name="EmpregadoID" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[CodigoMoeda]" dataType="str" codePage="1252" length="3" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[CodigoMoeda]" name="CodigoMoeda" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[Quantidade]" dataType="numeric" precision="14" scale="4" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[Quantidade]" name="Quantidade" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[PrecoUnitario]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[PrecoUnitario]" name="PrecoUnitario" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorProdutos]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorProdutos]" name="ValorProdutos" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorIVA]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorIVA]" name="ValorIVA" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorFrete]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorFrete]" name="ValorFrete" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorSemIVA]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorSemIVA]" name="ValorSemIVA" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorComIVA]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorComIVA]" name="ValorComIVA" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[PrecoUnitarioEUR]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[PrecoUnitarioEUR]" name="PrecoUnitarioEUR" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorProdutosEUR]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorProdutosEUR]" name="ValorProdutosEUR" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorIVAEUR]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorIVAEUR]" name="ValorIVAEUR" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorFreteEUR]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorFreteEUR]" name="ValorFreteEUR" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorSemIVAEUR]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorSemIVAEUR]" name="ValorSemIVAEUR" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorComIVAEUR]" dataType="numeric" precision="19" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ValorComIVAEUR]" name="ValorComIVAEUR" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[TaxaCambio]" dataType="numeric" precision="12" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[TaxaCambio]" name="TaxaCambio" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup DataFatura" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup DataFatura" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DataKey, Data FROM DimData</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (SELECT DataKey, Data FROM DimData) [refTable] where [refTable].[Data] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DataKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup DataFatura.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input].Columns[DataFatura]" cachedDataType="dbDate" cachedName="DataFatura" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">Data</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]" name="DataFaturaKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">DataKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup DataPagamento" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup DataPagamento" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DataKey, Data FROM DimData</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (SELECT DataKey, Data FROM DimData) [refTable] where [refTable].[Data] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DataKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup DataPagamento.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input].Columns[DataPagamento]" cachedDataType="dbDate" cachedName="DataPagamento" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">Data</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]" name="DataPagamentoKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">DataKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup Cliente" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup Cliente" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Versão atual de cada cliente&#xA;SELECT ClienteKey, ClienteID FROM DimCliente WHERE Atual = 1</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (-- Versão atual de cada cliente&#xA;SELECT ClienteKey, ClienteID FROM DimCliente WHERE Atual = 1) [refTable] where [refTable].[ClienteID] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ClienteID]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ClienteKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ClienteID" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup Cliente.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input].Columns[ClienteID]" cachedDataType="i8" cachedName="ClienteID" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ClienteID]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">ClienteID</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output].Columns[ClienteKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output].Columns[ClienteKeyLookup]" name="ClienteKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">ClienteKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup Produto" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup Produto" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Versão atual de cada produto&#xA;SELECT ProdutoKey, ProdutoID FROM DimProduto WHERE Atual = 1</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (-- Versão atual de cada produto&#xA;SELECT ProdutoKey, ProdutoID FROM DimProduto WHERE Atual = 1) [refTable] where [refTable].[ProdutoID] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ProdutoID]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ProdutoKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="ProdutoID" dataType="DT_STR" length="18" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup Produto.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input].Columns[ProdutoID]" cachedDataType="str" cachedCodepage="1252" cachedLength="18" cachedName="ProdutoID" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ProdutoID]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">ProdutoID</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output].Columns[ProdutoKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output].Columns[ProdutoKeyLookup]" name="ProdutoKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">ProdutoKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup Fornecedor" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup Fornecedor" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Versão atual de cada fornecedor&#xA;SELECT FornecedorKey, FornecedorID FROM DimFornecedor WHERE Atual = 1</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (-- Versão atual de cada fornecedor&#xA;SELECT FornecedorKey, FornecedorID FROM DimFornecedor WHERE Atual = 1) [refTable] where [refTable].[FornecedorID] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[FornecedorID]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="FornecedorKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="FornecedorID" dataType="DT_I8" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup Fornecedor.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input].Columns[FornecedorID]" cachedDataType="i8" cachedName="FornecedorID" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[FornecedorID]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">FornecedorID</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output].Columns[FornecedorKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output].Columns[FornecedorKeyLookup]" name="FornecedorKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">FornecedorKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup Empregado" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup Empregado" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Versão atual de cada empregado&#xA;SELECT EmpregadoKey, EmpregadoID FROM DimEmpregado WHERE Atual = 1</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (-- Versão atual de cada empregado&#xA;SELECT EmpregadoKey, EmpregadoID FROM DimEmpregado WHERE Atual = 1) [refTable] where [refTable].[EmpregadoID] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[EmpregadoID]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="EmpregadoKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="EmpregadoID" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup Empregado.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input].Columns[EmpregadoID]" cachedDataType="i4" cachedName="EmpregadoID" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[EmpregadoID]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">EmpregadoID</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output].Columns[EmpregadoKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output].Columns[EmpregadoKeyLookup]" name="EmpregadoKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">EmpregadoKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Lookup Moeda" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup Moeda" usesDispositions="true" version="6">
+<properties>
+<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT MoedaKey, CodigoISO FROM DimMoeda</property>
+<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (SELECT MoedaKey, CodigoISO FROM DimMoeda) [refTable] where [refTable].[CodigoISO] = ?</property>
+<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
+<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
+<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
+<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
+<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
+<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[CodigoMoeda]};</property>
+<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="MoedaKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CodigoISO" dataType="DT_STR" length="3" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\Lookup Moeda.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\Lookup Moeda.Inputs[Lookup Input]" name="Lookup Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Lookup Moeda.Inputs[Lookup Input].Columns[CodigoMoeda]" cachedDataType="str" cachedCodepage="1252" cachedLength="3" cachedName="CodigoMoeda" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[CodigoMoeda]">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">CodigoISO</property>
+<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
+</properties>
+</inputColumn>
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Moeda.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output].Columns[MoedaKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output].Columns[MoedaKeyLookup]" name="MoedaKeyLookup" truncationRowDisposition="FailComponent">
+<properties>
+<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">MoedaKey</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup Moeda.Inputs[Lookup Input]">
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup Moeda.Inputs[Lookup Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\Chaves desconhecidas" componentClassID="Microsoft.DerivedColumn" contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0" description="Creates new column values by applying expressions to transformation input columns." name="Chaves desconhecidas" usesDispositions="true">
+<inputs>
+<input refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[DataFaturaKeyLookup]" cachedDataType="i4" cachedName="DataFaturaKeyLookup" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[DataPagamentoKeyLookup]" cachedDataType="i4" cachedName="DataPagamentoKeyLookup" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[ClienteKeyLookup]" cachedDataType="i4" cachedName="ClienteKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output].Columns[ClienteKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[ProdutoKeyLookup]" cachedDataType="i4" cachedName="ProdutoKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output].Columns[ProdutoKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[FornecedorKeyLookup]" cachedDataType="i4" cachedName="FornecedorKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output].Columns[FornecedorKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[EmpregadoKeyLookup]" cachedDataType="i4" cachedName="EmpregadoKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output].Columns[EmpregadoKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[MoedaKeyLookup]" cachedDataType="i4" cachedName="MoedaKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output].Columns[MoedaKeyLookup]" />
+</inputColumns>
+<externalMetadataColumns />
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output]" description="Default Output of the Derived Column Transformation" exclusionGroup="1" name="Derived Column Output" synchronousInputId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataFaturaKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataFaturaKey]" name="DataFaturaKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(DataFaturaKeyLookup) ? -1 : DataFaturaKeyLookup</property>
+</properties>
+</outputColumn>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataPagamentoKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataPagamentoKey]" name="DataPagamentoKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(DataPagamentoKeyLookup) ? -1 : DataPagamentoKeyLookup</property>
+</properties>
+</outputColumn>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ClienteKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ClienteKey]" name="ClienteKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output].Columns[ClienteKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output].Columns[ClienteKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(ClienteKeyLookup) ? -1 : ClienteKeyLookup</property>
+</properties>
+</outputColumn>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ProdutoKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ProdutoKey]" name="ProdutoKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output].Columns[ProdutoKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output].Columns[ProdutoKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(ProdutoKeyLookup) ? -1 : ProdutoKeyLookup</property>
+</properties>
+</outputColumn>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[FornecedorKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[FornecedorKey]" name="FornecedorKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output].Columns[FornecedorKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output].Columns[FornecedorKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(FornecedorKeyLookup) ? -1 : FornecedorKeyLookup</property>
+</properties>
+</outputColumn>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[EmpregadoKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[EmpregadoKey]" name="EmpregadoKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output].Columns[EmpregadoKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output].Columns[EmpregadoKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(EmpregadoKeyLookup) ? -1 : EmpregadoKeyLookup</property>
+</properties>
+</outputColumn>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[MoedaKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[MoedaKey]" name="MoedaKey" truncationRowDisposition="FailComponent">
+<properties>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output].Columns[MoedaKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output].Columns[MoedaKeyLookup]}</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(MoedaKeyLookup) ? -1 : MoedaKeyLookup</property>
+</properties>
+</outputColumn>
+</outputColumns>
+<externalMetadataColumns />
+</output>
+<output refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Error Output]" description="Error Output of the Derived Column Transformation" exclusionGroup="1" isErrorOut="true" name="Derived Column Error Output" synchronousInputId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+<component refId="Package\Carregar FactVendas\FactVendas" componentClassID="Microsoft.OLEDBDestination" contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4" description="OLE DB Destination" name="FactVendas" usesDispositions="true" version="4">
+<properties>
+<property dataType="System.Int32" description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out." name="CommandTimeout">0</property>
+<property dataType="System.String" description="Specifies the name of the database object used to open a rowset." name="OpenRowset">[dbo].[FactVendas]</property>
+<property dataType="System.String" description="Specifies the variable that contains the name of the database object used to open a rowset." name="OpenRowsetVariable"></property>
+<property dataType="System.String" description="The SQL command to be executed." name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
+<property dataType="System.Boolean" description="Forces the use of the DefaultCodePage property value when describing character data." name="AlwaysUseDefaultCodePage">false</property>
+<property dataType="System.Int32" description="Specifies the mode used to access the database." name="AccessMode" typeConverter="AccessMode">3</property>
+<property dataType="System.Boolean" description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on." name="FastLoadKeepIdentity">false</property>
+<property dataType="System.Boolean" description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on." name="FastLoadKeepNulls">true</property>
+<property dataType="System.String" description="Specifies options to be used with fast load.  Applies only if fast load is turned on." name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+<property dataType="System.Int32" description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on." name="FastLoadMaxInsertCommitSize">2147483647</property>
+</properties>
+<connections>
+<connection refId="Package\Carregar FactVendas\FactVendas.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
+</connections>
+<inputs>
+<input refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input]" errorOrTruncationOperation="Insert" errorRowDisposition="FailComponent" hasSideEffects="true" name="OLE DB Destination Input">
+<inputColumns>
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[DataFaturaKey]" cachedDataType="i4" cachedName="DataFaturaKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataFaturaKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataFaturaKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[DataPagamentoKey]" cachedDataType="i4" cachedName="DataPagamentoKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataPagamentoKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataPagamentoKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ClienteKey]" cachedDataType="i4" cachedName="ClienteKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ClienteKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ProdutoKey]" cachedDataType="i4" cachedName="ProdutoKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ProdutoKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[FornecedorKey]" cachedDataType="i4" cachedName="FornecedorKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[FornecedorKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[FornecedorKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[EmpregadoKey]" cachedDataType="i4" cachedName="EmpregadoKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[EmpregadoKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[EmpregadoKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[MoedaKey]" cachedDataType="i4" cachedName="MoedaKey" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[MoedaKey]" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[MoedaKey]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[NumeroFatura]" cachedDataType="str" cachedCodepage="1252" cachedLength="25" cachedName="NumeroFatura" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[NumeroFatura]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[NumeroFatura]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[Quantidade]" cachedDataType="numeric" cachedPrecision="14" cachedScale="4" cachedName="Quantidade" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[Quantidade]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[Quantidade]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[PrecoUnitario]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="PrecoUnitario" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitario]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[PrecoUnitario]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorProdutos]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorProdutos" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutos]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorProdutos]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorIVA]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorIVA" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVA]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorIVA]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorFrete]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorFrete" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFrete]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorFrete]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorSemIVA]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorSemIVA" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVA]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorSemIVA]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorComIVA]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorComIVA" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVA]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorComIVA]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[PrecoUnitarioEUR]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="PrecoUnitarioEUR" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitarioEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[PrecoUnitarioEUR]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorProdutosEUR]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorProdutosEUR" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutosEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorProdutosEUR]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorIVAEUR]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorIVAEUR" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVAEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorIVAEUR]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorFreteEUR]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorFreteEUR" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFreteEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorFreteEUR]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorSemIVAEUR]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorSemIVAEUR" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVAEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorSemIVAEUR]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[ValorComIVAEUR]" cachedDataType="numeric" cachedPrecision="19" cachedScale="6" cachedName="ValorComIVAEUR" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVAEUR]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[ValorComIVAEUR]" />
+<inputColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].Columns[TaxaCambio]" cachedDataType="numeric" cachedPrecision="12" cachedScale="6" cachedName="TaxaCambio" externalMetadataColumnId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[TaxaCambio]" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[TaxaCambio]" />
+</inputColumns>
+<externalMetadataColumns isUsed="True">
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataFaturaKey]" dataType="i4" name="DataFaturaKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataPagamentoKey]" dataType="i4" name="DataPagamentoKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteKey]" dataType="i4" name="ClienteKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoKey]" dataType="i4" name="ProdutoKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[FornecedorKey]" dataType="i4" name="FornecedorKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[EmpregadoKey]" dataType="i4" name="EmpregadoKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[MoedaKey]" dataType="i4" name="MoedaKey" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[NumeroFatura]" dataType="str" codePage="1252" length="25" name="NumeroFatura" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[Quantidade]" dataType="numeric" precision="14" scale="4" name="Quantidade" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitario]" dataType="numeric" precision="19" scale="6" name="PrecoUnitario" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutos]" dataType="numeric" precision="19" scale="6" name="ValorProdutos" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVA]" dataType="numeric" precision="19" scale="6" name="ValorIVA" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFrete]" dataType="numeric" precision="19" scale="6" name="ValorFrete" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVA]" dataType="numeric" precision="19" scale="6" name="ValorSemIVA" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVA]" dataType="numeric" precision="19" scale="6" name="ValorComIVA" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitarioEUR]" dataType="numeric" precision="19" scale="6" name="PrecoUnitarioEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutosEUR]" dataType="numeric" precision="19" scale="6" name="ValorProdutosEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVAEUR]" dataType="numeric" precision="19" scale="6" name="ValorIVAEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFreteEUR]" dataType="numeric" precision="19" scale="6" name="ValorFreteEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVAEUR]" dataType="numeric" precision="19" scale="6" name="ValorSemIVAEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVAEUR]" dataType="numeric" precision="19" scale="6" name="ValorComIVAEUR" />
+<externalMetadataColumn refId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[TaxaCambio]" dataType="numeric" precision="12" scale="6" name="TaxaCambio" />
+</externalMetadataColumns>
+</input>
+</inputs>
+<outputs>
+<output refId="Package\Carregar FactVendas\FactVendas.Outputs[OLE DB Destination Error Output]" exclusionGroup="1" isErrorOut="true" name="OLE DB Destination Error Output" synchronousInputId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input]">
+<outputColumns>
+<outputColumn refId="Package\Carregar FactVendas\FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
+<outputColumn refId="Package\Carregar FactVendas\FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
+</outputColumns>
+<externalMetadataColumns />
+</output>
+</outputs>
+</component>
+</components>
+<paths>
+<path refId="Package\Carregar FactVendas.Paths[OLE DB Source Output]" endId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]" name="OLE DB Source Output" startId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup DataFatura Match Output]" endId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]" name="Lookup DataFatura Match Output" startId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup DataPagamento Match Output]" endId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]" name="Lookup DataPagamento Match Output" startId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup Cliente Match Output]" endId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input]" name="Lookup Cliente Match Output" startId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup Produto Match Output]" endId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input]" name="Lookup Produto Match Output" startId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup Fornecedor Match Output]" endId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input]" name="Lookup Fornecedor Match Output" startId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup Empregado Match Output]" endId="Package\Carregar FactVendas\Lookup Moeda.Inputs[Lookup Input]" name="Lookup Empregado Match Output" startId="Package\Carregar FactVendas\Lookup Empregado.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Lookup Moeda Match Output]" endId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input]" name="Lookup Moeda Match Output" startId="Package\Carregar FactVendas\Lookup Moeda.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[Derived Column Output]" endId="Package\Carregar FactVendas\FactVendas.Inputs[OLE DB Destination Input]" name="Derived Column Output" startId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output]" />
+</paths>
+</pipeline>
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Recriar FKs" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{F5C4AFC8-5F09-493E-8337-B2DF1C6F9781}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Recriar FKs" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Variables />
+<DTS:ObjectData>
+<SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Recriar as FKs da FactVendas, verificando os dados carregados (WITH CHECK)&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_DataFatura    FOREIGN KEY (DataFaturaKey)    REFERENCES DimData (DataKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_DataPagamento FOREIGN KEY (DataPagamentoKey) REFERENCES DimData (DataKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Cliente       FOREIGN KEY (ClienteKey)       REFERENCES DimCliente (ClienteKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Produto       FOREIGN KEY (ProdutoKey)       REFERENCES DimProduto (ProdutoKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Fornecedor    FOREIGN KEY (FornecedorKey)    REFERENCES DimFornecedor (FornecedorKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Empregado     FOREIGN KEY (EmpregadoKey)     REFERENCES DimEmpregado (EmpregadoKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Moeda         FOREIGN KEY (MoedaKey)         REFERENCES DimMoeda (MoedaKey);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+</DTS:ObjectData>
+</DTS:Executable>
+</DTS:Executables>
+<DTS:PrecedenceConstraints>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{02C809E1-2820-43D5-8E0F-3EB50C0F75E6\}]" DTS:CreationName="" DTS:DTSID="{02C809E1-2820-43D5-8E0F-3EB50C0F75E6}" DTS:From="Package\Remover FKs" DTS:LogicalAnd="True" DTS:ObjectName="{02C809E1-2820-43D5-8E0F-3EB50C0F75E6}" DTS:To="Package\Apagar faturas reprocessadas" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{B49B37F8-99D2-4575-8011-C561B3FE4A5A\}]" DTS:CreationName="" DTS:DTSID="{B49B37F8-99D2-4575-8011-C561B3FE4A5A}" DTS:From="Package\Apagar faturas reprocessadas" DTS:LogicalAnd="True" DTS:ObjectName="{B49B37F8-99D2-4575-8011-C561B3FE4A5A}" DTS:To="Package\Carregar FactVendas" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{112EC538-DC98-4FAA-A65A-557EA1A3101F\}]" DTS:CreationName="" DTS:DTSID="{112EC538-DC98-4FAA-A65A-557EA1A3101F}" DTS:From="Package\Carregar FactVendas" DTS:LogicalAnd="True" DTS:ObjectName="{112EC538-DC98-4FAA-A65A-557EA1A3101F}" DTS:To="Package\Recriar FKs" />
+</DTS:PrecedenceConstraints>
+</DTS:Executable>
