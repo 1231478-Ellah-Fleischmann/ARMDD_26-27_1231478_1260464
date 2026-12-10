@@ -12,8 +12,8 @@
   DTS:ObjectName="04_Carregar_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{131D29B5-1E10-4D26-8184-686DDEEEABE3}">
+  DTS:VersionBuild="9"
+  DTS:VersionGUID="{9BC9D448-1676-4F22-A15A-E6105205C00A}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -28,6 +28,665 @@
     </DTS:Variable>
   </DTS:Variables>
   <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carregar Dimensões de Negócio"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{9354B0BE-AA2C-4146-9CA1-83BDA2E89CE7}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar Dimensões de Negócio">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{28AE1230-3D31-464B-96C6-60F210F74DC7}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Carregar DimMoeda"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1)"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="Atualizar moedas (tipo 1)"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimMoeda] SET [Nome] = ?,[Simbolo] = ? WHERE [CodigoISO] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].Columns[CodigoISO]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="CodigoISO"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].Columns[Nome]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Nome"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].Columns[Simbolo]"
+                          cachedDataType="wstr"
+                          cachedLength="5"
+                          cachedName="Simbolo"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          dataType="wstr"
+                          length="50"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          dataType="wstr"
+                          length="5"
+                          name="Param_1">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="Param_2">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Inserir moedas novas"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimMoeda]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].Columns[CodigoISO]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="CodigoISO"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoISO]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].Columns[Nome]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Nome"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].Columns[Simbolo]"
+                          cachedDataType="wstr"
+                          cachedLength="5"
+                          cachedName="Simbolo"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[Simbolo]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[MoedaKey]"
+                          dataType="i4"
+                          name="MoedaKey" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoISO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="CodigoISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                          dataType="wstr"
+                          length="50"
+                          name="Nome" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input].ExternalColumns[Simbolo]"
+                          dataType="wstr"
+                          length="5"
+                          name="Simbolo" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="MAP_Moeda"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CodigoISO, Nome, Simbolo FROM MAP_Moeda</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Connections[OleDbConnection]"
+                      connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].ExternalColumns[CodigoISO]"
+                          length="3"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]"
+                          name="CodigoISO"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]"
+                          name="Nome"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].ExternalColumns[Simbolo]"
+                          length="5"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]"
+                          name="Simbolo"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].ExternalColumns[CodigoISO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="CodigoISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                          dataType="wstr"
+                          length="50"
+                          name="Nome" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].ExternalColumns[Simbolo]"
+                          dataType="wstr"
+                          length="5"
+                          name="Simbolo" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[CodigoISO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[CodigoISO]"
+                          name="CodigoISO" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                          name="Nome" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[Simbolo]"
+                          dataType="wstr"
+                          length="5"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[Simbolo]"
+                          name="Simbolo" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda"
+                  componentClassID="Microsoft.SCD"
+                  contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+                  description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+                  name="SCD DimMoeda"
+                  version="3">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SELECT statement used to create a schema rowset."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [CodigoISO], [Nome], [Simbolo] FROM [dbo].[DimMoeda]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                      name="CurrentRowWhere"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                      name="UpdateChangingAttributeHistory">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                      name="FailOnFixedAttributeChange">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the column name for the inferred member."
+                      name="InferredMemberIndicator"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether inferred member updates are detected."
+                      name="EnableInferredMember">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                      name="FailOnLookupFailure">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies that all rows in the input are new or the transformation detects the change type."
+                      name="IncomingRowChangeType"
+                      typeConverter="IncomingRowChangeType">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Connections[LookupConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="Defines the connection to use for lookups in the dimension table"
+                      name="LookupConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]"
+                      name="Slowly Changing Dimension Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].Columns[CodigoISO]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="3"
+                          cachedName="CodigoISO"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoISO]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].Columns[Nome]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Nome"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].ExternalColumns[Nome]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].Columns[Simbolo]"
+                          cachedDataType="wstr"
+                          cachedLength="5"
+                          cachedName="Simbolo"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].ExternalColumns[Simbolo]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoISO]"
+                          codePage="1252"
+                          dataType="str"
+                          length="3"
+                          name="CodigoISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].ExternalColumns[Nome]"
+                          dataType="wstr"
+                          length="50"
+                          name="Nome" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input].ExternalColumns[Simbolo]"
+                          dataType="wstr"
+                          length="5"
+                          name="Simbolo" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[Unchanged Output]"
+                      description="Unchanged rows"
+                      exclusionGroup="1"
+                      name="Unchanged Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[New Output]"
+                      description="New rows"
+                      exclusionGroup="1"
+                      name="New Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[Fixed Attribute Output]"
+                      description="Rows with changes in columns tagged FixedAttribute"
+                      exclusionGroup="1"
+                      name="Fixed Attribute Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[Changing Attribute Updates Output]"
+                      description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                      exclusionGroup="1"
+                      name="Changing Attribute Updates Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[Historical Attribute Inserts Output]"
+                      description="HistoricalAttribute (Type 2) changes result in these new rows"
+                      exclusionGroup="2"
+                      name="Historical Attribute Inserts Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[Inferred Member Updates Output]"
+                      description="Information to update unpopulated initial dimension row"
+                      exclusionGroup="1"
+                      name="Inferred Member Updates Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[Changing Attribute Updates Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1).Inputs[OLE DB Command Input]"
+                  name="Changing Attribute Updates Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[Changing Attribute Updates Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[New Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas.Inputs[OLE DB Destination Input]"
+                  name="New Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Outputs[New Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[OLE DB Source Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda.Inputs[Slowly Changing Dimension Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Carregar Dimensões Temporais"
       DTS:CreationName="STOCK:SEQUENCE"
@@ -1043,7 +1702,7 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="152,42.6666666666667"
           Id="Package\Carregar Dimensões Temporais\DimData vazia?"
@@ -1095,6 +1754,17 @@
           Size="258,255.333333333334"
           Id="Package\Carregar Dimensões Temporais"
           TopLeft="28.7499987147749,66.2999968385697" />
+        <NodeLayout
+          Size="173.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda"
+          TopLeft="66.0952192559134,16.7142801352911" />
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="280.666666666667,213.333333333334"
+          Size="280.666666666667,256.666666666667"
+          Id="Package\Carregar Dimensões de Negócio"
+          TopLeft="355.357126971441,63.2857115404947" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -1216,6 +1886,193 @@
         <Name>TableInfoObjectType</Name>
         <Value
           type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="137.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda"
+          TopLeft="244.833333333333,5.50000000000004" />
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda"
+          TopLeft="208.833333333333,108.166666666667" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[OLE DB Source Output]"
+          TopLeft="313.5,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.6666666666666,60.0000000000001"
+              Start="0,0"
+              End="-28.6666666666666,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-24.6666666666666,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.6666666666666,30"
+                    Point2="-28.6666666666666,30"
+                    Point3="-28.6666666666666,34" />
+                  <mssgle:LineSegment
+                    End="-28.6666666666666,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas"
+          TopLeft="86.499997586012,220.83333303531" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[New Output]"
+          TopLeft="260.833333333333,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-83.6666690806547,69.9999997019769"
+              Start="0,0"
+              End="-83.6666690806547,62.4999997019769">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.4374998789281" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.4374998789281"
+                    Point2="0,28.4374998789281"
+                    Point3="-4,28.4374998789281" />
+                  <mssgle:LineSegment
+                    End="-79.6666690806547,28.4374998789281" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-79.6666690806547,28.4374998789281"
+                    Point2="-83.6666690806547,28.4374998789281"
+                    Point3="-83.6666690806547,32.4374998789281" />
+                  <mssgle:LineSegment
+                    End="-83.6666690806547,62.4999997019769" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-68.9247212590773,33.4374998789281,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="198.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1)"
+          TopLeft="367.166662583749,219.833333065113" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[Changing Attribute Updates Output]"
+          TopLeft="308.833333333333,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="157.666662583749,68.9999997317792"
+              Start="0,0"
+              End="157.666662583749,61.4999997317792">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.0312498910353" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.0312498910353"
+                    Point2="0,28.0312498910353"
+                    Point3="4,28.0312498910353" />
+                  <mssgle:LineSegment
+                    End="153.666662583749,28.0312498910353" />
+                  <mssgle:CubicBezierSegment
+                    Point1="153.666662583749,28.0312498910353"
+                    Point2="157.666662583749,28.0312498910353"
+                    Point3="157.666662583749,32.0312498910353" />
+                  <mssgle:LineSegment
+                    End="157.666662583749,61.4999997317792" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0.299425041874287,33.0312498910353,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{C9A9678E-63B3-48C6-A082-73CAC195B6D9}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimMoeda]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CodigoISO&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Nome&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Simbolo&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
