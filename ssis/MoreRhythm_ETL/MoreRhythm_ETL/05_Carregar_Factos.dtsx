@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
-  DTS:CreationDate="12/9/2026 07:28:32 PM"
+  DTS:CreationDate="12/10/2026 11:46:09 AM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="DESKTOP-D2FKS02"
   DTS:CreatorName="DESKTOP-D2FKS02\Raphael"
@@ -19,20 +19,20 @@
 
 </DTS:Variables>
 <DTS:Executables>
-<DTS:Executable DTS:refId="Package\Remover FKs" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{80332F8C-A7B7-4D86-858C-A0695B0D6EED}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Remover FKs" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Executable DTS:refId="Package\Remover FKs" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{8BB47C96-6324-4CF6-9D30-E35D24FD13FB}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Remover FKs" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
 <DTS:Variables />
 <DTS:ObjectData>
 <SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Remover as FKs da FactVendas para o carregamento ser mais rápido (secção 5.2)&#xA;IF OBJECT_ID('FK_FactVendas_DataFatura')    IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_DataFatura;&#xA;IF OBJECT_ID('FK_FactVendas_DataPagamento') IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_DataPagamento;&#xA;IF OBJECT_ID('FK_FactVendas_Cliente')       IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Cliente;&#xA;IF OBJECT_ID('FK_FactVendas_Produto')       IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Produto;&#xA;IF OBJECT_ID('FK_FactVendas_Fornecedor')    IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Fornecedor;&#xA;IF OBJECT_ID('FK_FactVendas_Empregado')     IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Empregado;&#xA;IF OBJECT_ID('FK_FactVendas_Moeda')         IS NOT NULL ALTER TABLE FactVendas DROP CONSTRAINT FK_FactVendas_Moeda;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
 </DTS:ObjectData>
 </DTS:Executable>
-<DTS:Executable DTS:refId="Package\Apagar faturas reprocessadas" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{2C0EDA6C-A496-49FA-9D77-26E487489E42}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Apagar faturas reprocessadas" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Executable DTS:refId="Package\Apagar faturas reprocessadas" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{109CBDD0-CF3C-4490-9BDB-884536D8F9C0}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Apagar faturas reprocessadas" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
 <DTS:Variables />
-<DTS:PropertyExpression DTS:Name="SqlStatementSource">"-- Apagar as linhas das faturas que vão ser carregadas de novo (secção 2.5).\n-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)\nDELETE FROM FactVendas\nWHERE NumeroFatura IN (SELECT NumeroFatura FROM [" + @[$Project::StagingAreaDBName] + "].dbo.T_FactVendas);"</DTS:PropertyExpression>
+<DTS:PropertyExpression DTS:Name="SqlStatementSource">"-- Apagar as linhas de todas as faturas extraídas nesta execução (secção 2.5): as válidas são\n-- reinseridas a seguir; as que passaram a ser rejeitadas (ERR_Faturas) deixam de estar no DM.\n-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)\nDELETE FROM FactVendas\nWHERE NumeroFatura IN (SELECT RTRIM(invoice_stamp_id) FROM [" + @[$Project::StagingAreaDBName] + "].dbo.E_invoices);"</DTS:PropertyExpression>
 <DTS:ObjectData>
-<SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Apagar as linhas das faturas que vão ser carregadas de novo (secção 2.5).&#xA;-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)&#xA;DELETE FROM FactVendas&#xA;WHERE NumeroFatura IN (SELECT NumeroFatura FROM [MoreRhythm_SA].dbo.T_FactVendas);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+<SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Apagar as linhas de todas as faturas extraídas nesta execução (secção 2.5): as válidas são&#xA;-- reinseridas a seguir; as que passaram a ser rejeitadas (ERR_Faturas) deixam de estar no DM.&#xA;-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)&#xA;DELETE FROM FactVendas&#xA;WHERE NumeroFatura IN (SELECT RTRIM(invoice_stamp_id) FROM [MoreRhythm_SA].dbo.E_invoices);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
 </DTS:ObjectData>
 </DTS:Executable>
-<DTS:Executable DTS:refId="Package\Carregar FactVendas" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Data Flow Task" DTS:DTSID="{B3587B55-142D-4DEF-9DD0-C9E0D1890DBC}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Carregar FactVendas" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Executable DTS:refId="Package\Carregar FactVendas" DTS:CreationName="Microsoft.Pipeline" DTS:Description="Data Flow Task" DTS:DTSID="{704C06B7-0663-4CF3-86D9-F61A8162A351}" DTS:ExecutableType="Microsoft.Pipeline" DTS:LocaleID="-1" DTS:ObjectName="Carregar FactVendas" DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
 <DTS:Variables />
 <DTS:ObjectData>
 <pipeline version="1">
@@ -129,114 +129,6 @@
 <outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[TaxaCambio]" dataType="numeric" precision="12" scale="6" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[TaxaCambio]" name="TaxaCambio" />
 <outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
 <outputColumn refId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
-</outputColumns>
-<externalMetadataColumns />
-</output>
-</outputs>
-</component>
-<component refId="Package\Carregar FactVendas\Lookup DataFatura" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup DataFatura" usesDispositions="true" version="6">
-<properties>
-<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DataKey, Data FROM DimData</property>
-<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (SELECT DataKey, Data FROM DimData) [refTable] where [refTable].[Data] = ?</property>
-<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
-<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
-<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
-<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
-<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
-<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
-<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
-<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]};</property>
-<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DataKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
-<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
-</properties>
-<connections>
-<connection refId="Package\Carregar FactVendas\Lookup DataFatura.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
-</connections>
-<inputs>
-<input refId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]" name="Lookup Input">
-<inputColumns>
-<inputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input].Columns[DataFatura]" cachedDataType="dbDate" cachedName="DataFatura" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]">
-<properties>
-<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">Data</property>
-<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
-</properties>
-</inputColumn>
-</inputColumns>
-<externalMetadataColumns />
-</input>
-</inputs>
-<outputs>
-<output refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]">
-<outputColumns>
-<outputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]" name="DataFaturaKeyLookup" truncationRowDisposition="FailComponent">
-<properties>
-<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">DataKey</property>
-</properties>
-</outputColumn>
-</outputColumns>
-<externalMetadataColumns />
-</output>
-<output refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]">
-<externalMetadataColumns />
-</output>
-<output refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]">
-<outputColumns>
-<outputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
-<outputColumn refId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
-</outputColumns>
-<externalMetadataColumns />
-</output>
-</outputs>
-</component>
-<component refId="Package\Carregar FactVendas\Lookup DataPagamento" componentClassID="Microsoft.Lookup" contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6" description="Looks up values in a reference dataset by using exact matching." name="Lookup DataPagamento" usesDispositions="true" version="6">
-<properties>
-<property dataType="System.String" description="Specifies the SQL statement that generates the lookup table." expressionType="Notify" name="SqlCommand" UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DataKey, Data FROM DimData</property>
-<property dataType="System.String" description="Specifies the parameterized SQL statement that is used to populate the lookup table." expressionType="Notify" name="SqlCommandParam">select * from (SELECT DataKey, Data FROM DimData) [refTable] where [refTable].[Data] = ?</property>
-<property dataType="System.Int32" description="Specifies the type of connection used to access the reference dataset." name="ConnectionType" typeConverter="LookupConnectionType">0</property>
-<property dataType="System.Int32" description="Specifies the cache type of the lookup table." name="CacheType" typeConverter="CacheType">0</property>
-<property dataType="System.Int32" description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset." name="NoMatchCachePercentage">0</property>
-<property dataType="System.Int32" description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set." name="NoMatchBehavior" typeConverter="LookupNoMatchBehavior">0</property>
-<property dataType="System.Int32" description="Specifies the column code page to use when code page information is unavailable from the data source." name="DefaultCodePage">1252</property>
-<property dataType="System.Int32" description="Maximum Memory Usage for Reference Cache on a 32 bit platform." name="MaxMemoryUsage">25</property>
-<property dataType="System.Int64" description="Maximum Memory Usage for Reference Cache on a 64 bit platform." name="MaxMemoryUsage64">25</property>
-<property dataType="System.String" description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons." name="ParameterMap">#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]};</property>
-<property dataType="System.String" description="Indicates whether to reference metadata in an XML format." name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="DataKey" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Data" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
-<property dataType="System.Boolean" description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used." name="TreatDuplicateKeysAsError">false</property>
-</properties>
-<connections>
-<connection refId="Package\Carregar FactVendas\Lookup DataPagamento.Connections[OleDbConnection]" connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external" connectionManagerRefId="Project.ConnectionManagers[DataMart]" name="OleDbConnection" />
-</connections>
-<inputs>
-<input refId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]" name="Lookup Input">
-<inputColumns>
-<inputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input].Columns[DataPagamento]" cachedDataType="dbDate" cachedName="DataPagamento" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]">
-<properties>
-<property dataType="System.String" description="Specifies the column in the reference table that a column joins." name="JoinToReferenceColumn">Data</property>
-<property dataType="System.Null" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn" />
-</properties>
-</inputColumn>
-</inputColumns>
-<externalMetadataColumns />
-</input>
-</inputs>
-<outputs>
-<output refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output]" errorOrTruncationOperation="Lookup" errorRowDisposition="IgnoreFailure" exclusionGroup="1" name="Lookup Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]">
-<outputColumns>
-<outputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]" dataType="i4" errorOrTruncationOperation="Copy Column" errorRowDisposition="NotUsed" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]" name="DataPagamentoKeyLookup" truncationRowDisposition="FailComponent">
-<properties>
-<property dataType="System.String" description="Specifies the column in the reference table from which a column is copied." name="CopyFromReferenceColumn">DataKey</property>
-</properties>
-</outputColumn>
-</outputColumns>
-<externalMetadataColumns />
-</output>
-<output refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup No Match Output]" exclusionGroup="1" name="Lookup No Match Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]">
-<externalMetadataColumns />
-</output>
-<output refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output]" exclusionGroup="1" isErrorOut="true" name="Lookup Error Output" synchronousInputId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]">
-<outputColumns>
-<outputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorCode]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorCode]" name="ErrorCode" specialFlags="1" />
-<outputColumn refId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorColumn]" dataType="i4" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Error Output].Columns[ErrorColumn]" name="ErrorColumn" specialFlags="2" />
 </outputColumns>
 <externalMetadataColumns />
 </output>
@@ -516,8 +408,8 @@
 <inputs>
 <input refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input]" description="Input to the Derived Column Transformation" name="Derived Column Input">
 <inputColumns>
-<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[DataFaturaKeyLookup]" cachedDataType="i4" cachedName="DataFaturaKeyLookup" lineageId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]" />
-<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[DataPagamentoKeyLookup]" cachedDataType="i4" cachedName="DataPagamentoKeyLookup" lineageId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[DataFatura]" cachedDataType="dbDate" cachedName="DataFatura" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]" />
+<inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[DataPagamento]" cachedDataType="dbDate" cachedName="DataPagamento" lineageId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]" />
 <inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[ClienteKeyLookup]" cachedDataType="i4" cachedName="ClienteKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output].Columns[ClienteKeyLookup]" />
 <inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[ProdutoKeyLookup]" cachedDataType="i4" cachedName="ProdutoKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output].Columns[ProdutoKeyLookup]" />
 <inputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Inputs[Derived Column Input].Columns[FornecedorKeyLookup]" cachedDataType="i4" cachedName="FornecedorKeyLookup" lineageId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output].Columns[FornecedorKeyLookup]" />
@@ -532,14 +424,14 @@
 <outputColumns>
 <outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataFaturaKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataFaturaKey]" name="DataFaturaKey" truncationRowDisposition="FailComponent">
 <properties>
-<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output].Columns[DataFaturaKeyLookup]}</property>
-<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(DataFaturaKeyLookup) ? -1 : DataFaturaKeyLookup</property>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]}) ? -1 : YEAR(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]}) * 10000 + MONTH(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]}) * 100 + DAY(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataFatura]})</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(DataFatura) ? -1 : YEAR(DataFatura) * 10000 + MONTH(DataFatura) * 100 + DAY(DataFatura)</property>
 </properties>
 </outputColumn>
 <outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataPagamentoKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[DataPagamentoKey]" name="DataPagamentoKey" truncationRowDisposition="FailComponent">
 <properties>
-<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]}) ? -1 : #{Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output].Columns[DataPagamentoKeyLookup]}</property>
-<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(DataPagamentoKeyLookup) ? -1 : DataPagamentoKeyLookup</property>
+<property containsID="true" dataType="System.String" description="Derived Column Expression" name="Expression">ISNULL(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]}) ? -1 : YEAR(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]}) * 10000 + MONTH(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]}) * 100 + DAY(#{Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output].Columns[DataPagamento]})</property>
+<property containsID="true" dataType="System.String" description="Derived Column Friendly Expression" expressionType="Notify" name="FriendlyExpression">ISNULL(DataPagamento) ? -1 : YEAR(DataPagamento) * 10000 + MONTH(DataPagamento) * 100 + DAY(DataPagamento)</property>
 </properties>
 </outputColumn>
 <outputColumn refId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ClienteKey]" dataType="i4" errorOrTruncationOperation="Computation" errorRowDisposition="FailComponent" lineageId="Package\Carregar FactVendas\Chaves desconhecidas.Outputs[Derived Column Output].Columns[ClienteKey]" name="ClienteKey" truncationRowDisposition="FailComponent">
@@ -665,9 +557,7 @@
 </component>
 </components>
 <paths>
-<path refId="Package\Carregar FactVendas.Paths[OLE DB Source Output]" endId="Package\Carregar FactVendas\Lookup DataFatura.Inputs[Lookup Input]" name="OLE DB Source Output" startId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output]" />
-<path refId="Package\Carregar FactVendas.Paths[Lookup DataFatura Match Output]" endId="Package\Carregar FactVendas\Lookup DataPagamento.Inputs[Lookup Input]" name="Lookup DataFatura Match Output" startId="Package\Carregar FactVendas\Lookup DataFatura.Outputs[Lookup Match Output]" />
-<path refId="Package\Carregar FactVendas.Paths[Lookup DataPagamento Match Output]" endId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]" name="Lookup DataPagamento Match Output" startId="Package\Carregar FactVendas\Lookup DataPagamento.Outputs[Lookup Match Output]" />
+<path refId="Package\Carregar FactVendas.Paths[OLE DB Source Output]" endId="Package\Carregar FactVendas\Lookup Cliente.Inputs[Lookup Input]" name="OLE DB Source Output" startId="Package\Carregar FactVendas\T_FactVendas.Outputs[OLE DB Source Output]" />
 <path refId="Package\Carregar FactVendas.Paths[Lookup Cliente Match Output]" endId="Package\Carregar FactVendas\Lookup Produto.Inputs[Lookup Input]" name="Lookup Cliente Match Output" startId="Package\Carregar FactVendas\Lookup Cliente.Outputs[Lookup Match Output]" />
 <path refId="Package\Carregar FactVendas.Paths[Lookup Produto Match Output]" endId="Package\Carregar FactVendas\Lookup Fornecedor.Inputs[Lookup Input]" name="Lookup Produto Match Output" startId="Package\Carregar FactVendas\Lookup Produto.Outputs[Lookup Match Output]" />
 <path refId="Package\Carregar FactVendas.Paths[Lookup Fornecedor Match Output]" endId="Package\Carregar FactVendas\Lookup Empregado.Inputs[Lookup Input]" name="Lookup Fornecedor Match Output" startId="Package\Carregar FactVendas\Lookup Fornecedor.Outputs[Lookup Match Output]" />
@@ -678,7 +568,7 @@
 </pipeline>
 </DTS:ObjectData>
 </DTS:Executable>
-<DTS:Executable DTS:refId="Package\Recriar FKs" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{F5C4AFC8-5F09-493E-8337-B2DF1C6F9781}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Recriar FKs" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Executable DTS:refId="Package\Recriar FKs" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{B09D0AFC-1C09-4C6A-98AF-8543FEB62E1A}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Recriar FKs" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
 <DTS:Variables />
 <DTS:ObjectData>
 <SQLTask:SqlTaskData SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}" SQLTask:SqlStatementSource="-- Recriar as FKs da FactVendas, verificando os dados carregados (WITH CHECK)&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_DataFatura    FOREIGN KEY (DataFaturaKey)    REFERENCES DimData (DataKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_DataPagamento FOREIGN KEY (DataPagamentoKey) REFERENCES DimData (DataKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Cliente       FOREIGN KEY (ClienteKey)       REFERENCES DimCliente (ClienteKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Produto       FOREIGN KEY (ProdutoKey)       REFERENCES DimProduto (ProdutoKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Fornecedor    FOREIGN KEY (FornecedorKey)    REFERENCES DimFornecedor (FornecedorKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Empregado     FOREIGN KEY (EmpregadoKey)     REFERENCES DimEmpregado (EmpregadoKey);&#xA;ALTER TABLE FactVendas WITH CHECK ADD CONSTRAINT FK_FactVendas_Moeda         FOREIGN KEY (MoedaKey)         REFERENCES DimMoeda (MoedaKey);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
@@ -686,8 +576,8 @@
 </DTS:Executable>
 </DTS:Executables>
 <DTS:PrecedenceConstraints>
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{02C809E1-2820-43D5-8E0F-3EB50C0F75E6\}]" DTS:CreationName="" DTS:DTSID="{02C809E1-2820-43D5-8E0F-3EB50C0F75E6}" DTS:From="Package\Remover FKs" DTS:LogicalAnd="True" DTS:ObjectName="{02C809E1-2820-43D5-8E0F-3EB50C0F75E6}" DTS:To="Package\Apagar faturas reprocessadas" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{B49B37F8-99D2-4575-8011-C561B3FE4A5A\}]" DTS:CreationName="" DTS:DTSID="{B49B37F8-99D2-4575-8011-C561B3FE4A5A}" DTS:From="Package\Apagar faturas reprocessadas" DTS:LogicalAnd="True" DTS:ObjectName="{B49B37F8-99D2-4575-8011-C561B3FE4A5A}" DTS:To="Package\Carregar FactVendas" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{112EC538-DC98-4FAA-A65A-557EA1A3101F\}]" DTS:CreationName="" DTS:DTSID="{112EC538-DC98-4FAA-A65A-557EA1A3101F}" DTS:From="Package\Carregar FactVendas" DTS:LogicalAnd="True" DTS:ObjectName="{112EC538-DC98-4FAA-A65A-557EA1A3101F}" DTS:To="Package\Recriar FKs" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{F9D64BD9-B9FA-464C-BA12-62BA3870ABB0\}]" DTS:CreationName="" DTS:DTSID="{F9D64BD9-B9FA-464C-BA12-62BA3870ABB0}" DTS:From="Package\Remover FKs" DTS:LogicalAnd="True" DTS:ObjectName="{F9D64BD9-B9FA-464C-BA12-62BA3870ABB0}" DTS:To="Package\Apagar faturas reprocessadas" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{4FC14C07-DF15-404A-B1AA-C3457DB9F7A0\}]" DTS:CreationName="" DTS:DTSID="{4FC14C07-DF15-404A-B1AA-C3457DB9F7A0}" DTS:From="Package\Apagar faturas reprocessadas" DTS:LogicalAnd="True" DTS:ObjectName="{4FC14C07-DF15-404A-B1AA-C3457DB9F7A0}" DTS:To="Package\Carregar FactVendas" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{ECDB8D82-69E7-4266-848D-062A65EB0A98\}]" DTS:CreationName="" DTS:DTSID="{ECDB8D82-69E7-4266-848D-062A65EB0A98}" DTS:From="Package\Carregar FactVendas" DTS:LogicalAnd="True" DTS:ObjectName="{ECDB8D82-69E7-4266-848D-062A65EB0A98}" DTS:To="Package\Recriar FKs" />
 </DTS:PrecedenceConstraints>
 </DTS:Executable>
