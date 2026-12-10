@@ -1,0 +1,61 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/10/2026 12:00:57 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-D2FKS02"
+  DTS:CreatorName="DESKTOP-D2FKS02\Raphael"
+  DTS:DTSID="{5EDA8BB9-4635-41EE-8484-081FB87176FC}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2070"
+  DTS:ObjectName="00_Master"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="1"
+  DTS:VersionGUID="{43BEB874-A276-444C-8DA8-DEEAC7BD3647}">
+<DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
+<DTS:Variables>
+
+</DTS:Variables>
+<DTS:Executables>
+<DTS:Executable DTS:refId="Package\Executar 01_Extracao" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{142EE462-ADBB-4BC8-A87D-C338551938CB}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 01_Extracao" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Variables />
+<DTS:ObjectData>
+<ExecutePackageTask>
+<UseProjectReference>True</UseProjectReference>
+<PackageName>01_Extracao.dtsx</PackageName>
+</ExecutePackageTask>
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Executar 03_Transf_Factos" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{75E1AB13-FA29-4EB1-B5BD-1F496F962585}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 03_Transf_Factos" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Variables />
+<DTS:ObjectData>
+<ExecutePackageTask>
+<UseProjectReference>True</UseProjectReference>
+<PackageName>03_Transf_Factos.dtsx</PackageName>
+</ExecutePackageTask>
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Executar 05_Carregar_Factos" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{BEE357F1-EA46-4E1A-8875-225E3B6CAEF8}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 05_Carregar_Factos" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Variables />
+<DTS:ObjectData>
+<ExecutePackageTask>
+<UseProjectReference>True</UseProjectReference>
+<PackageName>05_Carregar_Factos.dtsx</PackageName>
+</ExecutePackageTask>
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Atualizar ETL_Control" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{24B670E2-C465-42A4-B306-6D1EBD352F44}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Atualizar ETL_Control" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
+<DTS:Variables />
+<DTS:ObjectData>
+<SQLTask:SqlTaskData SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}" SQLTask:SqlStatementSource="-- Corre só se todos os packages anteriores terminarem com sucesso (secção 2.5).&#xA;-- Nova data de corte = maior data de criação ou alteração extraída de cada tabela.&#xA;-- Se nada foi extraído, mantém-se a anterior (GREATEST: nunca recua).&#xA;WITH Extraido AS (&#xA;    SELECT 'customers' AS TableName, COUNT(*) AS Linhas,&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7)))) AS MaiorData&#xA;    FROM E_customers&#xA;    UNION ALL&#xA;    SELECT 'suplliers', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_suplliers&#xA;    UNION ALL&#xA;    SELECT 'employees', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_employees&#xA;    UNION ALL&#xA;    SELECT 'products', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_products&#xA;    UNION ALL&#xA;    SELECT 'families', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_families&#xA;    UNION ALL&#xA;    SELECT 'invoices', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_invoices&#xA;    UNION ALL&#xA;    SELECT 'invoices_lines', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_invoices_lines&#xA;)&#xA;UPDATE c&#xA;SET LastExtractedAt = GREATEST(c.LastExtractedAt, ISNULL(e.MaiorData, c.LastExtractedAt)),&#xA;    LastRunAt       = SYSDATETIME(),&#xA;    RowsExtracted   = e.Linhas&#xA;FROM ETL_Control c&#xA;JOIN Extraido e ON e.TableName = c.TableName;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+</DTS:ObjectData>
+</DTS:Executable>
+</DTS:Executables>
+<DTS:PrecedenceConstraints>
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1\}]" DTS:CreationName="" DTS:DTSID="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:From="Package\Executar 01_Extracao" DTS:LogicalAnd="True" DTS:ObjectName="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:To="Package\Executar 03_Transf_Factos" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD\}]" DTS:CreationName="" DTS:DTSID="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:From="Package\Executar 03_Transf_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:To="Package\Executar 05_Carregar_Factos" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{246F796F-2B49-48E3-8535-D904A41E438E\}]" DTS:CreationName="" DTS:DTSID="{246F796F-2B49-48E3-8535-D904A41E438E}" DTS:From="Package\Executar 05_Carregar_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{246F796F-2B49-48E3-8535-D904A41E438E}" DTS:To="Package\Atualizar ETL_Control" />
+</DTS:PrecedenceConstraints>
+</DTS:Executable>
