@@ -1,20 +1,575 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/10/2026 9:03:43 PM"
   DTS:CreationName="Microsoft.Package"
   DTS:CreatorComputerName="ELLAH"
   DTS:CreatorName="ELLAH\ellah"
-  DTS:DTSID="{CD7B103B-9172-4065-92DE-21D3FED0269B}"
+  DTS:DTSID="{39B3C840-1048-46BB-A628-752B8AE80449}"
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="02_Transf_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{9CCAB46F-002B-4812-91CC-DE5C957B77E6}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{44DEE7FD-789B-4D22-BFFC-C2C46756BBD4}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Limpar tabelas T_ das dimensões"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{31C14AC7-DA0E-4F79-B3C4-66C9067DDAE0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpar tabelas T_ das dimensões"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE T_Empregado;&#xA;TRUNCATE TABLE T_Fornecedor;&#xA;TRUNCATE TABLE T_Produto;&#xA;TRUNCATE TABLE T_Cliente;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar Empregados"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{B37C3E0D-C905-4845-996A-5AFDFD3029C7}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar Empregados"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar Empregados\E_employees"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="E_employees"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[E_employees]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(number AS int) AS EmpregadoID,
+       name                AS Nome,
+       [group]             AS Grupo,
+       departament         AS Departamento,
+       CAST(chief AS int)  AS ChefeID
+FROM E_employees;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Empregados\E_employees.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[EmpregadoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[EmpregadoID]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[EmpregadoID]"
+                      name="EmpregadoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                      length="30"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Nome]"
+                      name="Nome"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Grupo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[Grupo]"
+                      length="20"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Grupo]"
+                      name="Grupo"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[Departamento]"
+                      length="20"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Departamento]"
+                      name="Departamento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[ChefeID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[ChefeID]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[ChefeID]"
+                      name="ChefeID"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[EmpregadoID]"
+                      dataType="i4"
+                      name="EmpregadoID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Nome" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[Grupo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Grupo" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].ExternalColumns[ChefeID]"
+                      dataType="i4"
+                      name="ChefeID" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[EmpregadoID]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[EmpregadoID]"
+                      name="EmpregadoID" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                      name="Nome" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[Grupo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[Grupo]"
+                      name="Grupo" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[Departamento]"
+                      name="Departamento" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[ChefeID]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[ChefeID]"
+                      name="ChefeID" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Empregados\T_Empregado"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="T_Empregado"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[T_Empregado]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Empregados\T_Empregado.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].Columns[EmpregadoID]"
+                      cachedDataType="i4"
+                      cachedName="EmpregadoID"
+                      externalMetadataColumnId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[EmpregadoID]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[EmpregadoID]" />
+                    <inputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].Columns[Nome]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="30"
+                      cachedName="Nome"
+                      externalMetadataColumnId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Nome]" />
+                    <inputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].Columns[Grupo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Grupo"
+                      externalMetadataColumnId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[Grupo]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Grupo]" />
+                    <inputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].Columns[Departamento]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Departamento"
+                      externalMetadataColumnId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[Departamento]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[Departamento]" />
+                    <inputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].Columns[ChefeID]"
+                      cachedDataType="i4"
+                      cachedName="ChefeID"
+                      externalMetadataColumnId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[ChefeID]"
+                      lineageId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output].Columns[ChefeID]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[EmpregadoID]"
+                      dataType="i4"
+                      name="EmpregadoID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      length="30"
+                      name="Nome" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[Grupo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Grupo" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[Departamento]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Departamento" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input].ExternalColumns[ChefeID]"
+                      dataType="i4"
+                      name="ChefeID" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Empregados\T_Empregado.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Empregados\T_Empregado.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Empregados\T_Empregado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Empregados\T_Empregado.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar Empregados.Paths[OLE DB Source Output]"
+              endId="Package\Transformar Empregados\T_Empregado.Inputs[OLE DB Destination Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar Empregados\E_employees.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{6C8CCA50-0EF6-4BFB-889F-02EB272B4ED8}"
+      DTS:From="Package\Limpar tabelas T_ das dimensões"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Transformar Empregados" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="236,42.6666666666667"
+          Id="Package\Limpar tabelas T_ das dimensões"
+          TopLeft="165.624992595986,27.2999986982346" />
+        <NodeLayout
+          Size="198.666666666667,42.6666666666667"
+          Id="Package\Transformar Empregados"
+          TopLeft="114.999994859099,129.999993801117" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="283.624992595986,69.9666653649013">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-69.2916644035528,60.0333284362158"
+              Start="0,0"
+              End="-69.2916644035528,52.5333284362158">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.0166642181079" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26.0166642181079"
+                    Point2="0,30.0166642181079"
+                    Point3="-4,30.0166642181079" />
+                  <mssgle:LineSegment
+                    End="-65.2916644035528,30.0166642181079" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-65.2916644035528,30.0166642181079"
+                    Point2="-69.2916644035528,30.0166642181079"
+                    Point3="-69.2916644035528,34.0166642181079" />
+                  <mssgle:LineSegment
+                    End="-69.2916644035528,52.5333284362158" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Transformar Empregados">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\Transformar Empregados\T_Empregado"
+          TopLeft="84.999996200204,131.299993739128" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Transformar Empregados\E_employees"
+          TopLeft="106.874995222315,38.3499981713296" />
+        <EdgeLayout
+          Id="Package\Transformar Empregados.Paths[OLE DB Source Output]"
+          TopLeft="177.541661888982,81.0166648379962">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19.8749990221114,50.2833289011322"
+              Start="0,0"
+              End="-19.8749990221114,42.7833289011322">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,21.1416644505661" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,21.1416644505661"
+                    Point2="0,25.1416644505661"
+                    Point3="-4,25.1416644505661" />
+                  <mssgle:LineSegment
+                    End="-15.8749990221114,25.1416644505661" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.8749990221114,25.1416644505661"
+                    Point2="-19.8749990221114,25.1416644505661"
+                    Point3="-19.8749990221114,29.1416644505661" />
+                  <mssgle:LineSegment
+                    End="-19.8749990221114,42.7833289011322" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Empregados\T_Empregado">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Empregados\E_employees">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
