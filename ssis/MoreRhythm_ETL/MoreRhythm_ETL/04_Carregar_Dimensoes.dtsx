@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/10/2026 9:04:04 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="ELLAH"
+  DTS:CreatorName="ELLAH\ellah"
+  DTS:DTSID="{48A5B09C-681C-43C7-87BE-016EB8FA9FFA}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2070"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{03B1E7C0-112F-4EDD-A749-C848082BA163}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables />
+</DTS:Executable>
