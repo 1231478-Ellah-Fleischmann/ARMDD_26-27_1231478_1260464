@@ -12,8 +12,8 @@
   DTS:ObjectName="02_Transf_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{44DEE7FD-789B-4D22-BFFC-C2C46756BBD4}">
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{DDFFF45E-76A2-4E73-9814-95B40F40CED1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -427,6 +427,1287 @@ FROM E_employees;</property>
         </pipeline>
       </DTS:ObjectData>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar Fornecedores"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{821A78FB-35DA-42DD-91F4-6FA2CA1EA971}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar Fornecedores"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar Fornecedores\Código, cidade e país"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Código, cidade e país"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input].Columns[ZipCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="ZipCode"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input].Columns[Nacionalidade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Nacionalidade"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nacionalidade]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input].Columns[Zona]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Zona"
+                      lineageId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output].Columns[Zona]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="12"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[CodigoPostal]"
+                      name="CodigoPostal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,12,1252)([FINDSTRING](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]}," ",1) &gt; 0 ? [SUBSTRING](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]},1,[FINDSTRING](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]}," ",1) - 1) : #{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,12,1252)(FINDSTRING(ZipCode," ",1) &gt; 0 ? SUBSTRING(ZipCode,1,FINDSTRING(ZipCode," ",1) - 1) : ZipCode)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[Cidade]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="45"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[Cidade]"
+                      name="Cidade"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,45,1252)([SUBSTRING](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]},5,1) == "-" ? [SUBSTRING](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]},10,[LEN](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]}) - 9) : "Desconhecido")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,45,1252)(SUBSTRING(ZipCode,5,1) == "-" ? SUBSTRING(ZipCode,10,LEN(ZipCode) - 9) : "Desconhecido")</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[ZonaFinal]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[ZonaFinal]"
+                      name="ZonaFinal"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,50,1252)([ISNULL](#{Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output].Columns[Zona]}) ? "Desconhecido" : #{Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output].Columns[Zona]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,50,1252)(ISNULL(Zona) ? "Desconhecido" : Zona)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[Pais]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[Pais]"
+                      name="Pais"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,50)(#{Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output].Columns[Zona]} == "Espanha" ? "Espanha" : [SUBSTRING](#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]},5,1) == "-" ? "Portugal" : #{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nacionalidade]} == "Italiana" ? "Itália" : "Desconhecido")</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,50)(Zona == "Espanha" ? "Espanha" : SUBSTRING(ZipCode,5,1) == "-" ? "Portugal" : Nacionalidade == "Italiana" ? "Itália" : "Desconhecido")</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Fornecedores\ERR_Fornecedores"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="ERR_Fornecedores"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[ERR_Fornecedores]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Fornecedores\ERR_Fornecedores.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[Motivo]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="200"
+                      cachedName="Motivo"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[Motivo]"
+                      lineageId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Output].Columns[Motivo]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[Nacionalidade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Nacionalidade"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[nationality]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nacionalidade]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[TipoFornecedor]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoFornecedor"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[TipoFornecedor]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[ZonaCodigo]"
+                      cachedDataType="numeric"
+                      cachedName="ZonaCodigo"
+                      cachedPrecision="5"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZonaCodigo]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[ZipCode]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="ZipCode"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[Localidade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="Localidade"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Localidade]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[Nome]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="Nome"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[FornecedorID]"
+                      cachedDataType="i8"
+                      cachedName="FornecedorID"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[FornecedorID]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].Columns[NIF]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="NIF"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[NIF]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[ErroID]"
+                      dataType="i4"
+                      name="ErroID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[number]"
+                      dataType="numeric"
+                      name="number"
+                      precision="10" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[name]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="name" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[taxpayer_number]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="taxpayer_number" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[city]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="city" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[zip_code]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="zip_code" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[zone]"
+                      dataType="numeric"
+                      name="zone"
+                      precision="5" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[nationality]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="nationality" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[Motivo]"
+                      codePage="1252"
+                      dataType="str"
+                      length="200"
+                      name="Motivo" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input].ExternalColumns[DataCarregamento]"
+                      dataType="dbTimeStamp2"
+                      name="DataCarregamento" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\ERR_Fornecedores.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\ERR_Fornecedores.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\ERR_Fornecedores.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\ERR_Fornecedores.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Fornecedores\E_suplliers"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="E_suplliers"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[E_suplliers]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CAST(number AS bigint)                                  AS FornecedorID,
+       LTRIM(RTRIM(name))                                      AS Nome,
+       LTRIM(RTRIM(taxpayer_number))                           AS NIF,
+       ISNULL(NULLIF(LTRIM(RTRIM(city)), ''), 'Desconhecido')  AS Localidade,
+       LTRIM(RTRIM(zip_code))                                  AS ZipCode,
+       zone                                                    AS ZonaCodigo,
+       LTRIM(RTRIM(type))                                      AS TipoFornecedor,
+       LTRIM(RTRIM(nationality))                               AS Nacionalidade
+FROM E_suplliers;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Fornecedores\E_suplliers.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[FornecedorID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[FornecedorID]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[FornecedorID]"
+                      name="FornecedorID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                      length="55"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]"
+                      name="Nome"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[NIF]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[NIF]"
+                      length="20"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[NIF]"
+                      name="NIF"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Localidade]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[Localidade]"
+                      length="43"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Localidade]"
+                      name="Localidade"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
+                      length="45"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZipCode]"
+                      name="ZipCode"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZonaCodigo]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[ZonaCodigo]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZonaCodigo]"
+                      name="ZonaCodigo"
+                      precision="5"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[TipoFornecedor]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[TipoFornecedor]"
+                      length="20"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[TipoFornecedor]"
+                      name="TipoFornecedor"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nacionalidade]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[Nacionalidade]"
+                      length="20"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nacionalidade]"
+                      name="Nacionalidade"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[FornecedorID]"
+                      dataType="i8"
+                      name="FornecedorID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="Nome" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[NIF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="NIF" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[Localidade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="Localidade" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="ZipCode" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[ZonaCodigo]"
+                      dataType="numeric"
+                      name="ZonaCodigo"
+                      precision="5" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[TipoFornecedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoFornecedor" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].ExternalColumns[Nacionalidade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="Nacionalidade" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[FornecedorID]"
+                      dataType="i8"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[FornecedorID]"
+                      name="FornecedorID" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                      name="Nome" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[NIF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[NIF]"
+                      name="NIF" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[Localidade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[Localidade]"
+                      name="Localidade" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ZipCode]"
+                      name="ZipCode" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ZonaCodigo]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ZonaCodigo]"
+                      name="ZonaCodigo"
+                      precision="5" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[TipoFornecedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[TipoFornecedor]"
+                      name="TipoFornecedor" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[Nacionalidade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[Nacionalidade]"
+                      name="Nacionalidade" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Fornecedores\Lookup Zona"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="Lookup Zona"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT code, zone AS Zona FROM E_zones</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT code, zone AS Zona FROM E_zones) [refTable]
+where [refTable].[code] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="code" dataType="DT_NUMERIC" length="0" precision="5" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Zona" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap">#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZonaCodigo]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Fornecedores\Lookup Zona.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Fornecedores\Lookup Zona.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\Lookup Zona.Inputs[Lookup Input].Columns[ZonaCodigo]"
+                      cachedDataType="numeric"
+                      cachedName="ZonaCodigo"
+                      cachedPrecision="5"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[ZonaCodigo]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">code</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  errorRowDisposition="IgnoreFailure"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Lookup Zona.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output].Columns[Zona]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copy Column"
+                      length="50"
+                      lineageId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output].Columns[Zona]"
+                      name="Zona"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn">Zona</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Lookup Zona.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Lookup Zona.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Fornecedores\Motivo"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Motivo"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transformar Fornecedores\Motivo.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Motivo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Output].Columns[Motivo]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="200"
+                      lineageId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Output].Columns[Motivo]"
+                      name="Motivo"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,200,1252)"Fornecedor técnico, não representa uma entidade real"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,200,1252)"Fornecedor técnico, não representa uma entidade real"</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Motivo.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Fornecedores\Separar fornecedores técnicos"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="Separar fornecedores técnicos"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Inputs[Conditional Split Input].Columns[Nome]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="Nome"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Fornecedores técnicos]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Fornecedores técnicos"
+                  synchronousInputId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]} == "Compras a Dinheiro" || #{Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]} == "MaisRitmo (interno)"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Nome == "Compras a Dinheiro" || Nome == "MaisRitmo (interno)"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Fornecedores válidos]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Fornecedores válidos"
+                  synchronousInputId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar Fornecedores\T_Fornecedor"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="T_Fornecedor"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[T_Fornecedor]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar Fornecedores\T_Fornecedor.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[FornecedorID]"
+                      cachedDataType="i8"
+                      cachedName="FornecedorID"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[FornecedorID]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[FornecedorID]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[Nome]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="55"
+                      cachedName="Nome"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Nome]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[NIF]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="NIF"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[NIF]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[NIF]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[Localidade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="43"
+                      cachedName="Localidade"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Localidade]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[Localidade]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[TipoFornecedor]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="TipoFornecedor"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[TipoFornecedor]"
+                      lineageId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output].Columns[TipoFornecedor]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="12"
+                      cachedName="CodigoPostal"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[CodigoPostal]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[Cidade]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="45"
+                      cachedName="Cidade"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Cidade]"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[Cidade]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[Pais]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Pais"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[Pais]" />
+                    <inputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].Columns[ZonaFinal]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ZonaFinal"
+                      externalMetadataColumnId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Zona]"
+                      lineageId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output].Columns[ZonaFinal]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[FornecedorID]"
+                      dataType="i8"
+                      name="FornecedorID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                      codePage="1252"
+                      dataType="str"
+                      length="55"
+                      name="Nome" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[NIF]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="NIF" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                      codePage="1252"
+                      dataType="str"
+                      length="12"
+                      name="CodigoPostal" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Cidade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="45"
+                      name="Cidade" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Localidade]"
+                      codePage="1252"
+                      dataType="str"
+                      length="43"
+                      name="Localidade" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Zona]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="Zona" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                      dataType="wstr"
+                      length="50"
+                      name="Pais" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input].ExternalColumns[TipoFornecedor]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="TipoFornecedor" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar Fornecedores\T_Fornecedor.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\T_Fornecedor.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar Fornecedores\T_Fornecedor.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar Fornecedores\T_Fornecedor.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar Fornecedores.Paths[Derived Column Output]"
+              endId="Package\Transformar Fornecedores\ERR_Fornecedores.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Transformar Fornecedores\Motivo.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transformar Fornecedores.Paths[Derived Column Output1]"
+              endId="Package\Transformar Fornecedores\T_Fornecedor.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Transformar Fornecedores\Código, cidade e país.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transformar Fornecedores.Paths[Fornecedores técnicos]"
+              endId="Package\Transformar Fornecedores\Motivo.Inputs[Derived Column Input]"
+              name="Fornecedores técnicos"
+              startId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Fornecedores técnicos]" />
+            <path
+              refId="Package\Transformar Fornecedores.Paths[Fornecedores válidos]"
+              endId="Package\Transformar Fornecedores\Lookup Zona.Inputs[Lookup Input]"
+              name="Fornecedores válidos"
+              startId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Outputs[Fornecedores válidos]" />
+            <path
+              refId="Package\Transformar Fornecedores.Paths[Lookup Match Output]"
+              endId="Package\Transformar Fornecedores\Código, cidade e país.Inputs[Derived Column Input]"
+              name="Lookup Match Output"
+              startId="Package\Transformar Fornecedores\Lookup Zona.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\Transformar Fornecedores.Paths[OLE DB Source Output]"
+              endId="Package\Transformar Fornecedores\Separar fornecedores técnicos.Inputs[Conditional Split Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar Fornecedores\E_suplliers.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
   </DTS:Executables>
   <DTS:PrecedenceConstraints>
     <DTS:PrecedenceConstraint
@@ -437,6 +1718,14 @@ FROM E_employees;</property>
       DTS:LogicalAnd="True"
       DTS:ObjectName="Constraint"
       DTS:To="Package\Transformar Empregados" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{D53B56F8-0E93-4C1C-A47E-BE7518DF118A}"
+      DTS:From="Package\Limpar tabelas T_ das dimensões"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Transformar Fornecedores" />
   </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
@@ -449,7 +1738,7 @@ FROM E_employees;</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="236,42.6666666666667"
           Id="Package\Limpar tabelas T_ das dimensões"
@@ -457,33 +1746,71 @@ FROM E_employees;</property>
         <NodeLayout
           Size="198.666666666667,42.6666666666667"
           Id="Package\Transformar Empregados"
-          TopLeft="114.999994859099,129.999993801117" />
+          TopLeft="20.3571419471071,112.357137499537" />
         <EdgeLayout
           Id="Package.PrecedenceConstraints[Constraint]"
           TopLeft="283.624992595986,69.9666653649013">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-69.2916644035528,60.0333284362158"
+              EndConnector="-163.934517315546,42.3904721346356"
               Start="0,0"
-              End="-69.2916644035528,52.5333284362158">
+              End="-163.934517315546,34.8904721346356">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,26.0166642181079" />
+                    End="0,17.1952360673178" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,26.0166642181079"
-                    Point2="0,30.0166642181079"
-                    Point3="-4,30.0166642181079" />
+                    Point1="0,17.1952360673178"
+                    Point2="0,21.1952360673178"
+                    Point3="-4,21.1952360673178" />
                   <mssgle:LineSegment
-                    End="-65.2916644035528,30.0166642181079" />
+                    End="-159.934517315546,21.1952360673178" />
                   <mssgle:CubicBezierSegment
-                    Point1="-65.2916644035528,30.0166642181079"
-                    Point2="-69.2916644035528,30.0166642181079"
-                    Point3="-69.2916644035528,34.0166642181079" />
+                    Point1="-159.934517315546,21.1952360673178"
+                    Point2="-163.934517315546,21.1952360673178"
+                    Point3="-163.934517315546,25.1952360673178" />
                   <mssgle:LineSegment
-                    End="-69.2916644035528,52.5333284362158" />
+                    End="-163.934517315546,34.8904721346356" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204,42.6666666666667"
+          Id="Package\Transformar Fornecedores"
+          TopLeft="257.142845647676,111.428566115243" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="321.624992595986,69.9666653649013">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="37.5178530516902,41.4619007503421"
+              Start="0,0"
+              End="37.5178530516902,33.9619007503421">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.7522831314513" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.7522831314513"
+                    Point2="0,16.7522831314513"
+                    Point3="4,16.7522831314513" />
+                  <mssgle:LineSegment
+                    End="33.5178530516902,16.7522831314513" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.5178530516902,16.7522831314513"
+                    Point2="37.5178530516902,16.7522831314513"
+                    Point3="37.5178530516902,20.7522831314513" />
+                  <mssgle:LineSegment
+                    End="37.5178530516902,33.9619007503421" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -499,7 +1826,7 @@ FROM E_employees;</property>
     design-time-name="Package\Transformar Empregados">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
           Size="145.333333333334,42.6666666666667"
           Id="Package\Transformar Empregados\T_Empregado"
@@ -539,12 +1866,27 @@ FROM E_employees;</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <EdgeLabelCollection />
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Empregados\E_employees">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Transformar Empregados\T_Empregado">
     <Properties>
@@ -558,8 +1900,291 @@ FROM E_employees;</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Transformar Fornecedores">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="129.333333333334,42.6666666666667"
+          Id="Package\Transformar Fornecedores\E_suplliers"
+          TopLeft="111.249995026738,18.849999101162" />
+        <NodeLayout
+          Size="221.333333333334,42.6666666666667"
+          Id="Package\Transformar Fornecedores\Separar fornecedores técnicos"
+          TopLeft="88.749996032566,101.399995164871" />
+        <EdgeLayout
+          Id="Package\Transformar Fornecedores.Paths[OLE DB Source Output]"
+          TopLeft="175.916661693404,61.5166657678287">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.5000010058284,39.8833293970427"
+              Start="0,0"
+              End="23.5000010058284,32.3833293970427">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.9416646985214" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.9416646985214"
+                    Point2="0,19.9416646985214"
+                    Point3="4,19.9416646985214" />
+                  <mssgle:LineSegment
+                    End="19.5000010058284,19.9416646985214" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.5000010058284,19.9416646985214"
+                    Point2="23.5000010058284,19.9416646985214"
+                    Point3="23.5000010058284,23.9416646985214" />
+                  <mssgle:LineSegment
+                    End="23.5000010058284,32.3833293970427" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="110.666666666667,42.6666666666667"
+          Id="Package\Transformar Fornecedores\Motivo"
+          TopLeft="49.1071406618826,206.1428473132" />
+        <EdgeLayout
+          Id="Package\Transformar Fornecedores.Paths[Fornecedores técnicos]"
+          TopLeft="199.416662699233,144.066661831538">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-94.9761887040167,62.0761854816621"
+              Start="0,0"
+              End="-94.9761887040167,54.5761854816621">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.0380927408311" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.0380927408311"
+                    Point2="0,31.0380927408311"
+                    Point3="-4,31.0380927408311" />
+                  <mssgle:LineSegment
+                    End="-90.9761887040167,31.0380927408311" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-90.9761887040167,31.0380927408311"
+                    Point2="-94.9761887040167,31.0380927408311"
+                    Point3="-94.9761887040167,35.0380927408311" />
+                  <mssgle:LineSegment
+                    End="-94.9761887040167,54.5761854816621" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-96.9956724770084,36.0380927408311,99.01515625,10.3349609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="168,42.6666666666667"
+          Id="Package\Transformar Fornecedores\ERR_Fornecedores"
+          TopLeft="12.4999994412065,285.666654180346" />
+        <EdgeLayout
+          Id="Package\Transformar Fornecedores.Paths[Derived Column Output]"
+          TopLeft="100.470236718211,248.809513979867">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,36.8571402004788"
+              Start="0,0"
+              End="0,29.3571402004788">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.3571402004788" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="140,42.6666666666667"
+          Id="Package\Transformar Fornecedores\Lookup Zona"
+          TopLeft="233.333322902521,191.527772353755" />
+        <EdgeLayout
+          Id="Package\Transformar Fornecedores.Paths[Fornecedores válidos]"
+          TopLeft="234.972218254788,144.066661831538">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="68.3611046477327,47.4611105222173"
+              Start="0,0"
+              End="68.3611046477327,39.9611105222173">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.1888221967816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.1888221967816"
+                    Point2="0,19.1888221967816"
+                    Point3="4,19.1888221967816" />
+                  <mssgle:LineSegment
+                    End="64.3611046477327,19.1888221967816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="64.3611046477327,19.1888221967816"
+                    Point2="68.3611046477327,19.1888221967816"
+                    Point3="68.3611046477327,23.1888221967816" />
+                  <mssgle:LineSegment
+                    End="68.3611046477327,39.9611105222173" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-12.6520258011337,24.1888221967816,93.66515625,10.3349609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="180,42.6666666666667"
+          Id="Package\Transformar Fornecedores\Código, cidade e país"
+          TopLeft="233.333322902521,293.361100831297" />
+        <EdgeLayout
+          Id="Package\Transformar Fornecedores.Paths[Lookup Match Output]"
+          TopLeft="303.333322902521,234.194439020422">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.9999999999999,59.1666618108751"
+              Start="0,0"
+              End="19.9999999999999,51.6666618108751">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5833309054375" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.5833309054375"
+                    Point2="0,29.5833309054375"
+                    Point3="4,29.5833309054375" />
+                  <mssgle:LineSegment
+                    End="15.9999999999999,29.5833309054375" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.9999999999999,29.5833309054375"
+                    Point2="19.9999999999999,29.5833309054375"
+                    Point3="19.9999999999999,33.5833309054375" />
+                  <mssgle:LineSegment
+                    End="19.9999999999999,51.6666618108751" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-38.1913867187501,34.5833309054375,96.3827734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="144,42.6666666666667"
+          Id="Package\Transformar Fornecedores\T_Fornecedor"
+          TopLeft="201.041657679404,385.638874579801" />
+        <EdgeLayout
+          Id="Package\Transformar Fornecedores.Paths[Derived Column Output1]"
+          TopLeft="323.333322902521,336.027767497964">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-50.2916652231166,49.6111070818373"
+              Start="0,0"
+              End="-50.2916652231166,42.1111070818373">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.8055535409187" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.8055535409187"
+                    Point2="0,24.8055535409187"
+                    Point3="-4,24.8055535409187" />
+                  <mssgle:LineSegment
+                    End="-46.2916652231166,24.8055535409187" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-46.2916652231166,24.8055535409187"
+                    Point2="-50.2916652231166,24.8055535409187"
+                    Point3="-50.2916652231166,28.8055535409187" />
+                  <mssgle:LineSegment
+                    End="-50.2916652231166,42.1111070818373" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Transformar Empregados\E_employees">
+    design-time-name="Package\Transformar Fornecedores\E_suplliers">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Fornecedores\ERR_Fornecedores">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Fornecedores\Lookup Zona">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Transformar Fornecedores\T_Fornecedor">
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
