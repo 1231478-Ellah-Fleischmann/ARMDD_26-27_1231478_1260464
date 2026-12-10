@@ -1,4 +1,4 @@
-<?xml version="1.0"?>
+﻿<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="12/10/2026 9:04:04 PM"
@@ -9,12 +9,1215 @@
   DTS:ExecutableType="Microsoft.Package"
   DTS:LastModifiedProductVersion="17.0.1016.0"
   DTS:LocaleID="2070"
-  DTS:ObjectName="Package1"
+  DTS:ObjectName="04_Carregar_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionGUID="{03B1E7C0-112F-4EDD-A749-C848082BA163}">
+  DTS:VersionBuild="7"
+  DTS:VersionGUID="{131D29B5-1E10-4D26-8184-686DDEEEABE3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
-  <DTS:Variables />
-  <DTS:Executables />
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{6F1F215C-D4DE-4932-AC0E-DB15111DA3A0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="DimDataNrRegistos">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Carregar Dimensões Temporais"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Sequence Container"
+      DTS:DTSID="{F9FD2547-5A3A-4D7B-9BD7-95FEB6755BD0}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Carregar Dimensões Temporais">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Carregar Dimensões Temporais\Carregar DimData"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{5A48E087-79E7-4169-999D-0BEA0E2A7118}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Carregar DimData"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source"
+                  componentClassID="Microsoft.FlatFileSource"
+                  contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Flat File Source"
+                  localeId="2070"
+                  name="Flat File Source"
+                  usesDispositions="true"
+                  version="1">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      description="Specifies whether zero-length columns are treated as null."
+                      name="RetainNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                      name="FileNameColumnName"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Connections[FlatFileConnection]"
+                      connectionManagerID="{67FAC01B-F5E7-461A-AD34-AB4D8538A853}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[CSV_DimData]"
+                      name="FlatFileConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output]"
+                      name="Flat File Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[DataKey]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DataKey]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[DataKey]"
+                          name="DataKey"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Data]"
+                          dataType="dbDate"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Data]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Data]"
+                          name="Data"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Dia]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Dia]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Dia]"
+                          name="Dia"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[DiaSemana]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DiaSemana]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[DiaSemana]"
+                          name="DiaSemana"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[NomeDiaSemana]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NomeDiaSemana]"
+                          length="15"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[NomeDiaSemana]"
+                          name="NomeDiaSemana"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[FimDeSemana]"
+                          dataType="bool"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FimDeSemana]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[FimDeSemana]"
+                          name="FimDeSemana"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[UltimoDiaMes]"
+                          dataType="bool"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[UltimoDiaMes]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[UltimoDiaMes]"
+                          name="UltimoDiaMes"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[SemanaAno]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SemanaAno]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[SemanaAno]"
+                          name="SemanaAno"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[SemanaISO]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SemanaISO]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[SemanaISO]"
+                          name="SemanaISO"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[AnoSemanaISO]"
+                          dataType="i2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AnoSemanaISO]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[AnoSemanaISO]"
+                          name="AnoSemanaISO"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Mes]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Mes]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Mes]"
+                          name="Mes"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[NomeMes]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NomeMes]"
+                          length="10"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[NomeMes]"
+                          name="NomeMes"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Trimestre]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Trimestre]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Trimestre]"
+                          name="Trimestre"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Quadrimestre]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Quadrimestre]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Quadrimestre]"
+                          name="Quadrimestre"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Semestre]"
+                          dataType="ui1"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Semestre]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Semestre]"
+                          name="Semestre"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Ano]"
+                          dataType="i2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Ano]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Ano]"
+                          name="Ano"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Estacao]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Estacao]"
+                          length="10"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Estacao]"
+                          name="Estacao"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[AnoEstacao]"
+                          dataType="i2"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AnoEstacao]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[AnoEstacao]"
+                          name="AnoEstacao"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                              name="FastParse">false</property>
+                            <property
+                              dataType="System.Boolean"
+                              description="Indicates whether the data is in binary format."
+                              name="UseBinaryFormat">false</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DataKey]"
+                          dataType="i4"
+                          name="DataKey" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Data]"
+                          dataType="dbDate"
+                          name="Data" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Dia]"
+                          dataType="ui1"
+                          name="Dia" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[DiaSemana]"
+                          dataType="ui1"
+                          name="DiaSemana" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NomeDiaSemana]"
+                          dataType="wstr"
+                          length="15"
+                          name="NomeDiaSemana" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[FimDeSemana]"
+                          dataType="bool"
+                          name="FimDeSemana" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[UltimoDiaMes]"
+                          dataType="bool"
+                          name="UltimoDiaMes" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SemanaAno]"
+                          dataType="ui1"
+                          name="SemanaAno" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[SemanaISO]"
+                          dataType="ui1"
+                          name="SemanaISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AnoSemanaISO]"
+                          dataType="i2"
+                          name="AnoSemanaISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Mes]"
+                          dataType="ui1"
+                          name="Mes" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[NomeMes]"
+                          dataType="wstr"
+                          length="10"
+                          name="NomeMes" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Trimestre]"
+                          dataType="ui1"
+                          name="Trimestre" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Quadrimestre]"
+                          dataType="ui1"
+                          name="Quadrimestre" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Semestre]"
+                          dataType="ui1"
+                          name="Semestre" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Ano]"
+                          dataType="i2"
+                          name="Ano" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Estacao]"
+                          dataType="wstr"
+                          length="10"
+                          name="Estacao" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[AnoEstacao]"
+                          dataType="i2"
+                          name="AnoEstacao" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output]"
+                      isErrorOut="true"
+                      name="Flat File Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          codePage="65001"
+                          dataType="text"
+                          description="Flat File Source Error Output Column"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                          name="Flat File Source Error Output Column" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="OLE DB Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimData]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">3</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DataKey]"
+                          cachedDataType="i4"
+                          cachedName="DataKey"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataKey]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[DataKey]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Data]"
+                          cachedDataType="dbDate"
+                          cachedName="Data"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Data]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Data]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Dia]"
+                          cachedDataType="ui1"
+                          cachedName="Dia"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dia]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Dia]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[DiaSemana]"
+                          cachedDataType="ui1"
+                          cachedName="DiaSemana"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiaSemana]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[DiaSemana]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NomeDiaSemana]"
+                          cachedDataType="wstr"
+                          cachedLength="15"
+                          cachedName="NomeDiaSemana"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NomeDiaSemana]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[NomeDiaSemana]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[FimDeSemana]"
+                          cachedDataType="bool"
+                          cachedName="FimDeSemana"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FimDeSemana]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[FimDeSemana]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UltimoDiaMes]"
+                          cachedDataType="bool"
+                          cachedName="UltimoDiaMes"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UltimoDiaMes]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[UltimoDiaMes]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SemanaAno]"
+                          cachedDataType="ui1"
+                          cachedName="SemanaAno"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SemanaAno]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[SemanaAno]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[SemanaISO]"
+                          cachedDataType="ui1"
+                          cachedName="SemanaISO"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SemanaISO]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[SemanaISO]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AnoSemanaISO]"
+                          cachedDataType="i2"
+                          cachedName="AnoSemanaISO"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AnoSemanaISO]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[AnoSemanaISO]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Mes]"
+                          cachedDataType="ui1"
+                          cachedName="Mes"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mes]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Mes]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[NomeMes]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="NomeMes"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NomeMes]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[NomeMes]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Trimestre]"
+                          cachedDataType="ui1"
+                          cachedName="Trimestre"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trimestre]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Trimestre]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Quadrimestre]"
+                          cachedDataType="ui1"
+                          cachedName="Quadrimestre"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Quadrimestre]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Quadrimestre]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Semestre]"
+                          cachedDataType="ui1"
+                          cachedName="Semestre"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Semestre]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Semestre]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Ano]"
+                          cachedDataType="i2"
+                          cachedName="Ano"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Ano]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Ano]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Estacao]"
+                          cachedDataType="wstr"
+                          cachedLength="10"
+                          cachedName="Estacao"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estacao]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[Estacao]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[AnoEstacao]"
+                          cachedDataType="i2"
+                          cachedName="AnoEstacao"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AnoEstacao]"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output].Columns[AnoEstacao]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataKey]"
+                          dataType="i4"
+                          name="DataKey" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Data]"
+                          dataType="dbDate"
+                          name="Data" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Dia]"
+                          dataType="ui1"
+                          name="Dia" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[DiaSemana]"
+                          dataType="ui1"
+                          name="DiaSemana" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NomeDiaSemana]"
+                          dataType="wstr"
+                          length="15"
+                          name="NomeDiaSemana" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[FimDeSemana]"
+                          dataType="bool"
+                          name="FimDeSemana" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UltimoDiaMes]"
+                          dataType="bool"
+                          name="UltimoDiaMes" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SemanaAno]"
+                          dataType="ui1"
+                          name="SemanaAno" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[SemanaISO]"
+                          dataType="ui1"
+                          name="SemanaISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AnoSemanaISO]"
+                          dataType="i2"
+                          name="AnoSemanaISO" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Mes]"
+                          dataType="ui1"
+                          name="Mes" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[NomeMes]"
+                          dataType="wstr"
+                          length="10"
+                          name="NomeMes" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Trimestre]"
+                          dataType="ui1"
+                          name="Trimestre" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Quadrimestre]"
+                          dataType="ui1"
+                          name="Quadrimestre" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Semestre]"
+                          dataType="ui1"
+                          name="Semestre" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Ano]"
+                          dataType="i2"
+                          name="Ano" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Estacao]"
+                          dataType="wstr"
+                          length="10"
+                          name="Estacao" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[AnoEstacao]"
+                          dataType="i2"
+                          name="AnoEstacao" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Carregar Dimensões Temporais\Carregar DimData.Paths[Flat File Source Output]"
+                  endId="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  name="Flat File Source Output"
+                  startId="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source.Outputs[Flat File Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\Carregar Dimensões Temporais\DimData vazia?"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:DelayValidation="True"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{4E11E3C4-A0B7-4F31-8707-0893072ACC48}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="DimData vazia?"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="DimData"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT DataKey FROM DimData WHERE DataKey &lt;&gt; -1</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Output].Columns[DataKey]"
+                          dataType="i4"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Output].ExternalColumns[DataKey]"
+                          lineageId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Output].Columns[DataKey]"
+                          name="DataKey"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Output].ExternalColumns[DataKey]"
+                          dataType="i4"
+                          name="DataKey" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output].Columns[DataKey]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output].Columns[DataKey]"
+                          name="DataKey" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count"
+                  componentClassID="Microsoft.RowCount"
+                  contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+                  name="Row Count">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable to hold the row count."
+                      name="VariableName">User::DimDataNrRegistos</property>
+                  </properties>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count.Inputs[Row Count Input 1]"
+                      hasSideEffects="true"
+                      name="Row Count Input 1">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count.Outputs[Row Count Output 1]"
+                      name="Row Count Output 1"
+                      synchronousInputId="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count.Inputs[Row Count Input 1]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Carregar Dimensões Temporais\DimData vazia?.Paths[OLE DB Source Output]"
+                  endId="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count.Inputs[Row Count Input 1]"
+                  name="OLE DB Source Output"
+                  startId="Package\Carregar Dimensões Temporais\DimData vazia?\DimData.Outputs[OLE DB Source Output]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\Carregar Dimensões Temporais.PrecedenceConstraints[Constraint]"
+          DTS:CreationName=""
+          DTS:DTSID="{736A118C-71EC-47DC-BE7D-874A62674F5B}"
+          DTS:EvalOp="3"
+          DTS:Expression="@[User::DimDataNrRegistos] == 0"
+          DTS:From="Package\Carregar Dimensões Temporais\DimData vazia?"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Constraint"
+          DTS:To="Package\Carregar Dimensões Temporais\Carregar DimData" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?"
+          TopLeft="41.3333302040895,22.2833289011321" />
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData"
+          TopLeft="54.4583296173564,114.299991879463" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões Temporais.PrecedenceConstraints[Constraint]"
+          TopLeft="117.33333020409,64.9499955677988">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.1249994132669,49.3499963116646"
+              Start="0,0"
+              End="19.1249994132669,41.8499963116646">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.6749981558323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.6749981558323"
+                    Point2="0,24.6749981558323"
+                    Point3="4,24.6749981558323" />
+                  <mssgle:LineSegment
+                    End="15.1249994132669,24.6749981558323" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.1249994132669,24.6749981558323"
+                    Point2="19.1249994132669,24.6749981558323"
+                    Point3="19.1249994132669,28.6749981558323" />
+                  <mssgle:LineSegment
+                    End="19.1249994132669,41.8499963116646" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="1.56249970663343,29.6749981558323,16,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="258,212.666666666667"
+          Size="258,255.333333333334"
+          Id="Package\Carregar Dimensões Temporais"
+          TopLeft="28.7499987147749,66.2999968385697" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões Temporais\DimData vazia?">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="120,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?\DimData"
+          TopLeft="49.3749977927656,50.0499976134301" />
+        <NodeLayout
+          Size="131.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count"
+          TopLeft="54.3749975692482,168.349991972447" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?.Paths[OLE DB Source Output]"
+          TopLeft="109.374997792766,92.7166642800968">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.6666664431492,75.63332769235"
+              Start="0,0"
+              End="10.6666664431492,68.13332769235">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.816663846175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.816663846175"
+                    Point2="0,37.816663846175"
+                    Point3="4,37.816663846175" />
+                  <mssgle:LineSegment
+                    End="6.66666644314921,37.816663846175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.66666644314921,37.816663846175"
+                    Point2="10.6666664431492,37.816663846175"
+                    Point3="10.6666664431492,41.816663846175" />
+                  <mssgle:LineSegment
+                    End="10.6666664431492,68.13332769235" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões Temporais\DimData vazia?\DimData">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões Temporais\Carregar DimData">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source"
+          TopLeft="189.999994337559,69.9999979138375" />
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination"
+          TopLeft="189.999994337559,179.999994635582" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData.Paths[Flat File Source Output]"
+          TopLeft="265.999994337559,112.666664580504">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.0000000000001,67.333330055078"
+              Start="0,0"
+              End="10.0000000000001,59.833330055078">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.666665027539" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.666665027539"
+                    Point2="0,33.666665027539"
+                    Point3="4,33.666665027539" />
+                  <mssgle:LineSegment
+                    End="6.00000000000006,33.666665027539" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.00000000000006,33.666665027539"
+                    Point2="10.0000000000001,33.666665027539"
+                    Point3="10.0000000000001,37.666665027539" />
+                  <mssgle:LineSegment
+                    End="10.0000000000001,59.833330055078" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
