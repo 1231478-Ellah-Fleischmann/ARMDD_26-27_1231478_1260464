@@ -1,0 +1,1464 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/9/2026 7:16:54 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-D2FKS02"
+  DTS:CreatorName="DESKTOP-D2FKS02\Raphael"
+  DTS:DTSID="{DE5D668A-2BD4-41DC-B1E2-6FB24650E1C4}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2070"
+  DTS:ObjectName="03_Transf_Factos"
+  DTS:PackageType="5"
+  DTS:ProtectionLevel="0"
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{3B2B5F47-DBFB-43FB-ADED-7C4AFEA0342B}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Limpar tabelas T_"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{689F564C-213F-4C55-BFCA-4CDAFF7A5C16}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Limpar tabelas T_"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}"
+          SQLTask:SqlStatementSource="-- Esvaziar as tabelas de transformação dos factos&#xA;TRUNCATE TABLE T_Cambio;&#xA;TRUNCATE TABLE T_FactVendas;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Preencher T_Cambio"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8486447A-FD71-4075-A542-BB067ED71E60}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Preencher T_Cambio"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}"
+          SQLTask:SqlStatementSource="-- T_Cambio: taxa de cada moeda para todos os dias (secção 6.4)&#xA;-- Euro a 1; libra: taxa do BCE ou, nos fins de semana e feriados, a do último dia útil anterior&#xA;DECLARE @Inicio date = (SELECT MIN(d) FROM (SELECT MIN(CAST([DATE] AS date)) FROM E_ECB&#xA;                                            UNION ALL SELECT MIN(invoice_date) FROM E_invoices) v(d));&#xA;DECLARE @Fim date = (SELECT MAX(d) FROM (SELECT CAST(SYSDATETIME() AS date)&#xA;                                         UNION ALL SELECT MAX(invoice_date) FROM E_invoices) v(d));&#xA;&#xA;WITH Dias AS (&#xA;    SELECT DATEADD(day, value, @Inicio) AS Data&#xA;    FROM GENERATE_SERIES(0, DATEDIFF(day, @Inicio, @Fim))&#xA;)&#xA;INSERT INTO T_Cambio (Data, CodigoISO, Taxa)&#xA;SELECT d.Data, 'EUR', 1&#xA;FROM Dias d&#xA;UNION ALL&#xA;SELECT Data, CodigoISO, Taxa&#xA;FROM (SELECT d.Data, m.CodigoISO,&#xA;             LAST_VALUE(TRY_CAST(e.Value AS numeric(12,6))) IGNORE NULLS&#xA;                 OVER (PARTITION BY m.CodigoISO ORDER BY d.Data&#xA;                       ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS Taxa&#xA;      FROM Dias d&#xA;      CROSS JOIN MAP_Moeda m&#xA;      LEFT JOIN E_ECB e ON e.Currency = m.CodigoISO AND CAST(e.[DATE] AS date) = d.Data&#xA;      WHERE m.CodigoISO &lt;&gt; 'EUR') x&#xA;WHERE Taxa IS NOT NULL;   -- antes da primeira cotação não há taxa" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Registar correções"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{E331F522-BA88-4F82-8849-9A54D3F5B0A1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Registar correções"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}"
+          SQLTask:SqlStatementSource="-- Registo das correções automáticas na LOG_DiferencasFatura (secção 3.3)&#xA;-- Só das faturas que passaram para a T_FactVendas (as rejeitadas estão na ERR_Faturas)&#xA;WITH Faturas AS (&#xA;    SELECT i.*, (SELECT SUM(l.line_total) FROM E_invoices_lines l&#xA;                 WHERE l.invoice_stamp_id = i.invoice_stamp_id) AS SomaLinhas&#xA;    FROM E_invoices i&#xA;    WHERE RTRIM(i.invoice_stamp_id) IN (SELECT NumeroFatura FROM T_FactVendas)&#xA;)&#xA;INSERT INTO LOG_DiferencasFatura (TipoCorrecao, NumeroFatura, LinhaID, Campo, ValorOriginal, ValorUsado)&#xA;-- P1: quantidade ou preço com o sinal trocado&#xA;SELECT 'P1', RTRIM(l.invoice_stamp_id), RTRIM(l.invoice_line_stamp_id), 'quantity', l.quantity, ABS(l.quantity)&#xA;FROM E_invoices_lines l JOIN Faturas f ON f.invoice_stamp_id = l.invoice_stamp_id&#xA;WHERE SIGN(l.quantity) &lt;&gt; SIGN(l.line_total)&#xA;UNION ALL&#xA;SELECT 'P1', RTRIM(l.invoice_stamp_id), RTRIM(l.invoice_line_stamp_id), 'unit_price', l.unit_price, ABS(l.unit_price)&#xA;FROM E_invoices_lines l JOIN Faturas f ON f.invoice_stamp_id = l.invoice_stamp_id&#xA;WHERE SIGN(l.unit_price) &lt;&gt; SIGN(l.line_total)&#xA;UNION ALL&#xA;-- P2: products_total diferente da soma das linhas (usam-se as linhas)&#xA;SELECT 'P2', RTRIM(invoice_stamp_id), NULL, 'products_total', products_total, SomaLinhas&#xA;FROM Faturas&#xA;WHERE products_total &lt;&gt; SomaLinhas&#xA;UNION ALL&#xA;-- P3: shipping_cost diferente de total_for_vat - products_total&#xA;SELECT 'P3', RTRIM(invoice_stamp_id), NULL, 'shipping_cost', shipping_cost, total_for_vat - products_total&#xA;FROM Faturas&#xA;WHERE shipping_cost &lt;&gt; total_for_vat - products_total;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Rejeitar faturas"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{23D00FC5-6BE6-4FD5-A4CE-4FE892DAEF3C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Rejeitar faturas"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}"
+          SQLTask:SqlStatementSource="-- Faturas que não podem ser corrigidas: rejeitadas por inteiro para a ERR_Faturas (secção 3.3)&#xA;INSERT INTO ERR_Faturas (invoice_stamp_id, invoice_date, customer, currency, Motivo)&#xA;SELECT i.invoice_stamp_id, i.invoice_date, i.customer, i.currency,&#xA;       CASE WHEN m.MoedaOrigem IS NULL THEN 'Moeda sem correspondência na MAP_Moeda'&#xA;            ELSE 'Fatura com linha sem IVA' END&#xA;FROM E_invoices i&#xA;LEFT JOIN MAP_Moeda m ON m.MoedaOrigem = i.currency&#xA;WHERE m.MoedaOrigem IS NULL&#xA;   OR EXISTS (SELECT 1 FROM E_invoices_lines l&#xA;              WHERE l.invoice_stamp_id = i.invoice_stamp_id AND l.line_vat IS NULL);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Transformar linhas de fatura"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{AE69F0C8-921E-4FCD-925C-01DDB1C66442}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Transformar linhas de fatura"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Transformar linhas de fatura\Linhas de fatura"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Linhas de fatura"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">-- Linhas das faturas extraídas (exceto as rejeitadas), com os dados do cabeçalho,
+-- a correção do sinal (P1), o frete repartido pelas linhas (P3) e a taxa de câmbio
+WITH Linhas AS (
+    SELECT
+        CAST(RTRIM(l.invoice_line_stamp_id) AS varchar(25))  AS LinhaID,
+        CAST(RTRIM(i.invoice_stamp_id) AS varchar(25))       AS NumeroFatura,
+        i.invoice_date                                       AS DataFatura,
+        i.payment_date                                       AS DataPagamento,
+        CAST(ISNULL(mc.ClienteID, i.customer) AS bigint)     AS ClienteID,
+        CAST(RTRIM(l.product) AS varchar(18))                AS ProdutoID,
+        CAST(l.supplyer AS bigint)                           AS FornecedorID,
+        CAST(i.employee AS int)                              AS EmpregadoID,
+        mm.CodigoISO                                         AS CodigoMoeda,
+        -- P1: ABS() quando o sinal não corresponde ao do line_total
+        CASE WHEN SIGN(l.quantity) &lt;&gt; SIGN(l.line_total)
+             THEN ABS(l.quantity) ELSE l.quantity END        AS Quantidade,
+        CASE WHEN SIGN(l.unit_price) &lt;&gt; SIGN(l.line_total)
+             THEN ABS(l.unit_price) ELSE l.unit_price END    AS PrecoUnitario,
+        l.line_total                                         AS ValorProdutos,
+        l.line_vat                                           AS ValorIVA,
+        -- P3: frete da fatura = total_for_vat - products_total
+        i.total_for_vat - i.products_total                   AS FreteFatura,
+        SUM(l.line_total) OVER (PARTITION BY i.invoice_stamp_id) AS SomaLinhas,
+        ROW_NUMBER() OVER (PARTITION BY i.invoice_stamp_id
+                           ORDER BY l.invoice_line_stamp_id DESC) AS OrdemInversa,
+        c.Taxa                                               AS TaxaCambio
+    FROM E_invoices_lines l
+    JOIN E_invoices i      ON i.invoice_stamp_id = l.invoice_stamp_id
+    JOIN MAP_Moeda mm      ON mm.MoedaOrigem = i.currency
+    LEFT JOIN MAP_Cliente mc ON mc.NumeroOrigem = i.customer
+    LEFT JOIN T_Cambio c   ON c.Data = i.invoice_date AND c.CodigoISO = mm.CodigoISO
+    WHERE NOT EXISTS (SELECT 1 FROM E_invoices_lines x
+                      WHERE x.invoice_stamp_id = i.invoice_stamp_id AND x.line_vat IS NULL)
+),
+ComFrete AS (
+    -- Frete proporcional ao line_total de cada linha
+    SELECT *, CAST(ISNULL(ROUND(FreteFatura * ValorProdutos / NULLIF(SomaLinhas, 0), 6), 0)
+                   AS numeric(19,6)) AS FreteProporcional
+    FROM Linhas
+)
+SELECT LinhaID, NumeroFatura, DataFatura, DataPagamento, ClienteID, ProdutoID,
+       FornecedorID, EmpregadoID, CodigoMoeda, Quantidade, PrecoUnitario,
+       ValorProdutos, ValorIVA,
+       -- A última linha fica com a diferença, para a soma ser igual ao frete da fatura
+       CAST(CASE WHEN OrdemInversa = 1
+                 THEN FreteFatura - (SUM(FreteProporcional) OVER (PARTITION BY NumeroFatura)
+                                     - FreteProporcional)
+                 ELSE FreteProporcional END AS numeric(19,6)) AS ValorFrete,
+       TaxaCambio
+FROM ComFrete;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar linhas de fatura\Linhas de fatura.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[LinhaID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[LinhaID]"
+                      length="25"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[LinhaID]"
+                      name="LinhaID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[NumeroFatura]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[NumeroFatura]"
+                      length="25"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[NumeroFatura]"
+                      name="NumeroFatura"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[DataFatura]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[DataFatura]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[DataFatura]"
+                      name="DataFatura"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[DataPagamento]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[DataPagamento]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[DataPagamento]"
+                      name="DataPagamento"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                      name="ClienteID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ProdutoID]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ProdutoID]"
+                      length="18"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ProdutoID]"
+                      name="ProdutoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[FornecedorID]"
+                      dataType="i8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[FornecedorID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[FornecedorID]"
+                      name="FornecedorID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[EmpregadoID]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[EmpregadoID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[EmpregadoID]"
+                      name="EmpregadoID"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[CodigoMoeda]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[CodigoMoeda]"
+                      length="3"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[CodigoMoeda]"
+                      name="CodigoMoeda"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[Quantidade]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[Quantidade]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[Quantidade]"
+                      name="Quantidade"
+                      precision="14"
+                      scale="4"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[PrecoUnitario]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[PrecoUnitario]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[PrecoUnitario]"
+                      name="PrecoUnitario"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ValorProdutos]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]"
+                      name="ValorProdutos"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ValorIVA]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]"
+                      name="ValorIVA"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ValorFrete]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]"
+                      name="ValorFrete"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[TaxaCambio]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]"
+                      name="TaxaCambio"
+                      precision="12"
+                      scale="6"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[LinhaID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="LinhaID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[NumeroFatura]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="NumeroFatura" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[DataFatura]"
+                      dataType="dbDate"
+                      name="DataFatura" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[DataPagamento]"
+                      dataType="dbDate"
+                      name="DataPagamento" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                      dataType="i8"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ProdutoID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="ProdutoID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[FornecedorID]"
+                      dataType="i8"
+                      name="FornecedorID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[EmpregadoID]"
+                      dataType="i4"
+                      name="EmpregadoID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[CodigoMoeda]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="CodigoMoeda" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[Quantidade]"
+                      dataType="numeric"
+                      name="Quantidade"
+                      precision="14"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[PrecoUnitario]"
+                      dataType="numeric"
+                      name="PrecoUnitario"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ValorProdutos]"
+                      dataType="numeric"
+                      name="ValorProdutos"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ValorIVA]"
+                      dataType="numeric"
+                      name="ValorIVA"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[ValorFrete]"
+                      dataType="numeric"
+                      name="ValorFrete"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].ExternalColumns[TaxaCambio]"
+                      dataType="numeric"
+                      name="TaxaCambio"
+                      precision="12"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[LinhaID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[LinhaID]"
+                      name="LinhaID" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[NumeroFatura]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[NumeroFatura]"
+                      name="NumeroFatura" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[DataFatura]"
+                      dataType="dbDate"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[DataFatura]"
+                      name="DataFatura" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[DataPagamento]"
+                      dataType="dbDate"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[DataPagamento]"
+                      name="DataPagamento" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                      dataType="i8"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                      name="ClienteID" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ProdutoID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ProdutoID]"
+                      name="ProdutoID" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[FornecedorID]"
+                      dataType="i8"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[FornecedorID]"
+                      name="FornecedorID" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[EmpregadoID]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[EmpregadoID]"
+                      name="EmpregadoID" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[CodigoMoeda]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[CodigoMoeda]"
+                      name="CodigoMoeda" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[Quantidade]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[Quantidade]"
+                      name="Quantidade"
+                      precision="14"
+                      scale="4" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[PrecoUnitario]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[PrecoUnitario]"
+                      name="PrecoUnitario"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ValorProdutos]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ValorProdutos]"
+                      name="ValorProdutos"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ValorIVA]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ValorIVA]"
+                      name="ValorIVA"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ValorFrete]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ValorFrete]"
+                      name="ValorFrete"
+                      precision="19"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[TaxaCambio]"
+                      dataType="numeric"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[TaxaCambio]"
+                      name="TaxaCambio"
+                      precision="12"
+                      scale="6" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar linhas de fatura\Totais e valores em euros"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns."
+              name="Totais e valores em euros"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input].Columns[PrecoUnitario]"
+                      cachedDataType="numeric"
+                      cachedName="PrecoUnitario"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[PrecoUnitario]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input].Columns[ValorProdutos]"
+                      cachedDataType="numeric"
+                      cachedName="ValorProdutos"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input].Columns[ValorIVA]"
+                      cachedDataType="numeric"
+                      cachedName="ValorIVA"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input].Columns[ValorFrete]"
+                      cachedDataType="numeric"
+                      cachedName="ValorFrete"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input].Columns[TaxaCambio]"
+                      cachedDataType="numeric"
+                      cachedName="TaxaCambio"
+                      cachedPrecision="12"
+                      cachedScale="6"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorSemIVA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorSemIVA]"
+                      name="ValorSemIVA"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)(#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]} + #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)(ValorProdutos + ValorFrete)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorComIVA]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorComIVA]"
+                      name="ValorComIVA"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)(#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]} + #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]} + #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)(ValorProdutos + ValorFrete + ValorIVA)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[PrecoUnitarioEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[PrecoUnitarioEUR]"
+                      name="PrecoUnitarioEUR"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)ROUND(#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[PrecoUnitario]} / #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]}, 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)ROUND(PrecoUnitario / TaxaCambio, 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorProdutosEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorProdutosEUR]"
+                      name="ValorProdutosEUR"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)ROUND(#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]} / #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]}, 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)ROUND(ValorProdutos / TaxaCambio, 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorIVAEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorIVAEUR]"
+                      name="ValorIVAEUR"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)ROUND(#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]} / #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]}, 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)ROUND(ValorIVA / TaxaCambio, 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorFreteEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorFreteEUR]"
+                      name="ValorFreteEUR"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)ROUND(#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]} / #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]}, 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)ROUND(ValorFrete / TaxaCambio, 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorSemIVAEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorSemIVAEUR]"
+                      name="ValorSemIVAEUR"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)ROUND((#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]} + #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]}) / #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]}, 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)ROUND((ValorProdutos + ValorFrete) / TaxaCambio, 6)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorComIVAEUR]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorComIVAEUR]"
+                      name="ValorComIVAEUR"
+                      precision="19"
+                      scale="6"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_NUMERIC,19,6)ROUND((#{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]} + #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]} + #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]}) / #{Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]}, 6)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_NUMERIC,19,6)ROUND((ValorProdutos + ValorFrete + ValorIVA) / TaxaCambio, 6)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Transformar linhas de fatura\T_FactVendas"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="T_FactVendas"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[T_FactVendas]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Transformar linhas de fatura\T_FactVendas.Connections[OleDbConnection]"
+                  connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[LinhaID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="LinhaID"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[LinhaID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[LinhaID]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[NumeroFatura]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="25"
+                      cachedName="NumeroFatura"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[NumeroFatura]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[NumeroFatura]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[DataFatura]"
+                      cachedDataType="dbDate"
+                      cachedName="DataFatura"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataFatura]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[DataFatura]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[DataPagamento]"
+                      cachedDataType="dbDate"
+                      cachedName="DataPagamento"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataPagamento]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[DataPagamento]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ClienteID]"
+                      cachedDataType="i8"
+                      cachedName="ClienteID"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ClienteID]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ProdutoID]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="18"
+                      cachedName="ProdutoID"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ProdutoID]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[FornecedorID]"
+                      cachedDataType="i8"
+                      cachedName="FornecedorID"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[FornecedorID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[FornecedorID]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[EmpregadoID]"
+                      cachedDataType="i4"
+                      cachedName="EmpregadoID"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[EmpregadoID]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[EmpregadoID]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[CodigoMoeda]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="CodigoMoeda"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoMoeda]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[CodigoMoeda]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[Quantidade]"
+                      cachedDataType="numeric"
+                      cachedName="Quantidade"
+                      cachedPrecision="14"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[Quantidade]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[Quantidade]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[PrecoUnitario]"
+                      cachedDataType="numeric"
+                      cachedName="PrecoUnitario"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitario]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[PrecoUnitario]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorProdutos]"
+                      cachedDataType="numeric"
+                      cachedName="ValorProdutos"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutos]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorProdutos]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorIVA]"
+                      cachedDataType="numeric"
+                      cachedName="ValorIVA"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVA]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorIVA]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorFrete]"
+                      cachedDataType="numeric"
+                      cachedName="ValorFrete"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFrete]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[ValorFrete]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorSemIVA]"
+                      cachedDataType="numeric"
+                      cachedName="ValorSemIVA"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVA]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorSemIVA]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorComIVA]"
+                      cachedDataType="numeric"
+                      cachedName="ValorComIVA"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVA]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorComIVA]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[PrecoUnitarioEUR]"
+                      cachedDataType="numeric"
+                      cachedName="PrecoUnitarioEUR"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitarioEUR]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[PrecoUnitarioEUR]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorProdutosEUR]"
+                      cachedDataType="numeric"
+                      cachedName="ValorProdutosEUR"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutosEUR]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorProdutosEUR]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorIVAEUR]"
+                      cachedDataType="numeric"
+                      cachedName="ValorIVAEUR"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVAEUR]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorIVAEUR]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorFreteEUR]"
+                      cachedDataType="numeric"
+                      cachedName="ValorFreteEUR"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFreteEUR]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorFreteEUR]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorSemIVAEUR]"
+                      cachedDataType="numeric"
+                      cachedName="ValorSemIVAEUR"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVAEUR]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorSemIVAEUR]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[ValorComIVAEUR]"
+                      cachedDataType="numeric"
+                      cachedName="ValorComIVAEUR"
+                      cachedPrecision="19"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVAEUR]"
+                      lineageId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output].Columns[ValorComIVAEUR]" />
+                    <inputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].Columns[TaxaCambio]"
+                      cachedDataType="numeric"
+                      cachedName="TaxaCambio"
+                      cachedPrecision="12"
+                      cachedScale="6"
+                      externalMetadataColumnId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[TaxaCambio]"
+                      lineageId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output].Columns[TaxaCambio]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[LinhaID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="LinhaID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[NumeroFatura]"
+                      codePage="1252"
+                      dataType="str"
+                      length="25"
+                      name="NumeroFatura" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataFatura]"
+                      dataType="dbDate"
+                      name="DataFatura" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[DataPagamento]"
+                      dataType="dbDate"
+                      name="DataPagamento" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                      dataType="i8"
+                      name="ClienteID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ProdutoID]"
+                      codePage="1252"
+                      dataType="str"
+                      length="18"
+                      name="ProdutoID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[FornecedorID]"
+                      dataType="i8"
+                      name="FornecedorID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[EmpregadoID]"
+                      dataType="i4"
+                      name="EmpregadoID" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[CodigoMoeda]"
+                      codePage="1252"
+                      dataType="str"
+                      length="3"
+                      name="CodigoMoeda" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[Quantidade]"
+                      dataType="numeric"
+                      name="Quantidade"
+                      precision="14"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitario]"
+                      dataType="numeric"
+                      name="PrecoUnitario"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutos]"
+                      dataType="numeric"
+                      name="ValorProdutos"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVA]"
+                      dataType="numeric"
+                      name="ValorIVA"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFrete]"
+                      dataType="numeric"
+                      name="ValorFrete"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVA]"
+                      dataType="numeric"
+                      name="ValorSemIVA"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVA]"
+                      dataType="numeric"
+                      name="ValorComIVA"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[PrecoUnitarioEUR]"
+                      dataType="numeric"
+                      name="PrecoUnitarioEUR"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorProdutosEUR]"
+                      dataType="numeric"
+                      name="ValorProdutosEUR"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorIVAEUR]"
+                      dataType="numeric"
+                      name="ValorIVAEUR"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorFreteEUR]"
+                      dataType="numeric"
+                      name="ValorFreteEUR"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorSemIVAEUR]"
+                      dataType="numeric"
+                      name="ValorSemIVAEUR"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[ValorComIVAEUR]"
+                      dataType="numeric"
+                      name="ValorComIVAEUR"
+                      precision="19"
+                      scale="6" />
+                    <externalMetadataColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input].ExternalColumns[TaxaCambio]"
+                      dataType="numeric"
+                      name="TaxaCambio"
+                      precision="12"
+                      scale="6" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Transformar linhas de fatura\T_FactVendas.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\T_FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Transformar linhas de fatura\T_FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Transformar linhas de fatura\T_FactVendas.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Transformar linhas de fatura.Paths[Derived Column Output]"
+              endId="Package\Transformar linhas de fatura\T_FactVendas.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Transformar linhas de fatura\Totais e valores em euros.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Transformar linhas de fatura.Paths[OLE DB Source Output]"
+              endId="Package\Transformar linhas de fatura\Totais e valores em euros.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Transformar linhas de fatura\Linhas de fatura.Outputs[OLE DB Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{11442733-50AD-4552-BD6D-8789B9550F21\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{11442733-50AD-4552-BD6D-8789B9550F21}"
+      DTS:From="Package\Transformar linhas de fatura"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{11442733-50AD-4552-BD6D-8789B9550F21}"
+      DTS:To="Package\Registar correções" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{15600490-9055-44CA-A7AB-779CC332AE77\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{15600490-9055-44CA-A7AB-779CC332AE77}"
+      DTS:From="Package\Rejeitar faturas"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{15600490-9055-44CA-A7AB-779CC332AE77}"
+      DTS:To="Package\Transformar linhas de fatura" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{8A1DE2D9-D865-4EEA-B30C-46D3E9B9B651\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{8A1DE2D9-D865-4EEA-B30C-46D3E9B9B651}"
+      DTS:From="Package\Limpar tabelas T_"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{8A1DE2D9-D865-4EEA-B30C-46D3E9B9B651}"
+      DTS:To="Package\Preencher T_Cambio" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C17E4DBC-3CEA-44F1-B32D-FF16DAC6B6D7\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C17E4DBC-3CEA-44F1-B32D-FF16DAC6B6D7}"
+      DTS:From="Package\Preencher T_Cambio"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C17E4DBC-3CEA-44F1-B32D-FF16DAC6B6D7}"
+      DTS:To="Package\Rejeitar faturas" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="162.4,41.6"
+          Id="Package\Limpar tabelas T_"
+          TopLeft="30.7,5.49999999999995" />
+        <NodeLayout
+          Size="176,41.6"
+          Id="Package\Preencher T_Cambio"
+          TopLeft="88.1857144225617,104.805882354952" />
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Registar correções"
+          TopLeft="321.642857764753,418.782352935144" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\Rejeitar faturas"
+          TopLeft="194.557143193179,222.464705870287" />
+        <NodeLayout
+          Size="212.8,41.6"
+          Id="Package\Transformar linhas de fatura"
+          TopLeft="297.642857764753,326.358823515335" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{8A1DE2D9-D865-4EEA-B30C-46D3E9B9B651\}]"
+          TopLeft="111.9,47.1">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="64.2857144225617,57.705882354952"
+              Start="0,0"
+              End="64.2857144225617,50.205882354952">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.852941177476" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.852941177476"
+                    Point2="0,28.852941177476"
+                    Point3="4,28.852941177476" />
+                  <mssgle:LineSegment
+                    End="60.2857144225617,28.852941177476" />
+                  <mssgle:CubicBezierSegment
+                    Point1="60.2857144225617,28.852941177476"
+                    Point2="64.2857144225617,28.852941177476"
+                    Point3="64.2857144225617,32.852941177476" />
+                  <mssgle:LineSegment
+                    End="64.2857144225617,50.205882354952" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{C17E4DBC-3CEA-44F1-B32D-FF16DAC6B6D7\}]"
+          TopLeft="176.185714422562,146.405882354952">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="93.5714287706176,76.0588235153355"
+              Start="0,0"
+              End="93.5714287706176,68.5588235153355">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.0294117576677" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.0294117576677"
+                    Point2="0,38.0294117576677"
+                    Point3="4,38.0294117576677" />
+                  <mssgle:LineSegment
+                    End="89.5714287706176,38.0294117576677" />
+                  <mssgle:CubicBezierSegment
+                    Point1="89.5714287706176,38.0294117576677"
+                    Point2="93.5714287706176,38.0294117576677"
+                    Point3="93.5714287706176,42.0294117576677" />
+                  <mssgle:LineSegment
+                    End="93.5714287706176,68.5588235153355" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{15600490-9055-44CA-A7AB-779CC332AE77\}]"
+          TopLeft="269.757143193179,264.064705870287">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="134.285714571573,62.2941176450479"
+              Start="0,0"
+              End="134.285714571573,54.7941176450479">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.147058822524" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,27.147058822524"
+                    Point2="0,31.147058822524"
+                    Point3="4,31.147058822524" />
+                  <mssgle:LineSegment
+                    End="130.285714571573,31.147058822524" />
+                  <mssgle:CubicBezierSegment
+                    Point1="130.285714571573,31.147058822524"
+                    Point2="134.285714571573,31.147058822524"
+                    Point3="134.285714571573,35.147058822524" />
+                  <mssgle:LineSegment
+                    End="134.285714571573,54.7941176450479" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{11442733-50AD-4552-BD6D-8789B9550F21\}]"
+          TopLeft="404.042857764753,367.958823515335">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.8235294198082"
+              Start="0,0"
+              End="0,43.3235294198082">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,43.3235294198082" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
