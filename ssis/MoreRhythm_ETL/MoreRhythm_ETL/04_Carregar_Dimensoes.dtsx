@@ -12,8 +12,8 @@
   DTS:ObjectName="04_Carregar_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="18"
-  DTS:VersionGUID="{38C03F06-90C8-4B81-B6FE-8BEC49B2A5E4}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{5032B34F-CB78-4226-80B9-073DE553D7EE}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -38,6 +38,1773 @@
       DTS:ObjectName="Carregar Dimensões de Negócio">
       <DTS:Variables />
       <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente"
+          DTS:CreationName="Microsoft.Pipeline"
+          DTS:Description="Data Flow Task"
+          DTS:DTSID="{D4EC5532-EF8E-495D-A4E4-CCAC68637770}"
+          DTS:ExecutableType="Microsoft.Pipeline"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Carregar DimCliente"
+          DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <pipeline
+              version="1">
+              <components>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Output].Columns[DataFim]"
+                          dataType="dbDate"
+                          description="DataFim"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Output].Columns[DataFim]"
+                          name="DataFim"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(DT_DBDATE)(@[System::StartTime])</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(DT_DBDATE)(@[System::StartTime])</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1"
+                  componentClassID="Microsoft.DerivedColumn"
+                  contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+                  description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+                  name="Derived Column 1"
+                  usesDispositions="true">
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Inputs[Derived Column Input]"
+                      description="Input to the Derived Column Transformation"
+                      name="Derived Column Input">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Output]"
+                      description="Default Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      name="Derived Column Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Output].Columns[DataInicio]"
+                          dataType="dbDate"
+                          description="DataInicio"
+                          errorOrTruncationOperation="Computation"
+                          errorRowDisposition="FailComponent"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Output].Columns[DataInicio]"
+                          name="DataInicio"
+                          truncationRowDisposition="FailComponent">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Expression"
+                              name="Expression">(DT_DBDATE)(@[System::StartTime])</property>
+                            <property
+                              containsID="true"
+                              dataType="System.String"
+                              description="Derived Column Friendly Expression"
+                              expressionType="Notify"
+                              name="FriendlyExpression">(DT_DBDATE)(@[System::StartTime])</property>
+                          </properties>
+                        </outputColumn>
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Error Output]"
+                      description="Error Output of the Derived Column Transformation"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="Derived Column Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Inputs[Derived Column Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination"
+                  componentClassID="Microsoft.OLEDBDestination"
+                  contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+                  description="OLE DB Destination"
+                  name="Insert Destination"
+                  usesDispositions="true"
+                  version="4">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset">[dbo].[DimCliente]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">0</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepIdentity">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                      name="FastLoadKeepNulls">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                      name="FastLoadOptions"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                      name="FastLoadMaxInsertCommitSize">2147483647</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input]"
+                      errorOrTruncationOperation="Insert"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Destination Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[ClienteID]"
+                          cachedDataType="i8"
+                          cachedName="ClienteID"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[ClienteID]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[Nome]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="Nome"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Nome]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[NIF]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="NIF"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[NIF]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[NIF]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[CodigoPostal]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="12"
+                          cachedName="CodigoPostal"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[CodigoPostal]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[Cidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="Cidade"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cidade]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Cidade]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[Localidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="43"
+                          cachedName="Localidade"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Localidade]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Localidade]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[Zona]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Zona"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Zona]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Zona]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[Pais]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Pais"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Pais]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[TipoCliente]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="TipoCliente"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoCliente]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[TipoCliente]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[Segmento]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="Segmento"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Segmento]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Segmento]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].Columns[DataInicio]"
+                          cachedDataType="dbDate"
+                          cachedName="DataInicio"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataInicio]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Output].Columns[DataInicio]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClienteKey]"
+                          dataType="i4"
+                          name="ClienteKey" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[ClienteID]"
+                          dataType="i8"
+                          name="ClienteID" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nome]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          name="Nome" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[NIF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="NIF" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[CodigoPostal]"
+                          codePage="1252"
+                          dataType="str"
+                          length="12"
+                          name="CodigoPostal" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Cidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          name="Cidade" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Localidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="43"
+                          name="Localidade" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Zona]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Zona" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Pais]"
+                          dataType="wstr"
+                          length="50"
+                          name="Pais" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[TipoCliente]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="TipoCliente" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Segmento]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          name="Segmento" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataInicio]"
+                          dataType="dbDate"
+                          name="DataInicio" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[DataFim]"
+                          dataType="dbDate"
+                          name="DataFim" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input].ExternalColumns[Atual]"
+                          dataType="bool"
+                          name="Atual" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Outputs[OLE DB Destination Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Destination Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCliente] SET [DataFim] = ?, [Atual] = 0 WHERE [ClienteID] = ? AND [DataFim] IS NULL</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input].Columns[ClienteID]"
+                          cachedDataType="i8"
+                          cachedName="ClienteID"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input].Columns[DataFim]"
+                          cachedDataType="dbDate"
+                          cachedName="DataFim"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Output].Columns[DataFim]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          dataType="dbDate"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          dataType="i8"
+                          name="Param_1">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1"
+                  componentClassID="Microsoft.OLEDBCommand"
+                  contactInfo="OLE DB Command;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;2"
+                  description="Runs an SQL statement for each row in a data flow. For example, call a 'new employee setup' stored procedure for each row in the 'new employees' table. Note: running an SQL statement for each row of a large data flow may take a long time."
+                  name="OLE DB Command 1"
+                  usesDispositions="true"
+                  version="2">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      expressionType="Notify"
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [dbo].[DimCliente] SET [NIF] = ?,[Nome] = ? WHERE [ClienteID] = ?</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Connections[OleDbConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input]"
+                      errorOrTruncationOperation="Command Execution"
+                      errorRowDisposition="FailComponent"
+                      hasSideEffects="true"
+                      name="OLE DB Command Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[ClienteID]"
+                          cachedDataType="i8"
+                          cachedName="ClienteID"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[NIF]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="NIF"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]" />
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].Columns[Nome]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="Nome"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]" />
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_0]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="Param_0">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_1]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          name="Param_1">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">65</property>
+                          </properties>
+                        </externalMetadataColumn>
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input].ExternalColumns[Param_2]"
+                          dataType="i8"
+                          name="Param_2">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              description="Parameter information.  Matches OLE DB's DBPARAMFLAGSENUM values."
+                              name="DBParamInfoFlags">81</property>
+                          </properties>
+                        </externalMetadataColumn>
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Outputs[OLE DB Command Output]"
+                      exclusionGroup="1"
+                      name="OLE DB Command Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Outputs[OLE DB Command Error Output]"
+                      exclusionGroup="1"
+                      isErrorOut="true"
+                      name="OLE DB Command Error Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input]">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Outputs[OLE DB Command Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension"
+                  componentClassID="Microsoft.SCD"
+                  contactInfo="Slowly Changing Dimension;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+                  description="Updates a SQL Server Analysis Services data warehouse dimension. Update dimension records that are already present and  insert dimension records that aren't. For example, update the DimProduct table of the AdventureWorksDW OLAP database with data from the Products table in the AdventureWorks OLTP database."
+                  name="Slowly Changing Dimension"
+                  version="3">
+                  <properties>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the SELECT statement used to create a schema rowset."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [Cidade], [ClienteID], [CodigoPostal], [Localidade], [NIF], [Nome], [Pais], [Segmento], [TipoCliente], [Zona],[DataInicio],[DataFim] FROM [dbo].[DimCliente]</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the WHERE clause in the SELECT statement that selects the current row among rows with identical business keys."
+                      name="CurrentRowWhere">[DataInicio] IS NOT NULL AND [DataFim] IS NULL</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether historical attribute updates are directed to the transformation output for changing attribute updates."
+                      name="UpdateChangingAttributeHistory">true</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when columns with fixed attributes contain changes."
+                      name="FailOnFixedAttributeChange">false</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the column name for the inferred member."
+                      name="InferredMemberIndicator"></property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether inferred member updates are detected."
+                      name="EnableInferredMember">false</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Indicates whether the transformation fails when a lookup of an existing record fails."
+                      name="FailOnLookupFailure">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies that all rows in the input are new or the transformation detects the change type."
+                      name="IncomingRowChangeType"
+                      typeConverter="IncomingRowChangeType">1</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Connections[LookupConnection]"
+                      connectionManagerID="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[DataMart]"
+                      description="Defines the connection to use for lookups in the dimension table"
+                      name="LookupConnection" />
+                  </connections>
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                      name="Slowly Changing Dimension Input">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Cidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="Cidade"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Cidade]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[ClienteID]"
+                          cachedDataType="i8"
+                          cachedName="ClienteID"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ClienteID]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">1</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[CodigoPostal]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="12"
+                          cachedName="CodigoPostal"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoPostal]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Localidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="43"
+                          cachedName="Localidade"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Localidade]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[NIF]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="NIF"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[NIF]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Nome]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="Nome"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Nome]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">2</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Pais]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Pais"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Pais]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Segmento]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="Segmento"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Segmento]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[TipoCliente]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="TipoCliente"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[TipoCliente]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].Columns[Zona]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Zona"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Zona]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]">
+                          <properties>
+                            <property
+                              dataType="System.Int32"
+                              name="ColumnType"
+                              typeConverter="ColumnType">3</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Cidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          name="Cidade" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[ClienteID]"
+                          dataType="i8"
+                          name="ClienteID" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[CodigoPostal]"
+                          codePage="1252"
+                          dataType="str"
+                          length="12"
+                          name="CodigoPostal" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Localidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="43"
+                          name="Localidade" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[NIF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="NIF" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Nome]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          name="Nome" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Pais]"
+                          dataType="wstr"
+                          length="50"
+                          name="Pais" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Segmento]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          name="Segmento" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[TipoCliente]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="TipoCliente" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[Zona]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Zona" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[DataInicio]"
+                          dataType="dbDate"
+                          name="DataInicio" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input].ExternalColumns[DataFim]"
+                          dataType="dbDate"
+                          name="DataFim" />
+                      </externalMetadataColumns>
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Unchanged Output]"
+                      description="Unchanged rows"
+                      exclusionGroup="1"
+                      name="Unchanged Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[New Output]"
+                      description="New rows"
+                      exclusionGroup="1"
+                      name="New Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Fixed Attribute Output]"
+                      description="Rows with changes in columns tagged FixedAttribute"
+                      exclusionGroup="1"
+                      name="Fixed Attribute Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]"
+                      description="These rows contain new information for ChangingAttribute (Type 1) column changes"
+                      exclusionGroup="1"
+                      name="Changing Attribute Updates Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]"
+                      description="HistoricalAttribute (Type 2) changes result in these new rows"
+                      exclusionGroup="2"
+                      name="Historical Attribute Inserts Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Inferred Member Updates Output]"
+                      description="Information to update unpopulated initial dimension row"
+                      exclusionGroup="1"
+                      name="Inferred Member Updates Output"
+                      synchronousInputId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]">
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente"
+                  componentClassID="Microsoft.OLEDBSource"
+                  contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+                  description="OLE DB Source"
+                  name="T_Cliente"
+                  usesDispositions="true"
+                  version="7">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                      name="CommandTimeout">0</property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the name of the database object used to open a rowset."
+                      name="OpenRowset"></property>
+                    <property
+                      dataType="System.String"
+                      description="Specifies the variable that contains the name of the database object used to open a rowset."
+                      name="OpenRowsetVariable"></property>
+                    <property
+                      dataType="System.String"
+                      description="The SQL command to be executed."
+                      name="SqlCommand"
+                      UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ClienteID, Nome, NIF, CodigoPostal, Cidade, Localidade, Zona, Pais, TipoCliente, Segmento
+FROM T_Cliente</property>
+                    <property
+                      dataType="System.String"
+                      description="The variable that contains the SQL command to be executed."
+                      name="SqlCommandVariable"></property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the column code page to use when code page information is unavailable from the data source."
+                      name="DefaultCodePage">1252</property>
+                    <property
+                      dataType="System.Boolean"
+                      description="Forces the use of the DefaultCodePage property value when describing character data."
+                      name="AlwaysUseDefaultCodePage">false</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the mode used to access the database."
+                      name="AccessMode"
+                      typeConverter="AccessMode">2</property>
+                    <property
+                      dataType="System.String"
+                      description="The mappings between the parameters in the SQL command and variables."
+                      name="ParameterMapping"></property>
+                  </properties>
+                  <connections>
+                    <connection
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Connections[OleDbConnection]"
+                      connectionManagerID="{95B2238E-11A2-46B2-8FE6-EB29456140B0}:external"
+                      connectionManagerRefId="Project.ConnectionManagers[StagingArea]"
+                      description="The OLE DB runtime connection used to access the database."
+                      name="OleDbConnection" />
+                  </connections>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output]"
+                      name="OLE DB Source Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                          dataType="i8"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]"
+                          name="ClienteID"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                          length="55"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]"
+                          name="Nome"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[NIF]"
+                          length="20"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]"
+                          name="NIF"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                          length="12"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]"
+                          name="CodigoPostal"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Cidade]"
+                          length="45"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]"
+                          name="Cidade"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Localidade]"
+                          length="43"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]"
+                          name="Localidade"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Zona]"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]"
+                          name="Zona"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]"
+                          dataType="wstr"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Pais]"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]"
+                          name="Pais"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[TipoCliente]"
+                          length="20"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]"
+                          name="TipoCliente"
+                          truncationRowDisposition="FailComponent" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]"
+                          codePage="1252"
+                          dataType="str"
+                          errorOrTruncationOperation="Conversion"
+                          errorRowDisposition="FailComponent"
+                          externalMetadataColumnId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Segmento]"
+                          length="25"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]"
+                          name="Segmento"
+                          truncationRowDisposition="FailComponent" />
+                      </outputColumns>
+                      <externalMetadataColumns
+                        isUsed="True">
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[ClienteID]"
+                          dataType="i8"
+                          name="ClienteID" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Nome]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          name="Nome" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[NIF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="NIF" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[CodigoPostal]"
+                          codePage="1252"
+                          dataType="str"
+                          length="12"
+                          name="CodigoPostal" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Cidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          name="Cidade" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Localidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="43"
+                          name="Localidade" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Zona]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          name="Zona" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Pais]"
+                          dataType="wstr"
+                          length="50"
+                          name="Pais" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[TipoCliente]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          name="TipoCliente" />
+                        <externalMetadataColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].ExternalColumns[Segmento]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          name="Segmento" />
+                      </externalMetadataColumns>
+                    </output>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output]"
+                      isErrorOut="true"
+                      name="OLE DB Source Error Output">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                          dataType="i8"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[ClienteID]"
+                          name="ClienteID" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Nome]"
+                          name="Nome" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[NIF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[NIF]"
+                          name="NIF" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                          codePage="1252"
+                          dataType="str"
+                          length="12"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[CodigoPostal]"
+                          name="CodigoPostal" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Cidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Cidade]"
+                          name="Cidade" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Localidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="43"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Localidade]"
+                          name="Localidade" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Zona]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Zona]"
+                          name="Zona" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Pais]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Pais]"
+                          name="Pais" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[TipoCliente]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[TipoCliente]"
+                          name="TipoCliente" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Segmento]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[Segmento]"
+                          name="Segmento" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                          name="ErrorCode"
+                          specialFlags="1" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          dataType="i4"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                          name="ErrorColumn"
+                          specialFlags="2" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+                <component
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All"
+                  componentClassID="Microsoft.UnionAll"
+                  contactInfo="Union All;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+                  description="Combines rows from multiple data flows without sorting. For example, add rows back to a data flow after correction of errors. If sorting is important, we recommend using the Merge transformation."
+                  name="Union All"
+                  version="1">
+                  <inputs>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1]"
+                      name="Union All Input 1">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[ClienteID]"
+                          cachedDataType="i8"
+                          cachedName="ClienteID"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[ClienteID]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[Nome]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="Nome"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Nome]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[NIF]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="NIF"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[NIF]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[CodigoPostal]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="12"
+                          cachedName="CodigoPostal"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[CodigoPostal]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[Cidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="Cidade"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Cidade]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[Localidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="43"
+                          cachedName="Localidade"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Localidade]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[Zona]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Zona"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Zona]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[Pais]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Pais"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Pais]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[TipoCliente]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="TipoCliente"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[TipoCliente]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1].Columns[Segmento]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="Segmento"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Segmento]}</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2]"
+                      hasSideEffects="true"
+                      name="Union All Input 2">
+                      <inputColumns>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[ClienteID]"
+                          cachedDataType="i8"
+                          cachedName="ClienteID"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[ClienteID]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[Nome]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="55"
+                          cachedName="Nome"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Nome]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[NIF]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="NIF"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[NIF]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[CodigoPostal]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="12"
+                          cachedName="CodigoPostal"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[CodigoPostal]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[Cidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="45"
+                          cachedName="Cidade"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Cidade]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[Localidade]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="43"
+                          cachedName="Localidade"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Localidade]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[Zona]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="50"
+                          cachedName="Zona"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Zona]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[Pais]"
+                          cachedDataType="wstr"
+                          cachedLength="50"
+                          cachedName="Pais"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Pais]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[TipoCliente]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="20"
+                          cachedName="TipoCliente"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[TipoCliente]}</property>
+                          </properties>
+                        </inputColumn>
+                        <inputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2].Columns[Segmento]"
+                          cachedCodepage="1252"
+                          cachedDataType="str"
+                          cachedLength="25"
+                          cachedName="Segmento"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]">
+                          <properties>
+                            <property
+                              containsID="true"
+                              dataType="System.Int32"
+                              description="Output column lineage ID"
+                              name="OutputColumnLineageID">#{Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Segmento]}</property>
+                          </properties>
+                        </inputColumn>
+                      </inputColumns>
+                      <externalMetadataColumns />
+                    </input>
+                    <input
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 3]"
+                      dangling="true"
+                      hasSideEffects="true"
+                      name="Union All Input 3">
+                      <externalMetadataColumns />
+                    </input>
+                  </inputs>
+                  <outputs>
+                    <output
+                      refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1]"
+                      name="Union All Output 1">
+                      <outputColumns>
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[ClienteID]"
+                          dataType="i8"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[ClienteID]"
+                          name="ClienteID" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Nome]"
+                          codePage="1252"
+                          dataType="str"
+                          length="55"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Nome]"
+                          name="Nome" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[NIF]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[NIF]"
+                          name="NIF" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[CodigoPostal]"
+                          codePage="1252"
+                          dataType="str"
+                          length="12"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[CodigoPostal]"
+                          name="CodigoPostal" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Cidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="45"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Cidade]"
+                          name="Cidade" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Localidade]"
+                          codePage="1252"
+                          dataType="str"
+                          length="43"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Localidade]"
+                          name="Localidade" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Zona]"
+                          codePage="1252"
+                          dataType="str"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Zona]"
+                          name="Zona" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Pais]"
+                          dataType="wstr"
+                          length="50"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Pais]"
+                          name="Pais" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[TipoCliente]"
+                          codePage="1252"
+                          dataType="str"
+                          length="20"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[TipoCliente]"
+                          name="TipoCliente" />
+                        <outputColumn
+                          refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Segmento]"
+                          codePage="1252"
+                          dataType="str"
+                          length="25"
+                          lineageId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1].Columns[Segmento]"
+                          name="Segmento" />
+                      </outputColumns>
+                      <externalMetadataColumns />
+                    </output>
+                  </outputs>
+                </component>
+              </components>
+              <paths>
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Changing Attribute Updates Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1.Inputs[OLE DB Command Input]"
+                  name="Changing Attribute Updates Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Changing Attribute Updates Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Inputs[OLE DB Command Input]"
+                  name="Derived Column Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output1]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination.Inputs[OLE DB Destination Input]"
+                  name="Derived Column Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Outputs[Derived Column Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Historical Attribute Inserts Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column.Inputs[Derived Column Input]"
+                  name="Historical Attribute Inserts Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[Historical Attribute Inserts Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[New Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 1]"
+                  name="New Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Outputs[New Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Command Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Inputs[Union All Input 2]"
+                  name="OLE DB Command Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command.Outputs[OLE DB Command Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Source Output]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension.Inputs[Slowly Changing Dimension Input]"
+                  name="OLE DB Source Output"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente.Outputs[OLE DB Source Output]" />
+                <path
+                  refId="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Union All Output 1]"
+                  endId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1.Inputs[Derived Column Input]"
+                  name="Union All Output 1"
+                  startId="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All.Outputs[Union All Output 1]" />
+              </paths>
+            </pipeline>
+          </DTS:ObjectData>
+        </DTS:Executable>
         <DTS:Executable
           DTS:refId="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado"
           DTS:CreationName="Microsoft.Pipeline"
@@ -6701,9 +8468,17 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
           Id="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado"
           TopLeft="50.0237914029337,101.999990081787" />
         <NodeLayout
+          Size="194.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimFornecedor"
+          TopLeft="330.916635988902,30.9666610256833" />
+        <NodeLayout
           Size="173.333333333334,42.6666666666667"
           Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda"
           TopLeft="66.0952192559134,16.7142801352911" />
+        <NodeLayout
+          Size="178.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimProduto"
+          TopLeft="342.166635485988,118.333324035009" />
         <NodeLayout
           Size="164,42.6666666666667"
           Id="Package\Carregar Dimensões de Negócio\Completar ChefeKey"
@@ -6731,13 +8506,9 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
           </EdgeLayout.Labels>
         </EdgeLayout>
         <NodeLayout
-          Size="194.666666666667,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimFornecedor"
-          TopLeft="330.916635988902,30.9666610256833" />
-        <NodeLayout
-          Size="178.666666666667,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimProduto"
-          TopLeft="342.166635485988,118.333324035009" />
+          Size="174.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente"
+          TopLeft="347.16663526247,191.06665377299" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
@@ -7110,343 +8881,6 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="152,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda"
-          TopLeft="208.833333333333,108.166666666667" />
-        <NodeLayout
-          Size="137.333333333334,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda"
-          TopLeft="244.833333333333,5.50000000000004" />
-        <NodeLayout
-          Size="198.666666666667,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1)"
-          TopLeft="367.166662583749,219.833333065113" />
-        <NodeLayout
-          Size="181.333333333334,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas"
-          TopLeft="86.499997586012,220.83333303531" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[New Output]"
-          TopLeft="260.833333333333,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-83.6666690806547,69.9999997019769"
-              Start="0,0"
-              End="-83.6666690806547,62.4999997019769">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.4374998789281" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.4374998789281"
-                    Point2="0,28.4374998789281"
-                    Point3="-4,28.4374998789281" />
-                  <mssgle:LineSegment
-                    End="-79.6666690806547,28.4374998789281" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-79.6666690806547,28.4374998789281"
-                    Point2="-83.6666690806547,28.4374998789281"
-                    Point3="-83.6666690806547,32.4374998789281" />
-                  <mssgle:LineSegment
-                    End="-83.6666690806547,62.4999997019769" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-68.9247212590773,33.4374998789281,54.1827734375,11.43359375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[Changing Attribute Updates Output]"
-          TopLeft="308.833333333333,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="157.666662583749,68.9999997317792"
-              Start="0,0"
-              End="157.666662583749,61.4999997317792">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,24.0312498910353" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,24.0312498910353"
-                    Point2="0,28.0312498910353"
-                    Point3="4,28.0312498910353" />
-                  <mssgle:LineSegment
-                    End="153.666662583749,28.0312498910353" />
-                  <mssgle:CubicBezierSegment
-                    Point1="153.666662583749,28.0312498910353"
-                    Point2="157.666662583749,28.0312498910353"
-                    Point3="157.666662583749,32.0312498910353" />
-                  <mssgle:LineSegment
-                    End="157.666662583749,61.4999997317792" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0.299425041874287,33.0312498910353,157.0678125,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[OLE DB Source Output]"
-          TopLeft="313.5,48.1666666666667">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-28.6666666666666,60.0000000000001"
-              Start="0,0"
-              End="-28.6666666666666,52.5000000000001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,26" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,26"
-                    Point2="0,30"
-                    Point3="-4,30" />
-                  <mssgle:LineSegment
-                    End="-24.6666666666666,30" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-24.6666666666666,30"
-                    Point2="-28.6666666666666,30"
-                    Point3="-28.6666666666666,34" />
-                  <mssgle:LineSegment
-                    End="-28.6666666666666,52.5000000000001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda">
-    <Properties>
-      <Property>
-        <Name>SCDMetadata</Name>
-        <Value
-          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
-&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-  &lt;ConnectionID&gt;{C9A9678E-63B3-48C6-A082-73CAC195B6D9}&lt;/ConnectionID&gt;
-  &lt;TableName&gt;[dbo].[DimMoeda]&lt;/TableName&gt;
-  &lt;InputToColumnsCollection&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;CodigoISO&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
-      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Nome&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Simbolo&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-  &lt;/InputToColumnsCollection&gt;
-  &lt;GeneratedComponentsIdentificationStrings&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
-  &lt;/GeneratedComponentsIdentificationStrings&gt;
-  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
-  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
-  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
-  &lt;CurrentIndicatorColumn /&gt;
-  &lt;InferredIndicatorColumn /&gt;
-  &lt;ValueCurrent /&gt;
-  &lt;ValueExpired /&gt;
-  &lt;StartDateColumn /&gt;
-  &lt;EndDateColumn /&gt;
-  &lt;DateVariable /&gt;
-  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
-&lt;/SCDWizardMetadata&gt;</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Carregar Dimensões Temporais\Carregar DimData">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="172,42.6666666666667"
-          Id="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination"
-          TopLeft="189.999994337559,179.999994635582" />
-        <NodeLayout
-          Size="152,42.6666666666667"
-          Id="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source"
-          TopLeft="189.999994337559,69.9999979138375" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões Temporais\Carregar DimData.Paths[Flat File Source Output]"
-          TopLeft="265.999994337559,112.666664580504">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="10.0000000000001,67.333330055078"
-              Start="0,0"
-              End="10.0000000000001,59.833330055078">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,29.666665027539" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,29.666665027539"
-                    Point2="0,33.666665027539"
-                    Point3="4,33.666665027539" />
-                  <mssgle:LineSegment
-                    End="6.00000000000006,33.666665027539" />
-                  <mssgle:CubicBezierSegment
-                    Point1="6.00000000000006,33.666665027539"
-                    Point2="10.0000000000001,33.666665027539"
-                    Point3="10.0000000000001,37.666665027539" />
-                  <mssgle:LineSegment
-                    End="10.0000000000001,59.833330055078" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Carregar Dimensões Temporais\DimData vazia?">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="131.333333333334,42.6666666666667"
-          Id="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count"
-          TopLeft="54.3749975692482,168.349991972447" />
-        <NodeLayout
-          Size="120,42.6666666666667"
-          Id="Package\Carregar Dimensões Temporais\DimData vazia?\DimData"
-          TopLeft="49.3749977927656,50.0499976134301" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões Temporais\DimData vazia?.Paths[OLE DB Source Output]"
-          TopLeft="109.374997792766,92.7166642800968">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="10.6666664431492,75.63332769235"
-              Start="0,0"
-              End="10.6666664431492,68.13332769235">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,33.816663846175" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,33.816663846175"
-                    Point2="0,37.816663846175"
-                    Point3="4,37.816663846175" />
-                  <mssgle:LineSegment
-                    End="6.66666644314921,37.816663846175" />
-                  <mssgle:CubicBezierSegment
-                    Point1="6.66666644314921,37.816663846175"
-                    Point2="10.6666664431492,37.816663846175"
-                    Point3="10.6666664431492,41.816663846175" />
-                  <mssgle:LineSegment
-                    End="10.6666664431492,68.13332769235" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="0,0,0,0"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões Temporais\DimData vazia?\DimData">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado\Lookup Chefe">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:boolean">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string"></Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:int">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado\Slowly Changing Dimension">
     <Properties>
@@ -7509,6 +8943,29 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
   &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado\Lookup Chefe">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -7783,19 +9240,6 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimFornecedor\T_Fornecedor">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimFornecedor\Slowly Changing Dimension">
     <Properties>
       <Property>
@@ -7881,6 +9325,208 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
   &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimFornecedor\T_Fornecedor">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda"
+          TopLeft="208.833333333333,108.166666666667" />
+        <NodeLayout
+          Size="137.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda"
+          TopLeft="244.833333333333,5.50000000000004" />
+        <NodeLayout
+          Size="198.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Atualizar moedas (tipo 1)"
+          TopLeft="367.166662583749,219.833333065113" />
+        <NodeLayout
+          Size="181.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\Inserir moedas novas"
+          TopLeft="86.499997586012,220.83333303531" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[New Output]"
+          TopLeft="260.833333333333,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-83.6666690806547,69.9999997019769"
+              Start="0,0"
+              End="-83.6666690806547,62.4999997019769">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.4374998789281" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.4374998789281"
+                    Point2="0,28.4374998789281"
+                    Point3="-4,28.4374998789281" />
+                  <mssgle:LineSegment
+                    End="-79.6666690806547,28.4374998789281" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-79.6666690806547,28.4374998789281"
+                    Point2="-83.6666690806547,28.4374998789281"
+                    Point3="-83.6666690806547,32.4374998789281" />
+                  <mssgle:LineSegment
+                    End="-83.6666690806547,62.4999997019769" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-68.9247212590773,33.4374998789281,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[Changing Attribute Updates Output]"
+          TopLeft="308.833333333333,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="157.666662583749,68.9999997317792"
+              Start="0,0"
+              End="157.666662583749,61.4999997317792">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.0312498910353" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,24.0312498910353"
+                    Point2="0,28.0312498910353"
+                    Point3="4,28.0312498910353" />
+                  <mssgle:LineSegment
+                    End="153.666662583749,28.0312498910353" />
+                  <mssgle:CubicBezierSegment
+                    Point1="153.666662583749,28.0312498910353"
+                    Point2="157.666662583749,28.0312498910353"
+                    Point3="157.666662583749,32.0312498910353" />
+                  <mssgle:LineSegment
+                    End="157.666662583749,61.4999997317792" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0.299425041874287,33.0312498910353,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda.Paths[OLE DB Source Output]"
+          TopLeft="313.5,48.1666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-28.6666666666666,60.0000000000001"
+              Start="0,0"
+              End="-28.6666666666666,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="-4,30" />
+                  <mssgle:LineSegment
+                    End="-24.6666666666666,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-24.6666666666666,30"
+                    Point2="-28.6666666666666,30"
+                    Point3="-28.6666666666666,34" />
+                  <mssgle:LineSegment
+                    End="-28.6666666666666,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\SCD DimMoeda">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{C9A9678E-63B3-48C6-A082-73CAC195B6D9}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimMoeda]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[CodigoISO]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CodigoISO&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[Nome]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Nome&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;MAP_Moeda.Outputs[OLE DB Source Output].Columns[Simbolo]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Simbolo&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;false&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;false&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn /&gt;
+  &lt;EndDateColumn /&gt;
+  &lt;DateVariable /&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimMoeda\MAP_Moeda">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -8231,6 +9877,504 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
       &lt;ColumnName&gt;TaxaIVA&lt;/ColumnName&gt;
       &lt;KeyType&gt;None&lt;/KeyType&gt;
       &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;true&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;true&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn&gt;DataInicio&lt;/StartDateColumn&gt;
+  &lt;EndDateColumn&gt;DataFim&lt;/EndDateColumn&gt;
+  &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões Temporais\Carregar DimData">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="172,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination"
+          TopLeft="189.999994337559,179.999994635582" />
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData\Flat File Source"
+          TopLeft="189.999994337559,69.9999979138375" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões Temporais\Carregar DimData.Paths[Flat File Source Output]"
+          TopLeft="265.999994337559,112.666664580504">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.0000000000001,67.333330055078"
+              Start="0,0"
+              End="10.0000000000001,59.833330055078">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.666665027539" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,29.666665027539"
+                    Point2="0,33.666665027539"
+                    Point3="4,33.666665027539" />
+                  <mssgle:LineSegment
+                    End="6.00000000000006,33.666665027539" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.00000000000006,33.666665027539"
+                    Point2="10.0000000000001,33.666665027539"
+                    Point3="10.0000000000001,37.666665027539" />
+                  <mssgle:LineSegment
+                    End="10.0000000000001,59.833330055078" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões Temporais\Carregar DimData\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões Temporais\DimData vazia?">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="131.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?\Row Count"
+          TopLeft="54.3749975692482,168.349991972447" />
+        <NodeLayout
+          Size="120,42.6666666666667"
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?\DimData"
+          TopLeft="49.3749977927656,50.0499976134301" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões Temporais\DimData vazia?.Paths[OLE DB Source Output]"
+          TopLeft="109.374997792766,92.7166642800968">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.6666664431492,75.63332769235"
+              Start="0,0"
+              End="10.6666664431492,68.13332769235">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.816663846175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,33.816663846175"
+                    Point2="0,37.816663846175"
+                    Point3="4,37.816663846175" />
+                  <mssgle:LineSegment
+                    End="6.66666644314921,37.816663846175" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.66666644314921,37.816663846175"
+                    Point2="10.6666664431492,37.816663846175"
+                    Point3="10.6666664431492,41.816663846175" />
+                  <mssgle:LineSegment
+                    End="10.6666664431492,68.13332769235" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões Temporais\DimData vazia?\DimData">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="124,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente"
+          TopLeft="170.833333333333,5.49999999999993" />
+        <NodeLayout
+          Size="209.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension"
+          TopLeft="128.166666666667,108.166666666666" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Source Output]"
+          TopLeft="232.833333333333,48.1666666666666">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,59.9999999999999"
+              Start="0,0"
+              End="0,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column"
+          TopLeft="17.5,210.833333333333" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Historical Attribute Inserts Output]"
+          TopLeft="182.5,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-87.6666666666667,59.9999999999999"
+              Start="0,0"
+              End="-87.6666666666667,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.503144654088" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.503144654088"
+                    Point2="0,20.503144654088"
+                    Point3="-4,20.503144654088" />
+                  <mssgle:LineSegment
+                    End="-83.6666666666667,20.503144654088" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-83.6666666666667,20.503144654088"
+                    Point2="-87.6666666666667,20.503144654088"
+                    Point3="-87.6666666666667,24.503144654088" />
+                  <mssgle:LineSegment
+                    End="-87.6666666666667,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-118.889720052083,25.503144654088,150.1127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="166.666666666667,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command"
+          TopLeft="5.50000000000004,313.5" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output]"
+          TopLeft="91.8333333333334,253.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="121.333333333334,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All"
+          TopLeft="172.166666666667,416.166666666667" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[New Output]"
+          TopLeft="232.833333333333,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.8888888888889,265.333333333333"
+              Start="0,0"
+              End="18.8888888888889,257.833333333333">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,153.127982646421" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,153.127982646421"
+                    Point2="0,157.127982646421"
+                    Point3="4,157.127982646421" />
+                  <mssgle:LineSegment
+                    End="14.8888888888889,157.127982646421" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.8888888888889,157.127982646421"
+                    Point2="18.8888888888889,157.127982646421"
+                    Point3="18.8888888888889,161.127982646421" />
+                  <mssgle:LineSegment
+                    End="18.8888888888889,257.833333333333" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-17.6469422743055,162.127982646421,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Command Output]"
+          TopLeft="88.8333333333334,356.166666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="125.111111111111,60.0000000000001"
+              Start="0,0"
+              End="125.111111111111,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.531453362256" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.531453362256"
+                    Point2="0,35.531453362256"
+                    Point3="4,35.531453362256" />
+                  <mssgle:LineSegment
+                    End="121.111111111111,35.531453362256" />
+                  <mssgle:CubicBezierSegment
+                    Point1="121.111111111111,35.531453362256"
+                    Point2="125.111111111111,35.531453362256"
+                    Point3="125.111111111111,39.531453362256" />
+                  <mssgle:LineSegment
+                    End="125.111111111111,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1"
+          TopLeft="150.833333333333,518.833333333333" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Union All Output 1]"
+          TopLeft="232.833333333333,458.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60"
+              Start="0,0"
+              End="0,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="164,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination"
+          TopLeft="150.833333333333,621.5" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output1]"
+          TopLeft="232.833333333333,561.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1"
+          TopLeft="293.833333333333,210.833333333333" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Changing Attribute Updates Output]"
+          TopLeft="283.166666666667,150.833333333333">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="98.6666666666667,59.9999999999999"
+              Start="0,0"
+              End="98.6666666666667,52.4999999999999">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.503144654088" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.503144654088"
+                    Point2="0,20.503144654088"
+                    Point3="4,20.503144654088" />
+                  <mssgle:LineSegment
+                    End="94.6666666666667,20.503144654088" />
+                  <mssgle:CubicBezierSegment
+                    Point1="94.6666666666667,20.503144654088"
+                    Point2="98.6666666666667,20.503144654088"
+                    Point3="98.6666666666667,24.503144654088" />
+                  <mssgle:LineSegment
+                    End="98.6666666666667,52.4999999999999" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-29.2005729166667,25.503144654088,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{C9A9678E-63B3-48C6-A082-73CAC195B6D9}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimCliente]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Cidade&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ClienteID&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CodigoPostal&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Localidade&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;NIF&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Nome&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Pais&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Segmento&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;TipoCliente&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Zona&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
     &lt;/InputColumnToDBColumn&gt;
   &lt;/InputToColumnsCollection&gt;
   &lt;GeneratedComponentsIdentificationStrings&gt;
