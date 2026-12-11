@@ -1,0 +1,169 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CSV_DimData"
+  DTS:DTSID="{67FAC01B-F5E7-461A-AD34-AB4D8538A853}"
+  DTS:CreationName="FLATFILE">
+  <DTS:PropertyExpression
+    DTS:Name="ConnectionString">@[$Project::PackagePath] + "\\BD\\DimData.csv"</DTS:PropertyExpression>
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:Format="Delimited"
+      DTS:LocaleID="2070"
+      DTS:HeaderRowDelimiter="_x000A_"
+      DTS:ColumnNamesInFirstDataRow="True"
+      DTS:RowDelimiter=""
+      DTS:TextQualifier="_x003C_none_x003E_"
+      DTS:CodePage="65001"
+      DTS:ConnectionString="C:\Users\ellah\ARMDD_26-27_1231478_1260464\BD\DimData.csv">
+      <DTS:FlatFileColumns>
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="3"
+          DTS:TextQualified="True"
+          DTS:ObjectName="DataKey"
+          DTS:DTSID="{183CEEC9-8A04-4A65-BD3D-F889FECA1906}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="133"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Data"
+          DTS:DTSID="{6CD1C388-DF05-41A2-AB08-CC1C7C3DCC3B}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Dia"
+          DTS:DTSID="{1D34EC45-5EC5-4022-A7E5-338FB6681533}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="DiaSemana"
+          DTS:DTSID="{BA8B6449-5AF9-43CB-91B1-D00C5D8D2671}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:MaximumWidth="15"
+          DTS:DataType="130"
+          DTS:TextQualified="True"
+          DTS:ObjectName="NomeDiaSemana"
+          DTS:DTSID="{898C9EA3-4C33-4A30-B842-727314714FAB}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="11"
+          DTS:TextQualified="True"
+          DTS:ObjectName="FimDeSemana"
+          DTS:DTSID="{59C0D376-51F1-45EC-9D66-6ED529632F0F}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="11"
+          DTS:TextQualified="True"
+          DTS:ObjectName="UltimoDiaMes"
+          DTS:DTSID="{999A4E8C-AB3B-4FEA-B392-603E8DDE7240}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="SemanaAno"
+          DTS:DTSID="{637903CF-20CE-4D80-BD9C-B14DF83CBAD6}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="SemanaISO"
+          DTS:DTSID="{4A9D5E36-2CE5-4FA5-AA69-AD6850BAB745}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="2"
+          DTS:TextQualified="True"
+          DTS:ObjectName="AnoSemanaISO"
+          DTS:DTSID="{F25BCFB5-DA75-45C0-A54F-6CE2FCABBD25}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Mes"
+          DTS:DTSID="{5AAECC6C-B117-4897-B41B-375AE0AA64A5}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:MaximumWidth="10"
+          DTS:DataType="130"
+          DTS:TextQualified="True"
+          DTS:ObjectName="NomeMes"
+          DTS:DTSID="{851A8A18-6D6D-4EB5-ADFB-B509E890308A}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Trimestre"
+          DTS:DTSID="{B8FD1F26-143B-49D1-A143-924747677011}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Quadrimestre"
+          DTS:DTSID="{3CF55422-9CB5-477F-B5A1-1B24FDC6896A}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="17"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Semestre"
+          DTS:DTSID="{AA8B4B45-2AEE-4DD1-9B2F-CD7E0F2BF2DC}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:DataType="2"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Ano"
+          DTS:DTSID="{5AB35610-631B-4261-9AD9-F3848091C3DE}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x003B_"
+          DTS:MaximumWidth="10"
+          DTS:DataType="130"
+          DTS:TextQualified="True"
+          DTS:ObjectName="Estacao"
+          DTS:DTSID="{994428D5-4D25-4919-A7A0-FD14C8AC19B7}"
+          DTS:CreationName="" />
+        <DTS:FlatFileColumn
+          DTS:ColumnType="Delimited"
+          DTS:ColumnDelimiter="_x000A_"
+          DTS:DataType="2"
+          DTS:TextQualified="True"
+          DTS:ObjectName="AnoEstacao"
+          DTS:DTSID="{794B30D4-E979-4107-A4A1-7C893F590916}"
+          DTS:CreationName="" />
+      </DTS:FlatFileColumns>
+    </DTS:ConnectionManager>
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
