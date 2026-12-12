@@ -12,8 +12,8 @@
   DTS:ObjectName="05_Carregar_Factos"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="3"
-  DTS:VersionGUID="{4FA712AD-7E3B-48FE-91B6-40CA3CBDB170}">
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{A9A2DF84-BCE1-4322-9FC7-665E2D366C24}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -30,11 +30,11 @@
       DTS:ThreadHint="0">
       <DTS:Variables />
       <DTS:PropertyExpression
-        DTS:Name="SqlStatementSource">"-- Apagar as linhas de todas as faturas extraídas nesta execução (secção 2.5): as válidas são\n-- reinseridas a seguir; as que passaram a ser rejeitadas (ERR_Faturas) deixam de estar no DM.\n-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)\nDELETE FROM FactVendas\nWHERE NumeroFatura IN (SELECT RTRIM(invoice_stamp_id) FROM [" + @[$Project::StagingAreaDBName] + "].dbo.E_invoices);"</DTS:PropertyExpression>
+        DTS:Name="SqlStatementSource">"DELETE f FROM FactVendas f JOIN DimProduto p ON p.ProdutoKey = f.ProdutoKey WHERE f.NumeroFatura IN (SELECT RTRIM(invoice_stamp_id) FROM [" + @[$Project::StagingAreaDBName] + "].dbo.E_invoices) AND NOT EXISTS (SELECT 1 FROM [" + @[$Project::StagingAreaDBName] + "].dbo.T_FactVendas t WHERE t.NumeroFatura = f.NumeroFatura AND t.ProdutoID = p.ProdutoID)"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <SQLTask:SqlTaskData
           SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}"
-          SQLTask:SqlStatementSource="-- Apagar as linhas de todas as faturas extraídas nesta execução (secção 2.5): as válidas são&#xA;-- reinseridas a seguir; as que passaram a ser rejeitadas (ERR_Faturas) deixam de estar no DM.&#xA;-- A staging e o Data Mart estão no mesmo servidor (parâmetro ServerName)&#xA;DELETE FROM FactVendas&#xA;WHERE NumeroFatura IN (SELECT RTRIM(invoice_stamp_id) FROM [MoreRhythm_SA].dbo.E_invoices);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          SQLTask:SqlStatementSource="DELETE f FROM FactVendas f JOIN DimProduto p ON p.ProdutoKey = f.ProdutoKey WHERE f.NumeroFatura IN (SELECT RTRIM(invoice_stamp_id) FROM [MoreRhythm_SA].dbo.E_invoices) AND NOT EXISTS (SELECT 1 FROM [MoreRhythm_SA].dbo.T_FactVendas t WHERE t.NumeroFatura = f.NumeroFatura AND t.ProdutoID = p.ProdutoID)" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
       </DTS:ObjectData>
     </DTS:Executable>
     <DTS:Executable
