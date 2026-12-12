@@ -12,70 +12,305 @@
   DTS:ObjectName="00_Master"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="1"
-  DTS:VersionGUID="{43BEB874-A276-444C-8DA8-DEEAC7BD3647}">
-<DTS:Property DTS:Name="PackageFormatVersion">8</DTS:Property>
-<DTS:Variables>
-
-</DTS:Variables>
-<DTS:Executables>
-<DTS:Executable DTS:refId="Package\Executar 01_Extracao" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{142EE462-ADBB-4BC8-A87D-C338551938CB}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 01_Extracao" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-<DTS:Variables />
-<DTS:ObjectData>
-<ExecutePackageTask>
-<UseProjectReference>True</UseProjectReference>
-<PackageName>01_Extracao.dtsx</PackageName>
-</ExecutePackageTask>
-</DTS:ObjectData>
-</DTS:Executable>
-<DTS:Executable DTS:refId="Package\Executar 02_Transf_Dimensoes" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{910080B6-A2F7-4884-872F-6B2B7CFFEA4A}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 02_Transf_Dimensoes" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-<DTS:Variables />
-<DTS:ObjectData>
-<ExecutePackageTask>
-<UseProjectReference>True</UseProjectReference>
-<PackageName>02_Transf_Dimensoes.dtsx</PackageName>
-</ExecutePackageTask>
-</DTS:ObjectData>
-</DTS:Executable>
-<DTS:Executable DTS:refId="Package\Executar 03_Transf_Factos" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{75E1AB13-FA29-4EB1-B5BD-1F496F962585}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 03_Transf_Factos" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-<DTS:Variables />
-<DTS:ObjectData>
-<ExecutePackageTask>
-<UseProjectReference>True</UseProjectReference>
-<PackageName>03_Transf_Factos.dtsx</PackageName>
-</ExecutePackageTask>
-</DTS:ObjectData>
-</DTS:Executable>
-<DTS:Executable DTS:refId="Package\Executar 04_Carregar_Dimensoes" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{6162EE13-4746-418D-8584-A8A1B2795E3D}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 04_Carregar_Dimensoes" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-<DTS:Variables />
-<DTS:ObjectData>
-<ExecutePackageTask>
-<UseProjectReference>True</UseProjectReference>
-<PackageName>04_Carregar_Dimensoes.dtsx</PackageName>
-</ExecutePackageTask>
-</DTS:ObjectData>
-</DTS:Executable>
-<DTS:Executable DTS:refId="Package\Executar 05_Carregar_Factos" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{BEE357F1-EA46-4E1A-8875-225E3B6CAEF8}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 05_Carregar_Factos" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
-<DTS:Variables />
-<DTS:ObjectData>
-<ExecutePackageTask>
-<UseProjectReference>True</UseProjectReference>
-<PackageName>05_Carregar_Factos.dtsx</PackageName>
-</ExecutePackageTask>
-</DTS:ObjectData>
-</DTS:Executable>
-<DTS:Executable DTS:refId="Package\Atualizar ETL_Control" DTS:CreationName="Microsoft.ExecuteSQLTask" DTS:Description="Execute SQL Task" DTS:DTSID="{24B670E2-C465-42A4-B306-6D1EBD352F44}" DTS:ExecutableType="Microsoft.ExecuteSQLTask" DTS:LocaleID="-1" DTS:ObjectName="Atualizar ETL_Control" DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1" DTS:ThreadHint="0">
-<DTS:Variables />
-<DTS:ObjectData>
-<SQLTask:SqlTaskData SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}" SQLTask:SqlStatementSource="-- Corre só se todos os packages anteriores terminarem com sucesso (secção 2.5).&#xA;-- Nova data de corte = maior data de criação ou alteração extraída de cada tabela.&#xA;-- Se nada foi extraído, mantém-se a anterior (GREATEST: nunca recua).&#xA;WITH Extraido AS (&#xA;    SELECT 'customers' AS TableName, COUNT(*) AS Linhas,&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7)))) AS MaiorData&#xA;    FROM E_customers&#xA;    UNION ALL&#xA;    SELECT 'suplliers', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_suplliers&#xA;    UNION ALL&#xA;    SELECT 'employees', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_employees&#xA;    UNION ALL&#xA;    SELECT 'products', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_products&#xA;    UNION ALL&#xA;    SELECT 'families', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_families&#xA;    UNION ALL&#xA;    SELECT 'invoices', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_invoices&#xA;    UNION ALL&#xA;    SELECT 'invoices_lines', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_invoices_lines&#xA;)&#xA;UPDATE c&#xA;SET LastExtractedAt = GREATEST(c.LastExtractedAt, ISNULL(e.MaiorData, c.LastExtractedAt)),&#xA;    LastRunAt       = SYSDATETIME(),&#xA;    RowsExtracted   = e.Linhas&#xA;FROM ETL_Control c&#xA;JOIN Extraido e ON e.TableName = c.TableName;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
-</DTS:ObjectData>
-</DTS:Executable>
-</DTS:Executables>
-<DTS:PrecedenceConstraints>
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1\}]" DTS:CreationName="" DTS:DTSID="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:From="Package\Executar 01_Extracao" DTS:LogicalAnd="True" DTS:ObjectName="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:To="Package\Executar 02_Transf_Dimensoes" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD\}]" DTS:CreationName="" DTS:DTSID="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:From="Package\Executar 03_Transf_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:To="Package\Executar 04_Carregar_Dimensoes" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{246F796F-2B49-48E3-8535-D904A41E438E\}]" DTS:CreationName="" DTS:DTSID="{246F796F-2B49-48E3-8535-D904A41E438E}" DTS:From="Package\Executar 05_Carregar_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{246F796F-2B49-48E3-8535-D904A41E438E}" DTS:To="Package\Atualizar ETL_Control" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{1649F89F-44AD-4A90-A325-E8255F28EC3F\}]" DTS:CreationName="" DTS:DTSID="{1649F89F-44AD-4A90-A325-E8255F28EC3F}" DTS:From="Package\Executar 02_Transf_Dimensoes" DTS:LogicalAnd="True" DTS:ObjectName="{1649F89F-44AD-4A90-A325-E8255F28EC3F}" DTS:To="Package\Executar 03_Transf_Factos" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{425871EE-4AFB-4B19-877C-CF98DA90A101\}]" DTS:CreationName="" DTS:DTSID="{425871EE-4AFB-4B19-877C-CF98DA90A101}" DTS:From="Package\Executar 04_Carregar_Dimensoes" DTS:LogicalAnd="True" DTS:ObjectName="{425871EE-4AFB-4B19-877C-CF98DA90A101}" DTS:To="Package\Executar 05_Carregar_Factos" />
-</DTS:PrecedenceConstraints>
+  DTS:VersionBuild="2"
+  DTS:VersionGUID="{113D1D44-AA63-465C-BBA7-C54E621F8879}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Atualizar ETL_Control"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{24B670E2-C465-42A4-B306-6D1EBD352F44}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Atualizar ETL_Control"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{95B2238E-11A2-46B2-8FE6-EB29456140B0}"
+          SQLTask:SqlStatementSource="-- Corre só se todos os packages anteriores terminarem com sucesso (secção 2.5).&#xA;-- Nova data de corte = maior data de criação ou alteração extraída de cada tabela.&#xA;-- Se nada foi extraído, mantém-se a anterior (GREATEST: nunca recua).&#xA;WITH Extraido AS (&#xA;    SELECT 'customers' AS TableName, COUNT(*) AS Linhas,&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7)))) AS MaiorData&#xA;    FROM E_customers&#xA;    UNION ALL&#xA;    SELECT 'suplliers', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_suplliers&#xA;    UNION ALL&#xA;    SELECT 'employees', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_employees&#xA;    UNION ALL&#xA;    SELECT 'products', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_products&#xA;    UNION ALL&#xA;    SELECT 'families', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_families&#xA;    UNION ALL&#xA;    SELECT 'invoices', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_invoices&#xA;    UNION ALL&#xA;    SELECT 'invoices_lines', COUNT(*),&#xA;           MAX(GREATEST(CAST(CONCAT(create_date, ' ', create_time) AS datetime2(7)),&#xA;                        CAST(CONCAT(last_update_date, ' ', last_update_time) AS datetime2(7))))&#xA;    FROM E_invoices_lines&#xA;)&#xA;UPDATE c&#xA;SET LastExtractedAt = GREATEST(c.LastExtractedAt, ISNULL(e.MaiorData, c.LastExtractedAt)),&#xA;    LastRunAt       = SYSDATETIME(),&#xA;    RowsExtracted   = e.Linhas&#xA;FROM ETL_Control c&#xA;JOIN Extraido e ON e.TableName = c.TableName;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Executar 01_Extracao"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{142EE462-ADBB-4BC8-A87D-C338551938CB}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Executar 01_Extracao"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>01_Extracao.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Executar 02_Transf_Dimensoes"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{910080B6-A2F7-4884-872F-6B2B7CFFEA4A}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Executar 02_Transf_Dimensoes"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>02_Transf_Dimensoes.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Executar 03_Transf_Factos"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{75E1AB13-FA29-4EB1-B5BD-1F496F962585}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Executar 03_Transf_Factos"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>03_Transf_Factos.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Executar 04_Carregar_Dimensoes"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{6162EE13-4746-418D-8584-A8A1B2795E3D}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Executar 04_Carregar_Dimensoes"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>04_Carregar_Dimensoes.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Executar 05_Carregar_Factos"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Execute Package Task"
+      DTS:DTSID="{BEE357F1-EA46-4E1A-8875-225E3B6CAEF8}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Executar 05_Carregar_Factos"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>05_Carregar_Factos.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}"
+      DTS:From="Package\Executar 01_Extracao"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}"
+      DTS:To="Package\Executar 02_Transf_Dimensoes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1649F89F-44AD-4A90-A325-E8255F28EC3F\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1649F89F-44AD-4A90-A325-E8255F28EC3F}"
+      DTS:From="Package\Executar 02_Transf_Dimensoes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1649F89F-44AD-4A90-A325-E8255F28EC3F}"
+      DTS:To="Package\Executar 03_Transf_Factos" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}"
+      DTS:From="Package\Executar 03_Transf_Factos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}"
+      DTS:To="Package\Executar 04_Carregar_Dimensoes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{246F796F-2B49-48E3-8535-D904A41E438E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{246F796F-2B49-48E3-8535-D904A41E438E}"
+      DTS:From="Package\Executar 05_Carregar_Factos"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{246F796F-2B49-48E3-8535-D904A41E438E}"
+      DTS:To="Package\Atualizar ETL_Control" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{425871EE-4AFB-4B19-877C-CF98DA90A101\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{425871EE-4AFB-4B19-877C-CF98DA90A101}"
+      DTS:From="Package\Executar 04_Carregar_Dimensoes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{425871EE-4AFB-4B19-877C-CF98DA90A101}"
+      DTS:To="Package\Executar 05_Carregar_Factos" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="179.2,41.6"
+          Id="Package\Atualizar ETL_Control"
+          TopLeft="467.557143778582,25.6176474864719" />
+        <NodeLayout
+          Size="180.8,41.6"
+          Id="Package\Executar 01_Extracao"
+          TopLeft="73.1857143693432,33.7941176222579" />
+        <NodeLayout
+          Size="226.4,41.6"
+          Id="Package\Executar 02_Transf_Dimensoes"
+          TopLeft="88.2428573070741,210.335294027157" />
+        <NodeLayout
+          Size="205.6,41.6"
+          Id="Package\Executar 03_Transf_Factos"
+          TopLeft="136.500000244805,368.523529271673" />
+        <NodeLayout
+          Size="237.6,41.6"
+          Id="Package\Executar 04_Carregar_Dimensoes"
+          TopLeft="434.78571519955,368.205882297977" />
+        <NodeLayout
+          Size="216.8,41.6"
+          Id="Package\Executar 05_Carregar_Factos"
+          TopLeft="450.185715210194,186.31176490362" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1\}]"
+          TopLeft="164.314285838209,75.3941176222579">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,134.941176404899"
+              Start="0,0"
+              End="0,127.441176404899">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,127.441176404899" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD\}]"
+          TopLeft="342.100000244805,389.164705784825">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="92.6857149547455,0"
+              Start="0,0"
+              End="85.1857149547455,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="85.1857149547455,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{246F796F-2B49-48E3-8535-D904A41E438E\}]"
+          TopLeft="557.871429494388,186.31176490362">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-119.094117417148"
+              Start="0,0"
+              End="0,-111.594117417148">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-111.594117417148" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{1649F89F-44AD-4A90-A325-E8255F28EC3F\}]"
+          TopLeft="203.904762109273,251.935294027157">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,116.588235244516"
+              Start="0,0"
+              End="0,109.088235244516">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,109.088235244516" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[{425871EE-4AFB-4B19-877C-CF98DA90A101\}]"
+          TopLeft="556.085715204872,368.205882297977">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,-140.294117394358"
+              Start="0,0"
+              End="0,-132.794117394358">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-132.794117394358" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
 </DTS:Executable>
