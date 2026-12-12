@@ -28,12 +28,30 @@
 </ExecutePackageTask>
 </DTS:ObjectData>
 </DTS:Executable>
+<DTS:Executable DTS:refId="Package\Executar 02_Transf_Dimensoes" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{910080B6-A2F7-4884-872F-6B2B7CFFEA4A}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 02_Transf_Dimensoes" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Variables />
+<DTS:ObjectData>
+<ExecutePackageTask>
+<UseProjectReference>True</UseProjectReference>
+<PackageName>02_Transf_Dimensoes.dtsx</PackageName>
+</ExecutePackageTask>
+</DTS:ObjectData>
+</DTS:Executable>
 <DTS:Executable DTS:refId="Package\Executar 03_Transf_Factos" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{75E1AB13-FA29-4EB1-B5BD-1F496F962585}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 03_Transf_Factos" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
 <DTS:Variables />
 <DTS:ObjectData>
 <ExecutePackageTask>
 <UseProjectReference>True</UseProjectReference>
 <PackageName>03_Transf_Factos.dtsx</PackageName>
+</ExecutePackageTask>
+</DTS:ObjectData>
+</DTS:Executable>
+<DTS:Executable DTS:refId="Package\Executar 04_Carregar_Dimensoes" DTS:CreationName="Microsoft.ExecutePackageTask" DTS:Description="Execute Package Task" DTS:DTSID="{6162EE13-4746-418D-8584-A8A1B2795E3D}" DTS:ExecutableType="Microsoft.ExecutePackageTask" DTS:LocaleID="-1" DTS:ObjectName="Executar 04_Carregar_Dimensoes" DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+<DTS:Variables />
+<DTS:ObjectData>
+<ExecutePackageTask>
+<UseProjectReference>True</UseProjectReference>
+<PackageName>04_Carregar_Dimensoes.dtsx</PackageName>
 </ExecutePackageTask>
 </DTS:ObjectData>
 </DTS:Executable>
@@ -54,8 +72,10 @@
 </DTS:Executable>
 </DTS:Executables>
 <DTS:PrecedenceConstraints>
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1\}]" DTS:CreationName="" DTS:DTSID="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:From="Package\Executar 01_Extracao" DTS:LogicalAnd="True" DTS:ObjectName="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:To="Package\Executar 03_Transf_Factos" />
-<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD\}]" DTS:CreationName="" DTS:DTSID="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:From="Package\Executar 03_Transf_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:To="Package\Executar 05_Carregar_Factos" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1\}]" DTS:CreationName="" DTS:DTSID="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:From="Package\Executar 01_Extracao" DTS:LogicalAnd="True" DTS:ObjectName="{006D9E3F-0ADB-4FD4-AB1C-1543B2CE8DE1}" DTS:To="Package\Executar 02_Transf_Dimensoes" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD\}]" DTS:CreationName="" DTS:DTSID="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:From="Package\Executar 03_Transf_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{21B6D659-5A5B-412A-85D7-FDC3F1B01ABD}" DTS:To="Package\Executar 04_Carregar_Dimensoes" />
 <DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{246F796F-2B49-48E3-8535-D904A41E438E\}]" DTS:CreationName="" DTS:DTSID="{246F796F-2B49-48E3-8535-D904A41E438E}" DTS:From="Package\Executar 05_Carregar_Factos" DTS:LogicalAnd="True" DTS:ObjectName="{246F796F-2B49-48E3-8535-D904A41E438E}" DTS:To="Package\Atualizar ETL_Control" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{1649F89F-44AD-4A90-A325-E8255F28EC3F\}]" DTS:CreationName="" DTS:DTSID="{1649F89F-44AD-4A90-A325-E8255F28EC3F}" DTS:From="Package\Executar 02_Transf_Dimensoes" DTS:LogicalAnd="True" DTS:ObjectName="{1649F89F-44AD-4A90-A325-E8255F28EC3F}" DTS:To="Package\Executar 03_Transf_Factos" />
+<DTS:PrecedenceConstraint DTS:refId="Package.PrecedenceConstraints[{425871EE-4AFB-4B19-877C-CF98DA90A101\}]" DTS:CreationName="" DTS:DTSID="{425871EE-4AFB-4B19-877C-CF98DA90A101}" DTS:From="Package\Executar 04_Carregar_Dimensoes" DTS:LogicalAnd="True" DTS:ObjectName="{425871EE-4AFB-4B19-877C-CF98DA90A101}" DTS:To="Package\Executar 05_Carregar_Factos" />
 </DTS:PrecedenceConstraints>
 </DTS:Executable>
