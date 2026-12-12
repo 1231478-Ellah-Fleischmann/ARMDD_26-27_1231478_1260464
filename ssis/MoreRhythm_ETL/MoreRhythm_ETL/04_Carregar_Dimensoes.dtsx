@@ -7429,10 +7429,12 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
           DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
           DTS:ThreadHint="0">
           <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"UPDATE d SET ChefeKey = c.EmpregadoKey FROM DimEmpregado d JOIN [" + @[$Project::StagingAreaDBName] + "].dbo.T_Empregado t ON t.EmpregadoID = d.EmpregadoID JOIN DimEmpregado c ON c.EmpregadoID = t.ChefeID AND c.Atual = 1 WHERE d.Atual = 1 AND d.ChefeKey IS NULL"</DTS:PropertyExpression>
           <DTS:ObjectData>
             <SQLTask:SqlTaskData
               SQLTask:Connection="{C9A9678E-63B3-48C6-A082-73CAC195B6D9}"
-              SQLTask:SqlStatementSource="-- Primeira carga: os chefes ainda não existiam quando os empregados foram inseridos.&#xA;-- Preenche a ChefeKey da versão atual de cada empregado com a versão atual do chefe.&#xA;UPDATE d&#xA;SET    ChefeKey = c.EmpregadoKey&#xA;FROM   DimEmpregado d&#xA;JOIN   [MoreRhythm_SA].dbo.T_Empregado t ON t.EmpregadoID = d.EmpregadoID&#xA;JOIN   DimEmpregado c                    ON c.EmpregadoID = t.ChefeID AND c.Atual = 1&#xA;WHERE  d.Atual = 1&#xA;  AND  d.ChefeKey IS NULL;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+              SQLTask:SqlStatementSource="UPDATE d SET ChefeKey = c.EmpregadoKey FROM DimEmpregado d JOIN [MoreRhythm_SA].dbo.T_Empregado t ON t.EmpregadoID = d.EmpregadoID JOIN DimEmpregado c ON c.EmpregadoID = t.ChefeID AND c.Atual = 1 WHERE d.Atual = 1 AND d.ChefeKey IS NULL" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
           </DTS:ObjectData>
         </DTS:Executable>
       </DTS:Executables>
