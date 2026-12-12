@@ -34,8 +34,8 @@ BEGIN
         ValorComIVAEUR    numeric(19,6)  NOT NULL,
         TaxaCambio        numeric(12,6)  NOT NULL,   -- não aditivo
 
-        -- Chave primária = grão (linha de fatura). Como começa pelo NumeroFatura,
-        -- também serve para apagar e reinserir as linhas das faturas alteradas
+        -- Chave primária = grão (linha de fatura). No carregamento distingue as linhas novas (inseridas)
+        -- das já existentes (atualizadas só quando algum valor mudou)
         CONSTRAINT PK_FactVendas PRIMARY KEY (NumeroFatura, ProdutoKey)
     );
 
