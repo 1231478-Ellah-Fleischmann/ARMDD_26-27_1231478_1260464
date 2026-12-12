@@ -12,8 +12,8 @@
   DTS:ObjectName="04_Carregar_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="20"
-  DTS:VersionGUID="{5032B34F-CB78-4226-80B9-073DE553D7EE}">
+  DTS:VersionBuild="22"
+  DTS:VersionGUID="{482B5CB7-02A3-4AC1-A5A9-3564951FF5EB}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables>
@@ -8464,23 +8464,27 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="196,42.6666666666667"
+          Size="174.4,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente"
+          TopLeft="347.16663526247,191.06665377299" />
+        <NodeLayout
+          Size="196,42.4"
           Id="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado"
           TopLeft="50.0237914029337,101.999990081787" />
         <NodeLayout
-          Size="194.666666666667,42.6666666666667"
+          Size="194.4,42.4"
           Id="Package\Carregar Dimensões de Negócio\Carregar DimFornecedor"
           TopLeft="330.916635988902,30.9666610256833" />
         <NodeLayout
-          Size="173.333333333334,42.6666666666667"
+          Size="173.6,42.4"
           Id="Package\Carregar Dimensões de Negócio\Carregar DimMoeda"
           TopLeft="66.0952192559134,16.7142801352911" />
         <NodeLayout
-          Size="178.666666666667,42.6666666666667"
+          Size="178.4,42.4"
           Id="Package\Carregar Dimensões de Negócio\Carregar DimProduto"
           TopLeft="342.166635485988,118.333324035009" />
         <NodeLayout
-          Size="164,42.6666666666667"
+          Size="164,42.4"
           Id="Package\Carregar Dimensões de Negócio\Completar ChefeKey"
           TopLeft="58.416648170601,196.899985556603" />
         <EdgeLayout
@@ -8505,71 +8509,428 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="174.666666666667,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente"
-          TopLeft="347.16663526247,191.06665377299" />
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="756.666666666667,292"
-          Size="756.666666666667,334.666666666667"
+          PanelSize="756.8,292"
+          Size="756.8,334.4"
           Id="Package\Carregar Dimensões de Negócio"
           TopLeft="355.357126971441,63.2857115404947" />
         <NodeLayout
-          Size="164,42.6666666666667"
+          Size="164,42.4"
           Id="Package\Carregar Dimensões Temporais\Carregar DimData"
-          TopLeft="54.4583296173564,114.299991879463" />
+          TopLeft="30.8869009957505,118.123521287876" />
         <NodeLayout
-          Size="152,42.6666666666667"
+          Size="152,42.4"
           Id="Package\Carregar Dimensões Temporais\DimData vazia?"
           TopLeft="41.3333302040895,22.2833289011321" />
         <EdgeLayout
           Id="Package\Carregar Dimensões Temporais.PrecedenceConstraints[Constraint]"
-          TopLeft="117.33333020409,64.9499955677988">
+          TopLeft="115.11011559992,64.6833289011321">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="19.1249994132669,49.3499963116646"
+              EndConnector="0,53.4401923867442"
               Start="0,0"
-              End="19.1249994132669,41.8499963116646">
+              End="0,45.9401923867442">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,20.6749981558323" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,20.6749981558323"
-                    Point2="0,24.6749981558323"
-                    Point3="4,24.6749981558323" />
-                  <mssgle:LineSegment
-                    End="15.1249994132669,24.6749981558323" />
-                  <mssgle:CubicBezierSegment
-                    Point1="15.1249994132669,24.6749981558323"
-                    Point2="19.1249994132669,24.6749981558323"
-                    Point3="19.1249994132669,28.6749981558323" />
-                  <mssgle:LineSegment
-                    End="19.1249994132669,41.8499963116646" />
+                    End="0,45.9401923867442" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="1.56249970663343,29.6749981558323,16,16"
+              BoundingBox="-8,14.9700961933721,16,16"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="258,212.666666666667"
-          Size="258,255.333333333334"
+          PanelSize="257.6,212.8"
+          Size="257.6,256"
           Id="Package\Carregar Dimensões Temporais"
           TopLeft="28.7499987147749,66.2999968385697" />
       </GraphLayout>
     </LayoutInfo>
   </Package>
+  <TaskHost
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="209.6,44.8"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension"
+          TopLeft="215.309523995028,96.6960784414263" />
+        <NodeLayout
+          Size="166.4,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command"
+          TopLeft="5.50000000000004,313.5" />
+        <NodeLayout
+          Size="176,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1"
+          TopLeft="453.119047958125,235.303921547178" />
+        <NodeLayout
+          Size="124,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente"
+          TopLeft="170.833333333333,5.49999999999993" />
+        <NodeLayout
+          Size="121.6,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All"
+          TopLeft="237.880952520841,413.872549021619" />
+        <NodeLayout
+          Size="164,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination"
+          TopLeft="675.83333445092,408.911764892224" />
+        <NodeLayout
+          Size="154.4,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column"
+          TopLeft="17.5,210.833333333333" />
+        <NodeLayout
+          Size="164,42.4"
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1"
+          TopLeft="444.404762529698,411.774509897763" />
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Union All Output 1]"
+          TopLeft="359.480952520841,434.023529459691">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="84.9238100088569,0"
+              Start="0,0"
+              End="77.4238100088569,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="77.4238100088569,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Source Output]"
+          TopLeft="232.833333333333,47.8999999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="87.2761906616954,48.7960784414264"
+              Start="0,0"
+              End="87.2761906616954,41.2960784414264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.3980392207132" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.3980392207132"
+                    Point2="0,24.3980392207132"
+                    Point3="4,24.3980392207132" />
+                  <mssgle:LineSegment
+                    End="83.2761906616954,24.3980392207132" />
+                  <mssgle:CubicBezierSegment
+                    Point1="83.2761906616954,24.3980392207132"
+                    Point2="87.2761906616954,24.3980392207132"
+                    Point3="87.2761906616954,28.3980392207132" />
+                  <mssgle:LineSegment
+                    End="87.2761906616954,41.2960784414264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Command Output]"
+          TopLeft="88.7,355.9">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="191.047619187508,57.9725490216192"
+              Start="0,0"
+              End="191.047619187508,50.4725490216192">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.3317952647511" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.3317952647511"
+                    Point2="0,34.3317952647511"
+                    Point3="4,34.3317952647511" />
+                  <mssgle:LineSegment
+                    End="187.047619187508,34.3317952647511" />
+                  <mssgle:CubicBezierSegment
+                    Point1="187.047619187508,34.3317952647511"
+                    Point2="191.047619187508,34.3317952647511"
+                    Point3="191.047619187508,38.3317952647511" />
+                  <mssgle:LineSegment
+                    End="191.047619187508,50.4725490216192" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[New Output]"
+          TopLeft="318.861904924602,141.496078441426">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,272.376470580193"
+              Start="0,0"
+              End="0,264.876470580193">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,264.876470580193" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-27.09138671875,126.721438415096,54.1827734375,11.43359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Historical Attribute Inserts Output]"
+          TopLeft="269.709523995028,141.496078441426">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-175.009523995028,69.3372548919067"
+              Start="0,0"
+              End="-175.009523995028,61.8372548919067">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.6931323248726" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.6931323248726"
+                    Point2="0,23.6931323248726"
+                    Point3="-4,23.6931323248726" />
+                  <mssgle:LineSegment
+                    End="-171.009523995028,23.6931323248726" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-171.009523995028,23.6931323248726"
+                    Point2="-175.009523995028,23.6931323248726"
+                    Point3="-175.009523995028,27.6931323248726" />
+                  <mssgle:LineSegment
+                    End="-175.009523995028,61.8372548919067" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-162.561148716264,28.6931323248726,150.1127734375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output1]"
+          TopLeft="608.404762529698,431.543137394993">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="67.428571921222,0"
+              Start="0,0"
+              End="59.928571921222,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="59.928571921222,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output]"
+          TopLeft="91.8333333333334,253.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,60.0000000000001"
+              Start="0,0"
+              End="0,52.5000000000001">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,52.5000000000001" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Changing Attribute Updates Output]"
+          TopLeft="370.509523995028,141.496078441426">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="170.609523963096,93.8078431057514"
+              Start="0,0"
+              End="170.609523963096,86.3078431057514">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.0549413627693" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.0549413627693"
+                    Point2="0,32.0549413627693"
+                    Point3="4,32.0549413627693" />
+                  <mssgle:LineSegment
+                    End="166.609523963096,32.0549413627693" />
+                  <mssgle:CubicBezierSegment
+                    Point1="166.609523963096,32.0549413627693"
+                    Point2="170.609523963096,32.0549413627693"
+                    Point3="170.609523963096,36.0549413627693" />
+                  <mssgle:LineSegment
+                    End="170.609523963096,86.3078431057514" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="6.7708557315481,37.0549413627693,157.0678125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension">
+    <Properties>
+      <Property>
+        <Name>SCDMetadata</Name>
+        <Value
+          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
+&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
+  &lt;ConnectionID&gt;{C9A9678E-63B3-48C6-A082-73CAC195B6D9}&lt;/ConnectionID&gt;
+  &lt;TableName&gt;[dbo].[DimCliente]&lt;/TableName&gt;
+  &lt;InputToColumnsCollection&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Cidade&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;ClienteID&lt;/ColumnName&gt;
+      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;CodigoPostal&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Localidade&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;NIF&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Nome&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Pais&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Segmento&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;TipoCliente&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+    &lt;InputColumnToDBColumn&gt;
+      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]&lt;/IdentificationString&gt;
+      &lt;ColumnName&gt;Zona&lt;/ColumnName&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
+      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
+    &lt;/InputColumnToDBColumn&gt;
+  &lt;/InputToColumnsCollection&gt;
+  &lt;GeneratedComponentsIdentificationStrings&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
+    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
+  &lt;/GeneratedComponentsIdentificationStrings&gt;
+  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
+  &lt;FailChangeAttribute&gt;true&lt;/FailChangeAttribute&gt;
+  &lt;UseStartEndDate&gt;true&lt;/UseStartEndDate&gt;
+  &lt;CurrentIndicatorColumn /&gt;
+  &lt;InferredIndicatorColumn /&gt;
+  &lt;ValueCurrent /&gt;
+  &lt;ValueExpired /&gt;
+  &lt;StartDateColumn&gt;DataInicio&lt;/StartDateColumn&gt;
+  &lt;EndDateColumn&gt;DataFim&lt;/EndDateColumn&gt;
+  &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
+  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
+&lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <TaskHost
     design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimEmpregado">
     <LayoutInfo>
@@ -10024,379 +10385,6 @@ where [refTable].[ChefeEmpregadoID] = ?</property>
     <Properties>
       <Property>
         <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <TaskHost
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente">
-    <LayoutInfo>
-      <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
-        <NodeLayout
-          Size="124,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente"
-          TopLeft="170.833333333333,5.49999999999993" />
-        <NodeLayout
-          Size="209.333333333334,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension"
-          TopLeft="128.166666666667,108.166666666666" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Source Output]"
-          TopLeft="232.833333333333,48.1666666666666">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,59.9999999999999"
-              Start="0,0"
-              End="0,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="154.666666666667,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column"
-          TopLeft="17.5,210.833333333333" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Historical Attribute Inserts Output]"
-          TopLeft="182.5,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-87.6666666666667,59.9999999999999"
-              Start="0,0"
-              End="-87.6666666666667,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.503144654088" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.503144654088"
-                    Point2="0,20.503144654088"
-                    Point3="-4,20.503144654088" />
-                  <mssgle:LineSegment
-                    End="-83.6666666666667,20.503144654088" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-83.6666666666667,20.503144654088"
-                    Point2="-87.6666666666667,20.503144654088"
-                    Point3="-87.6666666666667,24.503144654088" />
-                  <mssgle:LineSegment
-                    End="-87.6666666666667,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-118.889720052083,25.503144654088,150.1127734375,11.609375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="166.666666666667,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command"
-          TopLeft="5.50000000000004,313.5" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output]"
-          TopLeft="91.8333333333334,253.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.0000000000001"
-              Start="0,0"
-              End="0,52.5000000000001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5000000000001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="121.333333333334,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Union All"
-          TopLeft="172.166666666667,416.166666666667" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[New Output]"
-          TopLeft="232.833333333333,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="18.8888888888889,265.333333333333"
-              Start="0,0"
-              End="18.8888888888889,257.833333333333">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,153.127982646421" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,153.127982646421"
-                    Point2="0,157.127982646421"
-                    Point3="4,157.127982646421" />
-                  <mssgle:LineSegment
-                    End="14.8888888888889,157.127982646421" />
-                  <mssgle:CubicBezierSegment
-                    Point1="14.8888888888889,157.127982646421"
-                    Point2="18.8888888888889,157.127982646421"
-                    Point3="18.8888888888889,161.127982646421" />
-                  <mssgle:LineSegment
-                    End="18.8888888888889,257.833333333333" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-17.6469422743055,162.127982646421,54.1827734375,11.43359375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[OLE DB Command Output]"
-          TopLeft="88.8333333333334,356.166666666667">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="125.111111111111,60.0000000000001"
-              Start="0,0"
-              End="125.111111111111,52.5000000000001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,31.531453362256" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,31.531453362256"
-                    Point2="0,35.531453362256"
-                    Point3="4,35.531453362256" />
-                  <mssgle:LineSegment
-                    End="121.111111111111,35.531453362256" />
-                  <mssgle:CubicBezierSegment
-                    Point1="121.111111111111,35.531453362256"
-                    Point2="125.111111111111,35.531453362256"
-                    Point3="125.111111111111,39.531453362256" />
-                  <mssgle:LineSegment
-                    End="125.111111111111,52.5000000000001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Derived Column 1"
-          TopLeft="150.833333333333,518.833333333333" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Union All Output 1]"
-          TopLeft="232.833333333333,458.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60"
-              Start="0,0"
-              End="0,52.5">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="164,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Insert Destination"
-          TopLeft="150.833333333333,621.5" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Derived Column Output1]"
-          TopLeft="232.833333333333,561.5">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,60.0000000000001"
-              Start="0,0"
-              End="0,52.5000000000001">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,52.5000000000001" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <EdgeLabelCollection />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="176,42.6666666666667"
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente\OLE DB Command 1"
-          TopLeft="293.833333333333,210.833333333333" />
-        <EdgeLayout
-          Id="Package\Carregar Dimensões de Negócio\Carregar DimCliente.Paths[Changing Attribute Updates Output]"
-          TopLeft="283.166666666667,150.833333333333">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="98.6666666666667,59.9999999999999"
-              Start="0,0"
-              End="98.6666666666667,52.4999999999999">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.503144654088" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.503144654088"
-                    Point2="0,20.503144654088"
-                    Point3="4,20.503144654088" />
-                  <mssgle:LineSegment
-                    End="94.6666666666667,20.503144654088" />
-                  <mssgle:CubicBezierSegment
-                    Point1="94.6666666666667,20.503144654088"
-                    Point2="98.6666666666667,20.503144654088"
-                    Point3="98.6666666666667,24.503144654088" />
-                  <mssgle:LineSegment
-                    End="98.6666666666667,52.4999999999999" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-29.2005729166667,25.503144654088,157.0678125,11.6630859375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-      </GraphLayout>
-    </LayoutInfo>
-  </TaskHost>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente\T_Cliente">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Carregar Dimensões de Negócio\Carregar DimCliente\Slowly Changing Dimension">
-    <Properties>
-      <Property>
-        <Name>SCDMetadata</Name>
-        <Value
-          type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
-&lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
-  &lt;ConnectionID&gt;{C9A9678E-63B3-48C6-A082-73CAC195B6D9}&lt;/ConnectionID&gt;
-  &lt;TableName&gt;[dbo].[DimCliente]&lt;/TableName&gt;
-  &lt;InputToColumnsCollection&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Cidade]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Cidade&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[ClienteID]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;ClienteID&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
-      &lt;ChangeType&gt;None&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[CodigoPostal]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;CodigoPostal&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Localidade]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Localidade&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[NIF]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;NIF&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Nome]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Nome&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;ChangingAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Pais]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Pais&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Segmento]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Segmento&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[TipoCliente]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;TipoCliente&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-    &lt;InputColumnToDBColumn&gt;
-      &lt;IdentificationString&gt;T_Cliente.Outputs[OLE DB Source Output].Columns[Zona]&lt;/IdentificationString&gt;
-      &lt;ColumnName&gt;Zona&lt;/ColumnName&gt;
-      &lt;KeyType&gt;None&lt;/KeyType&gt;
-      &lt;ChangeType&gt;HistoricalAttribute&lt;/ChangeType&gt;
-    &lt;/InputColumnToDBColumn&gt;
-  &lt;/InputToColumnsCollection&gt;
-  &lt;GeneratedComponentsIdentificationStrings&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;Derived Column&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;Union All&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;Derived Column 1&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;Insert Destination&lt;/anyType&gt;
-    &lt;anyType xsi:type="xsd:string"&gt;OLE DB Command 1&lt;/anyType&gt;
-  &lt;/GeneratedComponentsIdentificationStrings&gt;
-  &lt;FailFixedAttribute&gt;false&lt;/FailFixedAttribute&gt;
-  &lt;FailChangeAttribute&gt;true&lt;/FailChangeAttribute&gt;
-  &lt;UseStartEndDate&gt;true&lt;/UseStartEndDate&gt;
-  &lt;CurrentIndicatorColumn /&gt;
-  &lt;InferredIndicatorColumn /&gt;
-  &lt;ValueCurrent /&gt;
-  &lt;ValueExpired /&gt;
-  &lt;StartDateColumn&gt;DataInicio&lt;/StartDateColumn&gt;
-  &lt;EndDateColumn&gt;DataFim&lt;/EndDateColumn&gt;
-  &lt;DateVariable&gt;System::StartTime&lt;/DateVariable&gt;
-  &lt;EnableInferredSupport&gt;false&lt;/EnableInferredSupport&gt;
-&lt;/SCDWizardMetadata&gt;</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

@@ -12,8 +12,8 @@
   DTS:ObjectName="02_Transf_Dimensoes"
   DTS:PackageType="5"
   DTS:ProtectionLevel="0"
-  DTS:VersionBuild="25"
-  DTS:VersionGUID="{2B6538FE-FA5C-463E-9C9B-0542E8765B8C}">
+  DTS:VersionBuild="27"
+  DTS:VersionGUID="{5E5EC9BE-F8E3-432B-B885-BC28C0778369}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -7032,17 +7032,17 @@ where [refTable].[reference] = ?</property>
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="217.6,42.4"
+          Size="217.6,58.4"
           Id="Package\Transformar Clientes\Conditional Split Fuzzy Match"
-          TopLeft="468.749979045243,587.611096337107" />
+          TopLeft="976.913245433112,566.854793834293" />
         <NodeLayout
           Size="192,42.4"
           Id="Package\Transformar Clientes\Lookup Duplicado exato"
-          TopLeft="483.33331172665,385.805543622706" />
+          TopLeft="404.761882987964,655.637476159297" />
         <NodeLayout
           Size="121.6,42.4"
           Id="Package\Transformar Clientes\Union All"
-          TopLeft="875.833294180533,595.549993377527" />
+          TopLeft="704.404722387035,348.659237291415" />
         <NodeLayout
           Size="140,42.4"
           Id="Package\Transformar Clientes\Lookup Zona"
@@ -7050,23 +7050,23 @@ where [refTable].[reference] = ?</property>
         <NodeLayout
           Size="144,42.4"
           Id="Package\Transformar Clientes\Fuzzy Lookup"
-          TopLeft="477.083312006047,505.527761195766" />
+          TopLeft="765.858822824856,577.628601468701" />
         <NodeLayout
           Size="157.6,42.4"
           Id="Package\Transformar Clientes\T_ClienteGrupos"
-          TopLeft="932.499958314003,744.299983201028" />
+          TopLeft="664.132610803944,64.8041854773046" />
         <NodeLayout
-          Size="256,42.4"
+          Size="256,45.6"
           Id="Package\Transformar Clientes\CodigoPostal, Cidade, ZonaFinal, Pais"
-          TopLeft="406.999987870455,306.999992221594" />
+          TopLeft="324.346926470018,388.93276525902" />
         <NodeLayout
           Size="141.6,42.4"
           Id="Package\Transformar Clientes\ERR_Clientes"
-          TopLeft="173.999994814396,308.999990791083" />
+          TopLeft="196.448974454021,310.092427764915" />
         <NodeLayout
           Size="152,42.4"
           Id="Package\Transformar Clientes\Fuzzy Grouping"
-          TopLeft="499.999977648259,684.999984502793" />
+          TopLeft="1020.40814202138,265.504186551169" />
         <NodeLayout
           Size="110.4,42.4"
           Id="Package\Transformar Clientes\Motivo"
@@ -7081,38 +7081,24 @@ where [refTable].[reference] = ?</property>
           TopLeft="299.999991059304,95.9999971389772" />
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Union All Output 1]"
-          TopLeft="955.388849736089,638.216660044194">
+          TopLeft="744.601999928823,348.659237291415">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="55.7777752445805,106.083323156834"
+              EndConnector="0,-241.455051814111"
               Start="0,0"
-              End="55.7777752445805,98.583323156834">
+              End="0,-233.955051814111">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,39.2617456691644" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,39.2617456691644"
-                    Point2="0,43.2617456691644"
-                    Point3="4,43.2617456691644" />
-                  <mssgle:LineSegment
-                    End="51.7777752445805,43.2617456691644" />
-                  <mssgle:CubicBezierSegment
-                    Point1="51.7777752445805,43.2617456691644"
-                    Point2="55.7777752445805,43.2617456691644"
-                    Point3="55.7777752445805,47.2617456691644" />
-                  <mssgle:LineSegment
-                    End="55.7777752445805,98.583323156834" />
+                    End="0,-233.955051814111" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="12.4352938722903,48.2617456691644,30.9071875,9.568359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7134,309 +7120,263 @@ where [refTable].[reference] = ?</property>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-15.45359375,9.13248581687615,30.9071875,9.568359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[No Fuzzy Match Found]"
-          TopLeft="576.708311680084,630.277763003774">
+          TopLeft="1120.52736039391,566.854793834293">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,54.7222214990192"
+              EndConnector="0,-258.950607283123"
               Start="0,0"
-              End="0,47.2222214990192">
+              End="0,-251.450607283123">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,47.2222214990192" />
+                    End="0,-251.450607283123" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-50.27798828125,17.8064232495096,140.9834765625,11.609375"
+              BoundingBox="-50.27798828125,-131.529991141562,100.5559765625,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Lookup No Match Output]"
-          TopLeft="579.33331172665,428.472210289373">
+          TopLeft="546.761882987964,655.637476159297">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-30.2499997206031,77.0555509063936"
+              EndConnector="291.096939836892,-35.6088746905954"
               Start="0,0"
-              End="-30.2499997206031,69.5555509063936">
+              End="291.096939836892,-28.1088746905954">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,34.5277754531968" />
+                    End="0,-8.19482009951896" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,34.5277754531968"
-                    Point2="0,38.5277754531968"
-                    Point3="-4,38.5277754531968" />
+                    Point1="0,-8.19482009951896"
+                    Point2="0,-12.194820099519"
+                    Point3="4,-12.194820099519" />
                   <mssgle:LineSegment
-                    End="-26.2499997206031,38.5277754531968" />
+                    End="287.096939836892,-12.194820099519" />
                   <mssgle:CubicBezierSegment
-                    Point1="-26.2499997206031,38.5277754531968"
-                    Point2="-30.2499997206031,38.5277754531968"
-                    Point3="-30.2499997206031,42.5277754531968" />
+                    Point1="287.096939836892,-12.194820099519"
+                    Point2="291.096939836892,-12.194820099519"
+                    Point3="291.096939836892,-16.194820099519" />
                   <mssgle:LineSegment
-                    End="-30.2499997206031,69.5555509063936" />
+                    End="291.096939836892,-28.1088746905954" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-70.9313865790515,43.5277754531968,151.3834765625,11.609375"
+              BoundingBox="89.742083199696,-7.19482009951896,111.6127734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Lookup Match Output1]"
-          TopLeft="609.999978393317,428.472210289373">
+          TopLeft="500.761882987964,655.637476159297">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="326.499982453883,167.077783088154"
+              EndConnector="245.509506065738,-264.578238867881"
               Start="0,0"
-              End="326.499982453883,159.577783088154">
+              End="245.509506065738,-257.078238867881">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,63.659598110079" />
+                    End="0,-152.685294706174" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,63.659598110079"
-                    Point2="0,67.659598110079"
-                    Point3="4,67.659598110079" />
+                    Point1="0,-152.685294706174"
+                    Point2="0,-156.685294706174"
+                    Point3="4,-156.685294706174" />
                   <mssgle:LineSegment
-                    End="322.499982453883,67.659598110079" />
+                    End="241.509506065738,-156.685294706174" />
                   <mssgle:CubicBezierSegment
-                    Point1="322.499982453883,67.659598110079"
-                    Point2="326.499982453883,67.659598110079"
-                    Point3="326.499982453883,71.659598110079" />
+                    Point1="241.509506065738,-156.685294706174"
+                    Point2="245.509506065738,-156.685294706174"
+                    Point3="245.509506065738,-160.685294706174" />
                   <mssgle:LineSegment
-                    End="326.499982453883,159.577783088154" />
+                    End="245.509506065738,-257.078238867881" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="115.058604508192,72.659598110079,136.1534765625,11.609375"
+              BoundingBox="74.563366314119,-151.685294706174,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Lookup Match Output]"
-          TopLeft="452.999988585711,265.666660020749">
+          TopLeft="452.673457527865,265.399993354082">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="81.9999992847442,41.3333322008451"
+              EndConnector="0,123.532771904938"
               Start="0,0"
-              End="81.9999992847442,33.8333322008451">
+              End="0,116.032771904938">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,16.6666661004226" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.6666661004226"
-                    Point2="0,20.6666661004226"
-                    Point3="4,20.6666661004226" />
-                  <mssgle:LineSegment
-                    End="77.9999992847442,20.6666661004226" />
-                  <mssgle:CubicBezierSegment
-                    Point1="77.9999992847442,20.6666661004226"
-                    Point2="81.9999992847442,20.6666661004226"
-                    Point3="81.9999992847442,24.6666661004226" />
-                  <mssgle:LineSegment
-                    End="81.9999992847442,33.8333322008451" />
+                    End="0,116.032771904938" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-7.1913870763779,25.6666661004226,136.1534765625,11.609375"
+              BoundingBox="-48.19138671875,52.2116984524692,96.3827734375,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Fuzzy Match Found]"
-          TopLeft="686.083312378576,612.91387819065">
+          TopLeft="1050.77991209978,566.854793834293">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="189.749981801958,0"
+              EndConnector="-266.641856379411,-175.795556542877"
               Start="0,0"
-              End="182.249981801958,0">
+              End="-266.641856379411,-168.295556542877">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="182.249981801958,0" />
+                    End="0,-83.2759186949499" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-83.2759186949499"
+                    Point2="0,-87.2759186949499"
+                    Point3="-4,-87.2759186949499" />
+                  <mssgle:LineSegment
+                    End="-262.641856379411,-87.2759186949499" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-262.641856379411,-87.2759186949499"
+                    Point2="-266.641856379411,-87.2759186949499"
+                    Point3="-266.641856379411,-91.2759186949499" />
+                  <mssgle:LineSegment
+                    End="-266.641856379411,-168.295556542877" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="48.4620026197288,5,125.7534765625,11.609375"
+              BoundingBox="-175.983916470955,-82.2759186949499,85.3259765625,11.609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Fuzzy Lookup Output]"
-          TopLeft="549.083312006047,548.194427862433">
+          TopLeft="909.858822824856,597.441697651497">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="28.3333337058622,39.4166684746741"
+              EndConnector="67.0544226082567,0"
               Start="0,0"
-              End="28.3333337058622,31.9166684746741">
+              End="59.5544226082567,0">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,15.7083342373371" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,15.7083342373371"
-                    Point2="0,19.7083342373371"
-                    Point3="4,19.7083342373371" />
-                  <mssgle:LineSegment
-                    End="24.3333337058622,19.7083342373371" />
-                  <mssgle:CubicBezierSegment
-                    Point1="24.3333337058622,19.7083342373371"
-                    Point2="28.3333337058622,19.7083342373371"
-                    Point3="28.3333337058622,23.7083342373371" />
-                  <mssgle:LineSegment
-                    End="28.3333337058622,31.9166684746741" />
+                    End="59.5544226082567,0" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-1.2869268970689,24.7083342373371,30.9071875,9.568359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Fuzzy Grouping Output]"
-          TopLeft="599.999977648259,684.999984502793">
+          TopLeft="1072.40814202138,307.904186551169">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="336.499983198941,-46.7833244585993"
+              EndConnector="-288.270086301009,40.7550507402461"
               Start="0,0"
-              End="336.499983198941,-39.2833244585993">
+              End="-288.270086301009,33.2550507402461">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,-15.005725561306" />
+                    End="0,16.3124214552025" />
                   <mssgle:CubicBezierSegment
-                    Point1="0,-15.005725561306"
-                    Point2="0,-19.005725561306"
-                    Point3="4,-19.005725561306" />
+                    Point1="0,16.3124214552025"
+                    Point2="0,20.3124214552025"
+                    Point3="-4,20.3124214552025" />
                   <mssgle:LineSegment
-                    End="332.499983198941,-19.005725561306" />
+                    End="-284.270086301009,20.3124214552025" />
                   <mssgle:CubicBezierSegment
-                    Point1="332.499983198941,-19.005725561306"
-                    Point2="336.499983198941,-19.005725561306"
-                    Point3="336.499983198941,-23.005725561306" />
+                    Point1="-284.270086301009,20.3124214552025"
+                    Point2="-288.270086301009,20.3124214552025"
+                    Point3="-288.270086301009,24.3124214552025" />
                   <mssgle:LineSegment
-                    End="336.499983198941,-39.2833244585993" />
+                    End="-288.270086301009,33.2550507402461" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="152.79639784947,-14.005725561306,30.9071875,9.568359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Derived Column Output1]"
-          TopLeft="534.999987870455,349.666658888261">
+          TopLeft="453.554404728991,434.53276525902">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="44.3333238561952,36.1388847344452"
+              EndConnector="0,221.104710900276"
               Start="0,0"
-              End="44.3333238561952,28.6388847344452">
+              End="0,213.604710900276">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,14.0694423672226" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,14.0694423672226"
-                    Point2="0,18.0694423672226"
-                    Point3="4,18.0694423672226" />
-                  <mssgle:LineSegment
-                    End="40.3333238561952,18.0694423672226" />
-                  <mssgle:CubicBezierSegment
-                    Point1="40.3333238561952,18.0694423672226"
-                    Point2="44.3333238561952,18.0694423672226"
-                    Point3="44.3333238561952,22.0694423672226" />
-                  <mssgle:LineSegment
-                    End="44.3333238561952,28.6388847344452" />
+                    End="0,213.604710900276" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="6.7130681780976,23.0694423672226,30.9071875,9.568359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
           Id="Package\Transformar Clientes.Paths[Derived Column Output]"
-          TopLeft="275.333326776823,255.666660318772">
+          TopLeft="271.224483948755,255.399993652106">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="-30.6666652957598,53.3333304723104"
+              EndConnector="0,54.6924341128093"
               Start="0,0"
-              End="-30.6666652957598,45.8333304723104">
+              End="0,47.1924341128093">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,22.6666652361552" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,22.6666652361552"
-                    Point2="0,26.6666652361552"
-                    Point3="-4,26.6666652361552" />
-                  <mssgle:LineSegment
-                    End="-26.6666652957598,26.6666652361552" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-26.6666652957598,26.6666652361552"
-                    Point2="-30.6666652957598,26.6666652361552"
-                    Point3="-30.6666652957598,30.6666652361552" />
-                  <mssgle:LineSegment
-                    End="-30.6666652957598,45.8333304723104" />
+                    End="0,47.1924341128093" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-30.7869263978799,31.6666652361552,30.9071875,9.568359375"
-              RelativePosition="Any" />
+            <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
         <EdgeLayout
@@ -7471,7 +7411,7 @@ where [refTable].[reference] = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-9.94787667082421,39.242727769668,109.288515625,12.1953125"
+              BoundingBox="-9.94787667082421,39.242727769668,69.3401953125,10.3349609375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
@@ -7507,7 +7447,7 @@ where [refTable].[reference] = ?</property>
           </EdgeLayout.Curve>
           <EdgeLayout.Labels>
             <mssgm:EdgeLabel
-              BoundingBox="-88.9917631308239,42.1666649232309,114.598515625,11.609375"
+              BoundingBox="-88.9917631308239,42.1666649232309,74.6501953125,9.7490234375"
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
